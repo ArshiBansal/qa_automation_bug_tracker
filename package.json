@@ -1,0 +1,29 @@
+{
+  "name": "qa-automation-bug-tracker",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
+    "lint": "eslint apps/api/src apps/web/src tests",
+    "test": "npm run test -w apps/api",
+    "test:api": "playwright test --config=playwright.config.ts tests/api",
+    "test:e2e": "playwright test --config=playwright.config.ts tests/e2e",
+    "test:accessibility": "playwright test --config=playwright.config.ts tests/accessibility",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate -w apps/api",
+    "db:seed": "npm run db:seed -w apps/api"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.52.0",
+    "@typescript-eslint/eslint-plugin": "^8.32.0",
+    "@typescript-eslint/parser": "^8.32.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.26.0"
+  }
+}
