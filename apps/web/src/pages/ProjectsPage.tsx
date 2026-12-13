@@ -1,0 +1,179 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
+import { api } from "../api";
+import type { AuthUser, Project } from "../types";
+
+interface Props {
+  user: AuthUser;
+  onSignOut: () => void;
+}
+
+export default function ProjectsPage({ user, onSignOut }: Props) {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
+  const [members, setMembers] = useState<Array<{ id: number; display_name: string; email: string; membership_role: string }>>([]);
+  const [users, setUsers] = useState<Array<{ id: number; display_name: string; email: string }>>([]);
+  const [memberUserId, setMemberUserId] = useState("");
+  const [memberRole, setMemberRole] = useState<"admin" | "member" | "viewer">("member");
+
+  async function load() {
+    setLoading(true);
+    try {
+      const response = await api.request<{ data: Project[] }>("/api/projects");
+      setProjects(response.data);
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Unable to load projects.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => { void load(); }, []);
+
+  async function createProject(event: FormEvent) {
+    event.preventDefault();
+    setError("");
+    try {
+      await api.request("/api/projects", {
+        method: "POST",
+        body: JSON.stringify({ name, description })
+      });
+      setName("");
+      setDescription("");
+      await load();
+    } catch (createError) {
+      setError(createError instanceof Error ? createError.message : "Unable to create project.");
+    }
+
+    async function manageMembers(projectId: number) {
+      setSelectedProjectId(projectId);
+      setError("");
+      try {
+        const [memberResponse, userResponse] = await Promise.all([
+          api.request<{ data: typeof members }>(`/api/projects/${projectId}/members`),
+          api.request<{ data: typeof users }>("/api/users")
+        ]);
+        setMembers(memberResponse.data);
+        setUsers(userResponse.data);
+      } catch (manageError) {
+        setError(manageError instanceof Error ? manageError.message : "Unable to load membership.");
+      }
+    }
+
+    async function addMember(event: FormEvent) {
+      event.preventDefault();
+      if (!selectedProjectId || !memberUserId) return;
+      setError("");
+      try {
+        await api.request(`/api/projects/${selectedProjectId}/members`, {
+          method: "POST",
+          body: JSON.stringify({ userId: Number(memberUserId), role: memberRole })
+        });
+        await manageMembers(selectedProjectId);
+        setMemberUserId("");
+      } catch (memberError) {
+        setError(memberError instanceof Error ? memberError.message : "Unable to add member.");
+      }
+    }
+
+    async function removeMember(userId: number) {
+      if (!selectedProjectId) return;
+      setError("");
+      try {
+        await api.request(`/api/projects/${selectedProjectId}/members/${userId}`, { method: "DELETE" });
+        await manageMembers(selectedProjectId);
+      } catch (removeError) {
+        setError(removeError instanceof Error ? removeError.message : "Unable to remove member.");
+      }
+    }
+  }
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <Link className="topbar-brand" to="/projects">Bug Tracker</Link>
+        <div className="account-actions">
+          <span>{user.email} · {user.role}</span>
+          <button type="button" className="secondary" onClick={onSignOut}>Sign out</button>
+        </div>
+      </header>
+      <main className="content">
+        <div className="page-heading">
+          <div>
+            <p className="eyebrow">Workspace</p>
+            <h1>Projects</h1>
+          </div>
+        </div>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        {loading ? <p>Loading projects...</p> : (
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className="project-card" key={project.id}>
+                <span className="project-key">P-{project.id}</span>
+                <h2>{project.name}</h2>
+                <p>{project.description || "No description"}</p>
+                <div className="card-actions">
+                  <Link className="card-link" to={`/projects/${project.id}/issues`}>View issues →</Link>
+                  {user.role === "admin" && (
+                    <button type="button" className="secondary" onClick={() => void manageMembers(project.id)}>
+                      Manage members
+                    </button>
+                  )}
+                </div>
+              </article>
+            ))}
+            {!projects.length && <p>No projects are assigned to this account.</p>}
+          </div>
+        )}
+        {user.role === "admin" && (
+          <div className="admin-grid">
+            <section className="panel create-project">
+              <h2>Create project</h2>
+              <form onSubmit={createProject}>
+                <label htmlFor="project-name">Project name</label>
+                <input id="project-name" value={name} onChange={(event) => setName(event.target.value)} minLength={3} maxLength={100} required />
+                <label htmlFor="project-description">Description</label>
+                <textarea id="project-description" value={description} onChange={(event) => setDescription(event.target.value)} maxLength={1000} />
+                <button type="submit">Create project</button>
+              </form>
+            </section>
+            {selectedProjectId && (
+              <section className="panel membership-panel">
+                <h2>Manage membership</h2>
+                <form onSubmit={addMember}>
+                  <label htmlFor="member-user">User</label>
+                  <select id="member-user" value={memberUserId} onChange={(event) => setMemberUserId(event.target.value)} required>
+                    <option value="">Select a user</option>
+                    {users.map((account) => (
+                      <option key={account.id} value={account.id}>{account.display_name} ({account.email})</option>
+                    ))}
+                  </select>
+                  <label htmlFor="member-role">Membership role</label>
+                  <select id="member-role" value={memberRole} onChange={(event) => setMemberRole(event.target.value as typeof memberRole)}>
+                    <option value="member">Member</option>
+                    <option value="viewer">Viewer</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                  <button type="submit">Add or update member</button>
+                </form>
+                <h3>Current members</h3>
+                {members.map((member) => (
+                  <div className="member-row" key={member.id}>
+                    <span><strong>{member.display_name}</strong><small>{member.email} · {member.membership_role}</small></span>
+                    {member.email !== user.email && (
+                      <button type="button" className="secondary" onClick={() => void removeMember(member.id)}>Remove</button>
+                    )}
+                  </div>
+                ))}
+              </section>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
