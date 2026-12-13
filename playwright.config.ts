@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const webURL = "http://127.0.0.1:5173";
+const apiURL = "http://127.0.0.1:3001";
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: false,
@@ -7,8 +10,8 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["html", { outputFolder: "playwright-report", open: "never" }], ["list"]],
   use: {
-    baseURL: "http://127.0.0.1:5173",
-    trace: "retain-on-failure",
+    baseURL: webURL,
+    trace: "on",
     screenshot: "only-on-failure",
     video: "retain-on-failure"
   },
@@ -20,13 +23,14 @@ export default defineConfig({
   webServer: [
     {
       command: "npm run dev -w apps/api",
-      url: "http://127.0.0.1:3001/api/health",
+      url: `${apiURL}/api/health`,
+      env: { CORS_ORIGIN: webURL },
       reuseExistingServer: !process.env.CI,
       timeout: 120_000
     },
     {
       command: "npm run dev -w apps/web",
-      url: "http://127.0.0.1:5173",
+      url: webURL,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000
     }
