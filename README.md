@@ -2,21 +2,23 @@
 
 <img src="docs/assets/overview.svg" alt="Architecture overview: React web app, Express API, PostgreSQL, Playwright, and GitHub Actions" width="100%">
 
-# Bug Tracker QA Portfolio
+<h1>Bug Tracker QA Portfolio</h1>
 
-### Full-stack issue tracking · Practical quality engineering · Playwright automation
+<h3>Full-stack issue tracking · Practical quality engineering · Playwright automation</h3>
 
 <img src="docs/assets/typing.svg" alt="Build. Test. Track." width="680">
 
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Playwright](https://img.shields.io/badge/Tests-Playwright-2E8B57?style=flat-square&logo=playwright&logoColor=white)](https://playwright.dev/)
-[![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-6D28D9?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
+<p>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 20 or newer"></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5"></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white" alt="React 19"></a>
+  <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16"></a>
+  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Tests-Playwright-2E8B57?style=flat-square&logo=playwright&logoColor=white" alt="Playwright tests"></a>
+  <a href=".github/workflows/"><img src="https://img.shields.io/badge/CI-GitHub_Actions-6D28D9?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License"></a>
+</p>
 
-*Fictional development data · Server-enforced permissions · Evidence-led testing*
+<p><em>Fictional development data · Server-enforced permissions · Evidence-led testing</em></p>
 
 </div>
 
@@ -28,11 +30,13 @@
 
 ## Contents
 
-- [Project focus](#project-focus)
-- [Quality workflow](#quality-workflow)
-- [Quick start](#quick-start)
-- [Development accounts](#development-accounts)
-- [Validation](#validation)
+- [The QA problem this project solves](#the-qa-problem-this-project-solves)
+- [Features](#features)
+- [Architecture and QA workflow](#architecture-and-qa-workflow)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Running the tests](#running-the-tests)
 - [Continuous integration](#continuous-integration)
 - [Scope and limitations](#scope-and-limitations)
 - [Project structure](#project-structure)
@@ -40,9 +44,11 @@
 - [Contributing and security](#contributing-and-security)
 - [License](#license)
 
-## Project focus
+## The QA Problem This Project Solves
 
-This portfolio project demonstrates how to validate a full issue-management workflow across a browser client, a protected REST API, and a relational database.
+Issue tracking is more than a set of CRUD screens: access boundaries, validation, workflow transitions, persistence, and history all need to behave consistently across the UI and API. This project provides a working bug-tracking application and a test strategy for exercising those behaviors end to end.
+
+## Features
 
 | Area | Implementation and QA focus |
 |---|---|
@@ -64,7 +70,7 @@ This portfolio project demonstrates how to validate a full issue-management work
 
 The API contract is documented in [OpenAPI 3.1](apps/api/openapi.yaml).
 
-## Quality workflow
+## Architecture and QA workflow
 
 ```mermaid
 graph TD
@@ -83,19 +89,27 @@ Quality is planned and reported across requirements, test cases, execution, and 
 3. Run automated and manual checks described in the [test plan](docs/qa/test-plan.md).
 4. Record observed outcomes in the [test summary](docs/qa/test-summary-template.md); use the [defect log](docs/qa/defect-log.md) for reproducible failures.
 
-## Quick start
+## Prerequisites
 
-**Prerequisites:** Node.js 20+, npm 10+, and PostgreSQL 16+ or Docker Compose.
+Requires Node.js 20+, npm 10+, and PostgreSQL 16+ or Docker Compose.
 
-From the repository root:
+## Installation
 
-Copy `.env.example` to `.env` first:
+From the repository root, create a local environment file from the example.
+
+PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-On macOS/Linux, use `cp .env.example .env` instead. Then install dependencies and start the application:
+On macOS/Linux:
+
+```bash
+cp .env.example .env
+```
+
+Install dependencies, start the database, apply migrations, seed local accounts, and launch the app:
 
 ```bash
 npm ci
@@ -105,24 +119,28 @@ npm run db:seed
 npm run dev
 ```
 
-The web app is at <http://localhost:5173> and the API at <http://localhost:3001>. See [Local setup](docs/setup.md) for environment details, Playwright browser installation, and database reset guidance.
+See [Local setup](docs/setup.md) for environment details, Playwright browser installation, and database reset guidance.
 
-## Development accounts
+## Usage
+
+After startup, open the web app at <http://localhost:5173>. The API listens at <http://localhost:3001>.
+
+### Development accounts
 
 The seed script creates fictional local accounts:
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@example.test` | `ChangeMe123!` |
-| Member | `member@example.test` | `ChangeMe123!` |
-| Viewer | `viewer@example.test` | `ChangeMe123!` |
+| Role | Email | Password | Suggested walkthrough |
+|---|---|---|---|
+| Admin | `admin@example.test` | `ChangeMe123!` | Create a project and manage its members |
+| Member | `member@example.test` | `ChangeMe123!` | Create an issue, change its status, and add a comment |
+| Viewer | `viewer@example.test` | `ChangeMe123!` | Review issue details and history; writes should be denied |
 
 > [!CAUTION]
 > These credentials are for local development only. Never reuse them for a real service or commit real credentials, tokens, or user data.
 
-## Validation
+## Running the tests
 
-Run the project checks from the repository root:
+Run checks from the repository root:
 
 ```bash
 npm run typecheck
