@@ -1,4 +1,5 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
+import { uniqueTestName } from "../helpers/seeded-data";
 
 interface Auth {
   token: string;
@@ -53,13 +54,9 @@ async function createIssue(
   return response.json();
 }
 
-function uniqueName(label: string) {
-  return `QA ${label} ${Date.now()} ${Math.random().toString(36).slice(2, 8)}`;
-}
-
 test("project creation persists owner membership and enforces unique names", async ({ request }) => {
   const admin = await login(request, "admin@example.test");
-  const name = uniqueName("project");
+  const name = uniqueTestName("QA project");
   const project = await createProject(request, admin.token, name);
 
   const storedProject = await request.get(`/api/projects/${project.id}`, {
@@ -86,7 +83,7 @@ test("project creation persists owner membership and enforces unique names", asy
 test("issue updates and history persist while rejected transitions leave both unchanged", async ({ request }) => {
   const admin = await login(request, "admin@example.test");
   const member = await login(request, "member@example.test");
-  const project = await createProject(request, admin.token, uniqueName("updates"));
+  const project = await createProject(request, admin.token, uniqueTestName("QA updates"));
   await addMember(request, admin.token, project.id, member.user.id, "member");
 
   const created = await createIssue(request, member.token, project.id, {
@@ -139,10 +136,10 @@ test("issue updates and history persist while rejected transitions leave both un
 test("project issue filters and pagination return matching persisted records", async ({ request }) => {
   const admin = await login(request, "admin@example.test");
   const member = await login(request, "member@example.test");
-  const project = await createProject(request, admin.token, uniqueName("filters"));
+  const project = await createProject(request, admin.token, uniqueTestName("QA filters"));
   await addMember(request, admin.token, project.id, member.user.id, "member");
 
-  const tag = uniqueName("filter").replaceAll(" ", "-");
+  const tag = uniqueTestName("QA filter").replaceAll(" ", "-");
   const alpha = await createIssue(request, member.token, project.id, {
     title: `${tag} Alpha`,
     priority: "High",
@@ -189,8 +186,8 @@ test("membership roles and cross-project boundaries are enforced for issue and c
   const admin = await login(request, "admin@example.test");
   const member = await login(request, "member@example.test");
   const viewer = await login(request, "viewer@example.test");
-  const project = await createProject(request, admin.token, uniqueName("roles"));
-  const otherProject = await createProject(request, admin.token, uniqueName("private"));
+  const project = await createProject(request, admin.token, uniqueTestName("QA roles"));
+  const otherProject = await createProject(request, admin.token, uniqueTestName("QA private"));
   await addMember(request, admin.token, project.id, member.user.id, "member");
   await addMember(request, admin.token, project.id, viewer.user.id, "viewer");
 

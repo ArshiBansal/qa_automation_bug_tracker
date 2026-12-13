@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { uniqueTestName } from "../helpers/seeded-data";
 
 test("admin creates a project and manages its members", async ({ page, request }) => {
   const login = await request.post("/api/auth/login", {
@@ -12,7 +13,7 @@ test("admin creates a project and manages its members", async ({ page, request }
     localStorage.setItem("bugtracker_user", JSON.stringify(user));
   }, { token: auth.token, user: auth.user });
 
-  const projectName = `Browser project ${Date.now()}`;
+  const projectName = uniqueTestName("Browser project");
   await page.goto("/projects");
   await page.getByLabel("Project name").fill(projectName);
   await page.getByLabel("Description").fill("Created by the project-management browser test.");

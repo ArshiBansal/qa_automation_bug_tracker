@@ -91,6 +91,25 @@ test("impossible due dates are rejected", async ({ request }) => {
   expect(response.status()).toBe(400);
 });
 
+test("empty issue updates are rejected without changing the seeded issue", async ({ request }) => {
+  const token = await login(request, "member@example.test");
+  const issueId = await getDemoIssueId(request, token);
+  const headers = { Authorization: `Bearer ${token}` };
+  const before = await request.get(`/api/issues/${issueId}`, { headers });
+  expect(before.status()).toBe(200);
+  const originalIssue = await before.json();
+
+  const update = await request.patch(`/api/issues/${issueId}`, {
+    headers,
+    data: {}
+  });
+  expect(update.status()).toBe(400);
+  expect((await update.json()).error.code).toBe("VALIDATION_ERROR");
+
+  const after = await request.get(`/api/issues/${issueId}`, { headers });
+  expect(await after.json()).toEqual(originalIssue);
+});
+
 test("concurrent issue creation allocates distinct keys and records history", async ({ request }) => {
   const token = await login(request, "member@example.test");
   const projectId = await getDemoProjectId(request, token);

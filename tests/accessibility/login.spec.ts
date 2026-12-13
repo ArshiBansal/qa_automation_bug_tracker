@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { getDemoProjectId } from "../helpers/seeded-data";
+import { getDemoProjectId, uniqueTestName } from "../helpers/seeded-data";
 
 async function expectNoSeriousViolations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -14,6 +14,15 @@ async function expectNoSeriousViolations(page: Page) {
 
 test("login page has no automatically detectable serious accessibility violations", async ({ page }) => {
   await page.goto("/login");
+  await expectNoSeriousViolations(page);
+});
+
+test("login errors are announced and keep the page free of serious accessibility violations", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByLabel("Email").fill("unknown@example.test");
+  await page.getByLabel("Password").fill("wrong-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("alert")).toContainText("Email or password is incorrect");
   await expectNoSeriousViolations(page);
 });
 
@@ -40,7 +49,7 @@ test("issue list and detail pages have no automatically detectable serious acces
   expect(login.ok()).toBeTruthy();
   const auth = await login.json();
   const projectId = await getDemoProjectId(request, auth.token);
-  const issueTitle = `Accessibility issue ${Date.now()}`;
+  const issueTitle = uniqueTestName("Accessibility issue");
   const createdIssue = await request.post(`/api/projects/${projectId}/issues`, {
     headers: { Authorization: `Bearer ${auth.token}` },
     data: {

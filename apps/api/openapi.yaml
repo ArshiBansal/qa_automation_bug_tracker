@@ -2,8 +2,14 @@ openapi: 3.1.0
 info:
   title: Bug Tracker API
   version: 1.0.0
+  description: REST API for the Bug Tracker application.
 servers:
   - url: http://localhost:3001
+tags:
+  - name: Health
+  - name: Authentication
+  - name: Projects
+  - name: Issues
 components:
   securitySchemes:
     bearerAuth:
@@ -21,83 +27,622 @@ components:
           properties:
             code: { type: string }
             message: { type: string }
-            details: { type: object }
+            details:
+              type: object
+              additionalProperties: true
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, const: ok }
+    UserRole:
+      type: string
+      enum: [admin, member, viewer]
+    AuthUser:
+      type: object
+      required: [id, email, role]
+      properties:
+        id: { type: integer }
+        email: { type: string, format: email }
+        role: { $ref: "#/components/schemas/UserRole" }
+    User:
+      type: object
+      required: [id, display_name, email, role, active]
+      properties:
+        id: { type: integer }
+        display_name: { type: string }
+        email: { type: string, format: email }
+        role: { $ref: "#/components/schemas/UserRole" }
+        active: { type: boolean }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 1, maxLength: 200 }
+    LoginResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token: { type: string }
+        user: { $ref: "#/components/schemas/AuthUser" }
+    Project:
+      type: object
+      required: [id, name, description, creator_id, created_at]
+      properties:
+        id: { type: integer }
+        name: { type: string, maxLength: 100 }
+        description: { type: string }
+        creator_id: { type: integer }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    ProjectCreate:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 3, maxLength: 100 }
+        description: { type: string, maxLength: 1000, default: "" }
+    ProjectMembership:
+      type: object
+      required: [id, display_name, email, role, active, membership_role, created_at]
+      properties:
+        id: { type: integer }
+        display_name: { type: string }
+        email: { type: string, format: email }
+        role: { $ref: "#/components/schemas/UserRole" }
+        active: { type: boolean }
+        membership_role: { $ref: "#/components/schemas/UserRole" }
+        created_at: { type: string, format: date-time }
+    MembershipUpdate:
+      type: object
+      required: [userId, role]
+      properties:
+        userId: { type: integer, minimum: 1 }
+        role: { $ref: "#/components/schemas/UserRole" }
+    MembershipUpdateResponse:
+      type: object
+      required: [userId, projectId, role]
+      properties:
+        userId: { type: integer }
+        projectId: { type: integer }
+        role: { $ref: "#/components/schemas/UserRole" }
+    IssueStatus:
+      type: string
+      enum: [Open, In Progress, Resolved, Closed]
+    IssuePriority:
+      type: string
+      enum: [Low, Medium, High, Critical]
+    Issue:
+      type: object
+      required:
+        - id
+        - issue_key
+        - project_id
+        - title
+        - description
+        - status
+        - priority
+        - severity
+        - reporter_id
+        - assignee_id
+        - due_date
+        - created_at
+        - updated_at
+      properties:
+        id: { type: integer }
+        issue_key: { type: string }
+        project_id: { type: integer }
+        title: { type: string, minLength: 3, maxLength: 200 }
+        description: { type: string, minLength: 10, maxLength: 5000 }
+        status: { $ref: "#/components/schemas/IssueStatus" }
+        priority: { $ref: "#/components/schemas/IssuePriority" }
+        severity:
+          oneOf:
+            - $ref: "#/components/schemas/IssuePriority"
+            - type: "null"
+        reporter_id: { type: integer }
+        assignee_id:
+          type: [integer, "null"]
+        due_date:
+          type: [string, "null"]
+          format: date
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    IssueWithNames:
+      allOf:
+        - $ref: "#/components/schemas/Issue"
+        - type: object
+          required: [reporter_name, assignee_name]
+          properties:
+            reporter_name: { type: string }
+            assignee_name:
+              type: [string, "null"]
+    IssueCreate:
+      type: object
+      required: [title, description, priority]
+      properties:
+        title: { type: string, minLength: 3, maxLength: 200 }
+        description: { type: string, minLength: 10, maxLength: 5000 }
+        priority: { $ref: "#/components/schemas/IssuePriority" }
+        severity: { $ref: "#/components/schemas/IssuePriority" }
+        assigneeId:
+          type: [integer, "null"]
+          minimum: 1
+        dueDate:
+          type: [string, "null"]
+          format: date
+    IssueUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        title: { type: string, minLength: 3, maxLength: 200 }
+        description: { type: string, minLength: 10, maxLength: 5000 }
+        priority: { $ref: "#/components/schemas/IssuePriority" }
+        severity:
+          oneOf:
+            - $ref: "#/components/schemas/IssuePriority"
+            - type: "null"
+        assigneeId:
+          type: [integer, "null"]
+          minimum: 1
+        dueDate:
+          type: [string, "null"]
+          format: date
+        status: { $ref: "#/components/schemas/IssueStatus" }
+    Pagination:
+      type: object
+      required: [page, pageSize, total]
+      properties:
+        page: { type: integer }
+        pageSize: { type: integer }
+        total: { type: integer }
+    IssueList:
+      type: object
+      required: [data, pagination]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/IssueWithNames" }
+        pagination: { $ref: "#/components/schemas/Pagination" }
+    CommentCreate:
+      type: object
+      required: [body]
+      properties:
+        body: { type: string, minLength: 1, maxLength: 2000 }
+    Comment:
+      type: object
+      required: [id, issue_id, author_id, body, created_at, updated_at]
+      properties:
+        id: { type: integer }
+        issue_id: { type: integer }
+        author_id: { type: integer }
+        body: { type: string, maxLength: 2000 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    CommentWithAuthor:
+      allOf:
+        - $ref: "#/components/schemas/Comment"
+        - type: object
+          required: [author_name]
+          properties:
+            author_name: { type: string }
+    IssueHistory:
+      type: object
+      required: [id, issue_id, actor_id, field_name, old_value, new_value, created_at, actor_name]
+      properties:
+        id: { type: integer }
+        issue_id: { type: integer }
+        actor_id:
+          type: [integer, "null"]
+        field_name: { type: string }
+        old_value:
+          type: [string, "null"]
+        new_value:
+          type: [string, "null"]
+        created_at: { type: string, format: date-time }
+        actor_name:
+          type: [string, "null"]
+  responses:
+    Unauthorized:
+      description: Authentication is required or the bearer token is invalid.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Forbidden:
+      description: The authenticated user does not have permission for this operation.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ValidationError:
+      description: The request body or query parameters are invalid.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: The requested resource does not exist.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Conflict:
+      description: The request conflicts with an existing resource.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    InternalError:
+      description: An unexpected server error occurred.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
 paths:
   /api/health:
     get:
+      tags: [Health]
+      summary: Check service health
       responses:
         "200":
-          description: Service is healthy
+          description: Service is healthy.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+        default: { $ref: "#/components/responses/InternalError" }
   /api/auth/login:
     post:
+      tags: [Authentication]
+      summary: Sign in with an email and password
       requestBody:
         required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [email, password]
-              properties:
-                email: { type: string, format: email }
-                password: { type: string }
+            schema: { $ref: "#/components/schemas/LoginRequest" }
       responses:
-        "200": { description: Authenticated }
-        "401": { description: Invalid credentials }
+        "200":
+          description: Authentication succeeded.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LoginResponse" }
+        "400":
+          description: Login details are invalid.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401":
+          description: Credentials are invalid or the account is inactive.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        default: { $ref: "#/components/responses/InternalError" }
   /api/projects:
     get:
+      tags: [Projects]
+      summary: List projects available to the authenticated user
       security: [{ bearerAuth: [] }]
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: pageSize
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
       responses:
-        "200": { description: Accessible projects }
-        "401": { description: Authentication required }
+        "200":
+          description: Accessible projects and pagination metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Project" }
+                  pagination: { $ref: "#/components/schemas/Pagination" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        default: { $ref: "#/components/responses/InternalError" }
     post:
+      tags: [Projects]
+      summary: Create a project and make the creator its admin
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectCreate" }
+      responses:
+        "201":
+          description: Project created.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/users:
+    get:
+      tags: [Authentication]
+      summary: List active user accounts
+      description: Restricted to users with the global admin role.
       security: [{ bearerAuth: [] }]
       responses:
-        "201": { description: Project created }
-        "403": { description: Admin role required }
+        "200":
+          description: Active user accounts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/User" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/projects/{projectId}:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    get:
+      tags: [Projects]
+      summary: Get a project
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Project details.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/projects/{projectId}/members:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    get:
+      tags: [Projects]
+      summary: List project members
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Project members and their project-level roles.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ProjectMembership" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        default: { $ref: "#/components/responses/InternalError" }
+    post:
+      tags: [Projects]
+      summary: Add a project member or update their project role
+      description: Restricted to users with the global admin role.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MembershipUpdate" }
+      responses:
+        "201":
+          description: Membership created or updated.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MembershipUpdateResponse" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/projects/{projectId}/members/{userId}:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+      - name: userId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    delete:
+      tags: [Projects]
+      summary: Remove a project member
+      description: Restricted to users with the global admin role.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "204": { description: Membership removed, if present. }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        default: { $ref: "#/components/responses/InternalError" }
   /api/projects/{projectId}/issues:
     parameters:
       - name: projectId
         in: path
         required: true
-        schema: { type: integer }
+        schema: { type: integer, minimum: 1 }
     get:
+      tags: [Issues]
+      summary: List project issues
       security: [{ bearerAuth: [] }]
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: pageSize
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/IssueStatus" }
+        - name: priority
+          in: query
+          schema: { $ref: "#/components/schemas/IssuePriority" }
+        - name: assigneeId
+          in: query
+          schema: { type: integer, minimum: 1 }
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+            enum: [createdAt, updatedAt, title, priority]
+            default: createdAt
+        - name: sortDirection
+          in: query
+          schema: { type: string, enum: [asc, desc], default: desc }
       responses:
-        "200": { description: Paginated issue list }
-        "403": { description: Project access denied }
+        "200":
+          description: Filtered, sorted, paginated issues.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IssueList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        default: { $ref: "#/components/responses/InternalError" }
     post:
+      tags: [Issues]
+      summary: Create an issue in a project
+      description: Project viewers cannot create issues.
       security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IssueCreate" }
       responses:
-        "201": { description: Issue created }
-        "400": { description: Validation failed }
-        "403": { description: Project role denied }
+        "201":
+          description: Issue created with an initial history entry.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Issue" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
   /api/issues/{issueId}:
     parameters:
       - name: issueId
         in: path
         required: true
-        schema: { type: integer }
+        schema: { type: integer, minimum: 1 }
     get:
+      tags: [Issues]
+      summary: Get an issue
       security: [{ bearerAuth: [] }]
       responses:
-        "200": { description: Issue }
-        "404": { description: Issue not found }
+        "200":
+          description: Issue details with reporter and assignee names.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IssueWithNames" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
     patch:
+      tags: [Issues]
+      summary: Update an issue
+      description: Project viewers cannot update issues; status changes must follow allowed transitions.
       security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IssueUpdate" }
       responses:
-        "200": { description: Issue updated }
-        "400": { description: Invalid update or transition }
-        "403": { description: Update not allowed }
+        "200":
+          description: Issue updated.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Issue" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
   /api/issues/{issueId}/comments:
-    post:
-      security: [{ bearerAuth: [] }]
-      responses:
-        "201": { description: Comment added }
-        "400": { description: Invalid comment }
-        "403": { description: Comment not allowed }
-  /api/issues/{issueId}/history:
+    parameters:
+      - name: issueId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
     get:
+      tags: [Issues]
+      summary: List issue comments
       security: [{ bearerAuth: [] }]
       responses:
-        "200": { description: Issue history }
-        "403": { description: Issue access denied }
+        "200":
+          description: Comments ordered by creation time.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/CommentWithAuthor" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
+    post:
+      tags: [Issues]
+      summary: Add a comment to an issue
+      description: Project viewers cannot add comments.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CommentCreate" }
+      responses:
+        "201":
+          description: Comment created.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Comment" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/issues/{issueId}/history:
+    parameters:
+      - name: issueId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    get:
+      tags: [Issues]
+      summary: Get issue history
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Issue history ordered by creation time.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/IssueHistory" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }

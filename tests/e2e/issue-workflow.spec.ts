@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { uniqueTestName } from "../helpers/seeded-data";
 
 test("member can create an issue and change its status", async ({ page, request }) => {
   const login = await request.post("/api/auth/login", {
@@ -21,7 +22,7 @@ test("member can create an issue and change its status", async ({ page, request 
     localStorage.setItem("bugtracker_user", JSON.stringify(user));
   }, { token: auth.token, user: auth.user });
 
-  const issueTitle = `Browser issue ${Date.now()}`;
+  const issueTitle = uniqueTestName("Browser issue");
   await page.goto(`/projects/${project.id}/issues`);
   await page.getByRole("button", { name: "Create issue" }).click();
   await page.getByLabel("Title").fill(issueTitle);
