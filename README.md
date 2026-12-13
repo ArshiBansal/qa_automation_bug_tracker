@@ -34,6 +34,7 @@
 - [Development accounts](#development-accounts)
 - [Validation](#validation)
 - [Continuous integration](#continuous-integration)
+- [Scope and limitations](#scope-and-limitations)
 - [Project structure](#project-structure)
 - [Documentation](#documentation)
 - [Contributing and security](#contributing-and-security)
@@ -41,29 +42,38 @@
 
 ## Project focus
 
-The Bug Tracker demonstrates a complete issue-management workflow backed by a testable API and relational data store.
+This portfolio project demonstrates how to validate a full issue-management workflow across a browser client, a protected REST API, and a relational database.
 
-| Area | Capabilities |
+| Area | Implementation and QA focus |
 |---|---|
-| **Projects and access** | Sign-in, project membership, and server-side authorization for admin, member, and viewer roles |
-| **Issue workflow** | Create and update issues, validate status transitions, assign members, and retain change history |
-| **Collaboration** | Project-scoped issue comments and access-controlled details |
-| **Discovery** | Search, filtering, sorting, and deterministic pagination |
-| **Quality engineering** | Unit/API integration, browser end-to-end, accessibility, and exploratory test coverage |
-| **Delivery** | Pull-request checks and scheduled cross-browser regression in GitHub Actions |
+| **Authentication and authorization** | JWT sign-in with global user roles and project memberships; protected access is checked by the API |
+| **Issue lifecycle** | Validated creation and updates, controlled status transitions, membership-aware assignment, comments, and transactional change history |
+| **Issue discovery** | Title/description search, status/priority/assignee filters, sorting, and deterministic pagination |
+| **Automated quality** | Unit tests plus Playwright API, browser end-to-end, and axe accessibility checks |
+| **Continuous integration** | Secret scanning, dependency audit, static checks, Chromium pull-request coverage, and scheduled cross-browser regression |
 
-The application uses a React and TypeScript web client, a Node.js/Express API, PostgreSQL, and Playwright. The API contract is documented in [OpenAPI 3.1](apps/api/openapi.yaml).
+### Technology stack
+
+| Layer | Tools |
+|---|---|
+| Web | React, TypeScript, Vite |
+| API | Node.js, Express, Zod |
+| Data | PostgreSQL, SQL migrations |
+| Testing | Vitest, Playwright, axe-core |
+| CI | GitHub Actions |
+
+The API contract is documented in [OpenAPI 3.1](apps/api/openapi.yaml).
 
 ## Quality workflow
 
 ```mermaid
-flowchart LR
-    Change["Code or documentation change"] --> PR["Pull-request workflow"]
-    PR --> Checks["Secret scan · dependency audit<br/>typecheck · lint · unit tests · build"]
-    Checks --> Chromium["Playwright Chromium suite"]
-    Schedule["Nightly schedule"] --> Browsers["Playwright: Chromium · Firefox · WebKit"]
-    Chromium --> Artifacts["Test reports and evidence artifacts"]
-    Browsers --> Artifacts
+graph TD
+    A[Code or documentation change] --> B[Pull request workflow]
+    B --> C[Security and quality checks]
+    C --> D[Chromium Playwright tests]
+    E[Nightly workflow] --> F[Cross browser Playwright tests]
+    D --> G[Reports and evidence artifacts]
+    F --> G
 ```
 
 Quality is planned and reported across requirements, test cases, execution, and evidence:
@@ -137,6 +147,13 @@ Automated accessibility checks cover the login, projects, issue-list, and issue-
 | Nightly | API, end-to-end, and accessibility suites on Chromium, Firefox, and WebKit |
 
 Workflows report the browser versions they execute and upload Playwright reports/results as artifacts. Review the actual workflow run for pass/fail status; this README describes configured checks, not a claim that a particular run passed.
+
+## Scope and limitations
+
+- The application is intended for local development and QA demonstration; it is not presented as production-ready.
+- Production SSO, email, billing, and third-party integrations are out of scope.
+- Accessibility automation excludes color-contrast checks; keyboard and contrast review require separate evidence.
+- The repository does not configure a hosted demo. Follow the local setup instructions to run it.
 
 ## Project structure
 
