@@ -13,7 +13,7 @@ No missing tools are installed by this repository.
 ```powershell
 cd C:\Users\hp\Documents\GitHub\qa_automation_bug_tracker
 Copy-Item .env.example .env
-npm install
+npm ci
 npm run db:up
 npm run db:migrate
 npm run db:seed
@@ -56,3 +56,6 @@ npm run test:api
 npm run test:e2e
 npm run build
 ```
+
+`npm ci` installs the exact dependency tree committed in `package-lock.json`; use it
+instead of `npm install` when reproducing CI.

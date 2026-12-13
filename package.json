@@ -10,6 +10,7 @@
     "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
     "lint": "eslint apps/api/src apps/web/src tests",
     "test": "npm run test -w apps/api",
+    "test:playwright": "playwright test --config=playwright.config.ts tests/api tests/e2e tests/accessibility",
     "test:api": "playwright test --config=playwright.config.ts tests/api",
     "test:e2e": "playwright test --config=playwright.config.ts tests/e2e",
     "test:accessibility": "playwright test --config=playwright.config.ts tests/accessibility",

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { getDemoProjectId } from "../helpers/seeded-data";
 
 test("protected API route rejects unauthenticated requests", async ({ request }) => {
   const response = await request.get("/api/projects");
@@ -12,7 +13,8 @@ test("viewer cannot create issues", async ({ request }) => {
     data: { email: "viewer@example.test", password: "ChangeMe123!" }
   });
   const auth = await login.json();
-  const response = await request.post("/api/projects/1/issues", {
+  const projectId = await getDemoProjectId(request, auth.token);
+  const response = await request.post(`/api/projects/${projectId}/issues`, {
     headers: { Authorization: `Bearer ${auth.token}` },
     data: { title: "Forbidden issue", description: "Viewer must not create this issue.", priority: "Low" }
   });
