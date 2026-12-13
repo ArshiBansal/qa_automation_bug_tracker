@@ -34,6 +34,48 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
 
   useEffect(() => { void load(); }, []);
 
+  async function manageMembers(projectId: number) {
+    setSelectedProjectId(projectId);
+    setError("");
+    try {
+      const [memberResponse, userResponse] = await Promise.all([
+        api.request<{ data: typeof members }>(`/api/projects/${projectId}/members`),
+        api.request<{ data: typeof users }>("/api/users")
+      ]);
+      setMembers(memberResponse.data);
+      setUsers(userResponse.data);
+    } catch (manageError) {
+      setError(manageError instanceof Error ? manageError.message : "Unable to load membership.");
+    }
+  }
+
+  async function addMember(event: FormEvent) {
+    event.preventDefault();
+    if (!selectedProjectId || !memberUserId) return;
+    setError("");
+    try {
+      await api.request(`/api/projects/${selectedProjectId}/members`, {
+        method: "POST",
+        body: JSON.stringify({ userId: Number(memberUserId), role: memberRole })
+      });
+      await manageMembers(selectedProjectId);
+      setMemberUserId("");
+    } catch (memberError) {
+      setError(memberError instanceof Error ? memberError.message : "Unable to add member.");
+    }
+  }
+
+  async function removeMember(userId: number) {
+    if (!selectedProjectId) return;
+    setError("");
+    try {
+      await api.request(`/api/projects/${selectedProjectId}/members/${userId}`, { method: "DELETE" });
+      await manageMembers(selectedProjectId);
+    } catch (removeError) {
+      setError(removeError instanceof Error ? removeError.message : "Unable to remove member.");
+    }
+  }
+
   async function createProject(event: FormEvent) {
     event.preventDefault();
     setError("");
@@ -47,48 +89,6 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
       await load();
     } catch (createError) {
       setError(createError instanceof Error ? createError.message : "Unable to create project.");
-    }
-
-    async function manageMembers(projectId: number) {
-      setSelectedProjectId(projectId);
-      setError("");
-      try {
-        const [memberResponse, userResponse] = await Promise.all([
-          api.request<{ data: typeof members }>(`/api/projects/${projectId}/members`),
-          api.request<{ data: typeof users }>("/api/users")
-        ]);
-        setMembers(memberResponse.data);
-        setUsers(userResponse.data);
-      } catch (manageError) {
-        setError(manageError instanceof Error ? manageError.message : "Unable to load membership.");
-      }
-    }
-
-    async function addMember(event: FormEvent) {
-      event.preventDefault();
-      if (!selectedProjectId || !memberUserId) return;
-      setError("");
-      try {
-        await api.request(`/api/projects/${selectedProjectId}/members`, {
-          method: "POST",
-          body: JSON.stringify({ userId: Number(memberUserId), role: memberRole })
-        });
-        await manageMembers(selectedProjectId);
-        setMemberUserId("");
-      } catch (memberError) {
-        setError(memberError instanceof Error ? memberError.message : "Unable to add member.");
-      }
-    }
-
-    async function removeMember(userId: number) {
-      if (!selectedProjectId) return;
-      setError("");
-      try {
-        await api.request(`/api/projects/${selectedProjectId}/members/${userId}`, { method: "DELETE" });
-        await manageMembers(selectedProjectId);
-      } catch (removeError) {
-        setError(removeError instanceof Error ? removeError.message : "Unable to remove member.");
-      }
     }
   }
 

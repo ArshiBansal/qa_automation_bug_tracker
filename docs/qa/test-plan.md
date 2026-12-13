@@ -10,7 +10,8 @@ Out of scope: real email, third-party integrations, billing, production SSO, and
 ## Test levels
 
 - Unit: validation and status-transition rules.
-- Integration: API plus PostgreSQL persistence.
+- Integration: API plus PostgreSQL persistence, project ownership/membership, issue updates and history,
+  uniqueness constraints, role authorization, comment persistence, and filtered pagination.
 - API contract: authentication, authorization, status codes, validation, pagination.
 - UI end-to-end: critical browser journeys.
 - Exploratory: unexpected sequences, refresh/re-login, responsive layout, error recovery.
@@ -27,8 +28,9 @@ P3: cosmetic issues.
 
 ## Browser coverage
 
-Start with Chromium smoke coverage in pull requests. Nightly or main-branch runs may cover Firefox and WebKit.
-Every report must state the browser versions actually executed.
+Pull requests run Chromium smoke, API, and accessibility coverage. Nightly runs repeat API, end-to-end,
+and accessibility suites across the configured browsers. Every report must state the browser versions
+actually executed.
 
 ## Entry criteria
 

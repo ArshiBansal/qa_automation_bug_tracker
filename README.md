@@ -63,5 +63,6 @@ npm run build
 
 ## CI
 
-GitHub Actions runs formatting, type checks, unit/API tests, builds, and Playwright smoke coverage on pull
-requests and broader browser coverage nightly.
+GitHub Actions runs type checks, lint, unit/API integration tests, builds, Chromium UI and accessibility
+smoke coverage on pull requests, then runs the API, UI, and accessibility suites across configured
+browsers nightly.

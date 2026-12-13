@@ -43,6 +43,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:api -- --project=chromium
       - run: npm run test:e2e -- --project=chromium
+      - run: npm run test:accessibility -- --project=chromium
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

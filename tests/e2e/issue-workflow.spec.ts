@@ -12,9 +12,10 @@ test("member can create an issue and change its status", async ({ page, request 
     localStorage.setItem("bugtracker_user", JSON.stringify(user));
   }, { token: auth.token, user: auth.user });
 
+  const issueTitle = `Browser issue ${Date.now()}`;
   await page.goto("/projects/1/issues");
   await page.getByRole("button", { name: "Create issue" }).click();
-  await page.getByLabel("Title").fill(`Browser issue ${Date.now()}`);
+  await page.getByLabel("Title").fill(issueTitle);
   await page.getByLabel("Description").fill("Created by the Playwright critical workflow.");
   await page.getByLabel("Priority").selectOption("High");
   await page.getByRole("button", { name: "Create issue" }).click();
@@ -25,4 +26,13 @@ test("member can create an issue and change its status", async ({ page, request 
   await expect(page.getByLabel("Status")).toHaveValue("In Progress");
   await page.reload();
   await expect(page.getByLabel("Status")).toHaveValue("In Progress");
+
+  await page.getByLabel("Add comment").fill("Verified after reloading the issue.");
+  await page.getByRole("button", { name: "Add comment" }).click();
+  await expect(page.getByText("Verified after reloading the issue.")).toBeVisible();
+
+  await page.getByRole("link", { name: "← Issue list" }).click();
+  await page.getByLabel("Search").fill(issueTitle);
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page.getByText(issueTitle)).toBeVisible();
 });
