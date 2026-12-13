@@ -1,0 +1,105 @@
+import { test, expect, type APIRequestContext } from "@playwright/test";
+
+async function login(request: APIRequestContext, email: string) {
+  const response = await request.post("/api/auth/login", {
+    data: { email, password: "ChangeMe123!" }
+  });
+  expect(response.ok()).toBeTruthy();
+  return (await response.json()).token as string;
+}
+
+test("issue title boundary: too short is rejected", async ({ request }) => {
+  const token = await login(request, "member@example.test");
+  const response = await request.post("/api/projects/1/issues", {
+    headers: { Authorization: `Bearer ${token}` },
+    data: {
+      title: "x",
+      description: "Valid description for the boundary test.",
+      priority: "Medium"
+    }
+  });
+  expect(response.status()).toBe(400);
+  const body = await response.json();
+  expect(body.error.code).toBe("VALIDATION_ERROR");
+});
+
+test("unsupported issue priority is rejected", async ({ request }) => {
+  const token = await login(request, "member@example.test");
+  const response = await request.post("/api/projects/1/issues", {
+    headers: { Authorization: `Bearer ${token}` },
+    data: {
+      title: "Valid title",
+      description: "Valid description for the boundary test.",
+      priority: "Urgent"
+    }
+  });
+  expect(response.status()).toBe(400);
+});
+
+test("whitespace-only comment is rejected", async ({ request }) => {
+  const token = await login(request, "member@example.test");
+  const response = await request.post("/api/issues/1/comments", {
+    headers: { Authorization: `Bearer ${token}` },
+    data: { body: "   " }
+  });
+  expect(response.status()).toBe(400);
+});
+
+test("project and user routes are registered without first listing projects", async ({ request }) => {
+  const adminToken = await login(request, "admin@example.test");
+  const memberToken = await login(request, "member@example.test");
+
+  const users = await request.get("/api/users", {
+    headers: { Authorization: `Bearer ${adminToken}` }
+  });
+  const project = await request.get("/api/projects/1", {
+    headers: { Authorization: `Bearer ${memberToken}` }
+  });
+
+  expect(users.status()).toBe(200);
+  expect(project.status()).toBe(200);
+});
+
+test("impossible due dates are rejected", async ({ request }) => {
+  const token = await login(request, "member@example.test");
+  const response = await request.post("/api/projects/1/issues", {
+    headers: { Authorization: `Bearer ${token}` },
+    data: {
+      title: "Invalid due date",
+      description: "A calendar-invalid due date must not be stored.",
+      priority: "Medium",
+      dueDate: "2025-02-29"
+    }
+  });
+
+  expect(response.status()).toBe(400);
+});
+
+test("concurrent issue creation allocates distinct keys and records history", async ({ request }) => {
+  const token = await login(request, "member@example.test");
+  const headers = { Authorization: `Bearer ${token}` };
+  const creates = await Promise.all(
+    ["Concurrent issue one", "Concurrent issue two"].map((title) =>
+      request.post("/api/projects/1/issues", {
+        headers,
+        data: {
+          title,
+          description: "Created concurrently to verify issue key allocation.",
+          priority: "Medium"
+        }
+      })
+    )
+  );
+
+  expect(creates.map((response) => response.status())).toEqual([201, 201]);
+  const issues = await Promise.all(creates.map((response) => response.json()));
+  expect(new Set(issues.map((issue) => issue.issue_key)).size).toBe(2);
+
+  for (const issue of issues) {
+    const history = await request.get(`/api/issues/${issue.id}/history`, { headers });
+    expect(history.status()).toBe(200);
+    expect((await history.json()).data).toContainEqual(
+      expect.objectContaining({ field_name: "created", new_value: issue.issue_key })
+    );
+  }
+});
