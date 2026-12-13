@@ -14,6 +14,7 @@ export default function IssuesPage({ user, onSignOut }: Props) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [status, setStatus] = useState("");
   const [priority, setPriority] = useState("");
   const [showCreate, setShowCreate] = useState(false);
@@ -24,32 +25,51 @@ export default function IssuesPage({ user, onSignOut }: Props) {
   const [total, setTotal] = useState(0);
   const [sortBy, setSortBy] = useState("createdAt");
   const [sortDirection, setSortDirection] = useState("desc");
+  const [refreshVersion, setRefreshVersion] = useState(0);
 
-  async function load() {
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setDebouncedSearch(search.trim()), 300);
+    return () => window.clearTimeout(timeout);
+  }, [search]);
+
+  useEffect(() => {
+    let active = true;
     setLoading(true);
     setError("");
-    try {
-      const params = new URLSearchParams();
-      if (search) params.set("search", search);
-      if (status) params.set("status", status);
-      if (priority) params.set("priority", priority);
-      params.set("page", String(page));
-      params.set("pageSize", "20");
-      params.set("sortBy", sortBy);
-      params.set("sortDirection", sortDirection);
-      const response = await api.request<{ data: Issue[]; pagination: { total: number } }>(
-        `/api/projects/${projectId}/issues${params.size ? `?${params}` : ""}`
-      );
-      setIssues(response.data);
-      setTotal(response.pagination.total);
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Unable to load issues.");
-    } finally {
-      setLoading(false);
-    }
-  }
 
-  useEffect(() => { void load(); }, [projectId, page, sortBy, sortDirection]);
+    if (search.trim() !== debouncedSearch) {
+      return () => { active = false; };
+    }
+
+    async function load() {
+      try {
+        const params = new URLSearchParams();
+        if (debouncedSearch) params.set("search", debouncedSearch);
+        if (status) params.set("status", status);
+        if (priority) params.set("priority", priority);
+        params.set("page", String(page));
+        params.set("pageSize", "20");
+        params.set("sortBy", sortBy);
+        params.set("sortDirection", sortDirection);
+        const response = await api.request<{ data: Issue[]; pagination: { total: number } }>(
+          `/api/projects/${projectId}/issues?${params}`
+        );
+        if (active) {
+          setIssues(response.data);
+          setTotal(response.pagination.total);
+        }
+      } catch (loadError) {
+        if (active) {
+          setError(loadError instanceof Error ? loadError.message : "Unable to load issues.");
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void load();
+    return () => { active = false; };
+  }, [projectId, page, sortBy, sortDirection, search, debouncedSearch, status, priority, refreshVersion]);
 
   async function createIssue(event: FormEvent) {
     event.preventDefault();
@@ -62,11 +82,14 @@ export default function IssuesPage({ user, onSignOut }: Props) {
       setTitle("");
       setDescription("");
       setShowCreate(false);
-      await load();
+      setPage(1);
+      setRefreshVersion((current) => current + 1);
     } catch (createError) {
       setError(createError instanceof Error ? createError.message : "Unable to create issue.");
     }
   }
+
+  const hasActiveFilters = Boolean(search.trim() || status || priority);
 
   return (
     <div className="app-shell">
@@ -108,18 +131,31 @@ export default function IssuesPage({ user, onSignOut }: Props) {
         )}
         <section className="filters" aria-label="Issue filters">
           <label htmlFor="search">Search</label>
-          <input id="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Title or description" />
+          <input
+            id="search"
+            type="search"
+            value={search}
+            onChange={(event) => { setSearch(event.target.value); setPage(1); }}
+            placeholder="Title or description"
+          />
           <label htmlFor="status-filter">Status</label>
-          <select id="status-filter" value={status} onChange={(event) => setStatus(event.target.value)}>
+          <select id="status-filter" value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>
             <option value="">All</option>
             <option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option>
           </select>
           <label htmlFor="priority-filter">Priority</label>
-          <select id="priority-filter" value={priority} onChange={(event) => setPriority(event.target.value)}>
+          <select id="priority-filter" value={priority} onChange={(event) => { setPriority(event.target.value); setPage(1); }}>
             <option value="">All</option>
             <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
           </select>
-          <button type="button" className="secondary" onClick={() => void load()}>Apply</button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => { setSearch(""); setStatus(""); setPriority(""); setPage(1); }}
+            disabled={!hasActiveFilters}
+          >
+            Clear filters
+          </button>
           <label htmlFor="sort-field">Sort</label>
           <select id="sort-field" value={sortBy} onChange={(event) => { setPage(1); setSortBy(event.target.value); }}>
             <option value="createdAt">Created</option>
@@ -133,7 +169,7 @@ export default function IssuesPage({ user, onSignOut }: Props) {
             <option value="asc">Ascending</option>
           </select>
         </section>
-        {loading ? <p>Loading issues...</p> : (
+        {loading ? <p className="loading-status" role="status" aria-live="polite">Loading issues...</p> : (
           <>
             <div className="issue-table" role="table" aria-label="Issue list">
               {issues.map((issue) => (
@@ -144,7 +180,12 @@ export default function IssuesPage({ user, onSignOut }: Props) {
                   <span className={`badge priority-${issue.priority.toLowerCase()}`}>{issue.priority}</span>
                 </Link>
               ))}
-              {!issues.length && <div className="empty-state"><h2>No matching issues</h2><p>Change the filters or create a new issue.</p></div>}
+              {!issues.length && (
+                <div className="empty-state">
+                  <h2>{hasActiveFilters ? "No matching issues" : "No issues yet"}</h2>
+                  <p>{hasActiveFilters ? "Try changing or clearing the filters." : "Create an issue to get started."}</p>
+                </div>
+              )}
             </div>
             <nav className="pagination" aria-label="Issue pages">
               <button type="button" className="secondary" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>Previous</button>
