@@ -1,4 +1,5 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
+import { getDemoIssueId, getDemoProjectId } from "../helpers/seeded-data";
 
 async function login(request: APIRequestContext, email: string) {
   const response = await request.post("/api/auth/login", {
@@ -10,7 +11,8 @@ async function login(request: APIRequestContext, email: string) {
 
 test("issue title boundary: too short is rejected", async ({ request }) => {
   const token = await login(request, "member@example.test");
-  const response = await request.post("/api/projects/1/issues", {
+  const projectId = await getDemoProjectId(request, token);
+  const response = await request.post(`/api/projects/${projectId}/issues`, {
     headers: { Authorization: `Bearer ${token}` },
     data: {
       title: "x",
@@ -25,7 +27,8 @@ test("issue title boundary: too short is rejected", async ({ request }) => {
 
 test("unsupported issue priority is rejected", async ({ request }) => {
   const token = await login(request, "member@example.test");
-  const response = await request.post("/api/projects/1/issues", {
+  const projectId = await getDemoProjectId(request, token);
+  const response = await request.post(`/api/projects/${projectId}/issues`, {
     headers: { Authorization: `Bearer ${token}` },
     data: {
       title: "Valid title",
@@ -38,7 +41,18 @@ test("unsupported issue priority is rejected", async ({ request }) => {
 
 test("whitespace-only comment is rejected", async ({ request }) => {
   const token = await login(request, "member@example.test");
-  const response = await request.post("/api/issues/1/comments", {
+  const projectId = await getDemoProjectId(request, token);
+  const createdIssue = await request.post(`/api/projects/${projectId}/issues`, {
+    headers: { Authorization: `Bearer ${token}` },
+    data: {
+      title: `Whitespace comment ${Date.now()}`,
+      description: "A valid issue created for the comment validation test.",
+      priority: "Medium"
+    }
+  });
+  expect(createdIssue.status()).toBe(201);
+  const issue = await createdIssue.json();
+  const response = await request.post(`/api/issues/${issue.id}/comments`, {
     headers: { Authorization: `Bearer ${token}` },
     data: { body: "   " }
   });
@@ -48,11 +62,12 @@ test("whitespace-only comment is rejected", async ({ request }) => {
 test("project and user routes are registered without first listing projects", async ({ request }) => {
   const adminToken = await login(request, "admin@example.test");
   const memberToken = await login(request, "member@example.test");
+  const projectId = await getDemoProjectId(request, memberToken);
 
   const users = await request.get("/api/users", {
     headers: { Authorization: `Bearer ${adminToken}` }
   });
-  const project = await request.get("/api/projects/1", {
+  const project = await request.get(`/api/projects/${projectId}`, {
     headers: { Authorization: `Bearer ${memberToken}` }
   });
 
@@ -62,7 +77,8 @@ test("project and user routes are registered without first listing projects", as
 
 test("impossible due dates are rejected", async ({ request }) => {
   const token = await login(request, "member@example.test");
-  const response = await request.post("/api/projects/1/issues", {
+  const projectId = await getDemoProjectId(request, token);
+  const response = await request.post(`/api/projects/${projectId}/issues`, {
     headers: { Authorization: `Bearer ${token}` },
     data: {
       title: "Invalid due date",
@@ -77,10 +93,11 @@ test("impossible due dates are rejected", async ({ request }) => {
 
 test("concurrent issue creation allocates distinct keys and records history", async ({ request }) => {
   const token = await login(request, "member@example.test");
+  const projectId = await getDemoProjectId(request, token);
   const headers = { Authorization: `Bearer ${token}` };
   const creates = await Promise.all(
     ["Concurrent issue one", "Concurrent issue two"].map((title) =>
-      request.post("/api/projects/1/issues", {
+      request.post(`/api/projects/${projectId}/issues`, {
         headers,
         data: {
           title,

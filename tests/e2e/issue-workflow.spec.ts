@@ -6,6 +6,15 @@ test("member can create an issue and change its status", async ({ page, request 
   });
   expect(login.ok()).toBeTruthy();
   const auth = await login.json();
+  const projects = await request.get("/api/projects?page=1&pageSize=100", {
+    headers: { Authorization: `Bearer ${auth.token}` }
+  });
+  expect(projects.ok()).toBeTruthy();
+  const projectList = await projects.json();
+  const project = projectList.data.find(
+    (item: { name: string }) => item.name === "Demo Commerce"
+  );
+  expect(project).toBeDefined();
 
   await page.addInitScript(({ token, user }) => {
     localStorage.setItem("bugtracker_token", token);
@@ -13,7 +22,7 @@ test("member can create an issue and change its status", async ({ page, request 
   }, { token: auth.token, user: auth.user });
 
   const issueTitle = `Browser issue ${Date.now()}`;
-  await page.goto("/projects/1/issues");
+  await page.goto(`/projects/${project.id}/issues`);
   await page.getByRole("button", { name: "Create issue" }).click();
   await page.getByLabel("Title").fill(issueTitle);
   await page.getByLabel("Description").fill("Created by the Playwright critical workflow.");
