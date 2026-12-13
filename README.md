@@ -1,12 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/overview.svg" alt="Architecture overview: React web app, Express API, PostgreSQL, Playwright, and GitHub Actions" width="100%">
-
 <h1>Bug Tracker QA Portfolio</h1>
 
 <h3>Full-stack issue tracking · Practical quality engineering · Playwright automation</h3>
-
-<img src="docs/assets/typing.svg" alt="Build. Test. Track." width="680">
 
 <p>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 20 or newer"></a>
@@ -14,6 +10,7 @@
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white" alt="React 19"></a>
   <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16"></a>
   <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Tests-Playwright-2E8B57?style=flat-square&logo=playwright&logoColor=white" alt="Playwright tests"></a>
+  <a href="https://github.com/ArshiBansal/qa_automation_bug_tracker/actions/workflows/pull-request.yml"><img src="https://img.shields.io/github/actions/workflow/status/ArshiBansal/qa_automation_bug_tracker/pull-request.yml?branch=main&style=flat-square&label=PR%20checks" alt="Pull-request checks status"></a>
   <a href=".github/workflows/"><img src="https://img.shields.io/badge/CI-GitHub_Actions-6D28D9?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License"></a>
 </p>
@@ -32,7 +29,9 @@
 
 - [The QA problem this project solves](#the-qa-problem-this-project-solves)
 - [Features](#features)
+- [Quality mindset](#quality-mindset)
 - [Architecture and QA workflow](#architecture-and-qa-workflow)
+- [Test strategy](#test-strategy)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -48,15 +47,23 @@
 
 Issue tracking is more than a set of CRUD screens: access boundaries, validation, workflow transitions, persistence, and history all need to behave consistently across the UI and API. This project provides a working bug-tracking application and a test strategy for exercising those behaviors end to end.
 
+## Quality Mindset
+
+<div align="center">
+<img src="docs/assets/typing.svg" alt="Quality workflow: define expected behavior, test important boundaries, and report evidence clearly" width="780">
+</div>
+
+The guiding idea is simple: **make expected behavior explicit, challenge its boundaries, and report only what the evidence supports.** This is a local SVG asset, not a third-party typing-image service.
+
 ## Features
 
-| Area | Implementation and QA focus |
-|---|---|
-| **Authentication and authorization** | JWT sign-in with global user roles and project memberships; protected access is checked by the API |
-| **Issue lifecycle** | Validated creation and updates, controlled status transitions, membership-aware assignment, comments, and transactional change history |
-| **Issue discovery** | Title/description search, status/priority/assignee filters, sorting, and deterministic pagination |
-| **Automated quality** | Unit tests plus Playwright API, browser end-to-end, and axe accessibility checks |
-| **Continuous integration** | Secret scanning, dependency audit, static checks, Chromium pull-request coverage, and scheduled cross-browser regression |
+| Icon | Area | Implementation and QA focus |
+|---|---|---|
+| 🔐 | **Authentication and authorization** | JWT sign-in with global user roles and project memberships; protected access is checked by the API |
+| 🐞 | **Issue lifecycle** | Validated creation and updates, controlled status transitions, membership-aware assignment, comments, and transactional change history |
+| 🔎 | **Issue discovery** | Title/description search, status/priority/assignee filters, sorting, and deterministic pagination |
+| 🧪 | **Automated quality** | Unit tests plus Playwright API, browser end-to-end, and axe accessibility checks |
+| ⚙️ | **Continuous integration** | Secret scanning, dependency audit, static checks, Chromium pull-request coverage, and scheduled cross-browser regression |
 
 ### Technology stack
 
@@ -72,15 +79,13 @@ The API contract is documented in [OpenAPI 3.1](apps/api/openapi.yaml).
 
 ## Architecture and QA workflow
 
-```mermaid
-graph TD
-    A[Code or documentation change] --> B[Pull request workflow]
-    B --> C[Security and quality checks]
-    C --> D[Chromium Playwright tests]
-    E[Nightly workflow] --> F[Cross browser Playwright tests]
-    D --> G[Reports and evidence artifacts]
-    F --> G
-```
+<div align="center">
+<img src="docs/assets/overview.svg" alt="Architecture overview: React web app, Express API, PostgreSQL, Playwright, and GitHub Actions" width="900">
+</div>
+
+<div align="center">
+<img src="docs/assets/ci-workflow.svg" alt="Continuous integration diagram showing pull-request checks and scheduled cross-browser regression with test evidence artifacts" width="900">
+</div>
 
 Quality is planned and reported across requirements, test cases, execution, and evidence:
 
@@ -88,6 +93,22 @@ Quality is planned and reported across requirements, test cases, execution, and 
 2. Link it to scenarios in the [test case inventory](docs/qa/test-cases.csv) and [traceability matrix](docs/qa/traceability-matrix.md).
 3. Run automated and manual checks described in the [test plan](docs/qa/test-plan.md).
 4. Record observed outcomes in the [test summary](docs/qa/test-summary-template.md); use the [defect log](docs/qa/defect-log.md) for reproducible failures.
+
+## Test Strategy
+
+<div align="center">
+<img src="docs/assets/test-strategy.svg" alt="Test strategy: requirements lead to API, browser, accessibility, and exploratory checks, with evidence recorded for review" width="780">
+</div>
+
+The suite combines rule-level checks with database-backed API coverage and browser journeys. Accessibility scans target key screens; exploratory charters probe sequences and failure states that are difficult to exhaustively automate.
+
+| Layer | What it checks | Where to find it |
+|---|---|---|
+| Unit | Input rules and status-transition logic | API rule tests |
+| API / integration | Authentication, authorization, persistence, validation, and history | [`tests/api/`](tests/api/) |
+| Browser end-to-end | Login, project management, issue workflows, and filtering | [`tests/e2e/`](tests/e2e/) |
+| Accessibility | Automated scans of login, projects, issue list, and issue detail | [`tests/accessibility/`](tests/accessibility/) |
+| Exploratory | Error recovery, permission boundaries, and unexpected sequences | [Exploratory charters](docs/qa/exploratory-charters.md) |
 
 ## Prerequisites
 
@@ -140,7 +161,7 @@ The seed script creates fictional local accounts:
 
 ## Running the tests
 
-Run checks from the repository root:
+Run focused checks from the repository root:
 
 ```bash
 npm run typecheck
@@ -149,8 +170,19 @@ npm test
 npm run test:api
 npm run test:e2e
 npm run test:accessibility
-npm run test:playwright -- --project=chromium
 npm run build
+```
+
+For the full Playwright suite across Chromium, Firefox, and WebKit:
+
+```bash
+npm run test:playwright
+```
+
+For pull-request-equivalent Chromium coverage:
+
+```bash
+npm run test:playwright -- --project=chromium
 ```
 
 For browser-based tests, install the browser binaries first: `npx playwright install chromium` for Chromium coverage or `npx playwright install` for all configured browsers. Playwright starts the API and web servers for test runs; PostgreSQL must be running, migrated, and seeded.

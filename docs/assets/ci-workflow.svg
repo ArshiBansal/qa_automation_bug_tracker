@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300" role="img" aria-labelledby="title description">
+  <title id="title">Continuous integration workflow</title>
+  <desc id="description">Pull requests run security checks, static checks, unit and API tests, a build, and Chromium browser tests. Nightly runs cover Chromium, Firefox, and WebKit. Both workflows upload test evidence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 24px system-ui, sans-serif; fill: #0f172a; }
+      .label { font: 700 17px system-ui, sans-serif; fill: #0f172a; }
+      .detail { font: 14px system-ui, sans-serif; fill: #334155; }
+      .box { stroke-width: 2; rx: 15; }
+      .arrow { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1080" height="300" rx="22" fill="#f8fafc"/>
+  <text x="36" y="46" class="title">Continuous integration: fast feedback and browser coverage</text>
+
+  <rect x="36" y="83" width="170" height="76" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="121" y="114" text-anchor="middle" class="label">Pull request</text>
+  <text x="121" y="138" text-anchor="middle" class="detail">Every proposed change</text>
+
+  <rect x="250" y="83" width="270" height="76" class="box" fill="#ccfbf1" stroke="#0f766e"/>
+  <text x="385" y="114" text-anchor="middle" class="label">Security and quality</text>
+  <text x="385" y="138" text-anchor="middle" class="detail">Secret scan · audit · type · lint · unit</text>
+
+  <rect x="564" y="83" width="210" height="76" class="box" fill="#dcfce7" stroke="#15803d"/>
+  <text x="669" y="114" text-anchor="middle" class="label">Build and test</text>
+  <text x="669" y="138" text-anchor="middle" class="detail">Build · Chromium suite</text>
+
+  <rect x="818" y="83" width="226" height="76" class="box" fill="#e2e8f0" stroke="#475569"/>
+  <text x="931" y="114" text-anchor="middle" class="label">Evidence artifacts</text>
+  <text x="931" y="138" text-anchor="middle" class="detail">Playwright report and results</text>
+
+  <path d="M206 121 H240" class="arrow"/>
+  <path d="M520 121 H554" class="arrow"/>
+  <path d="M774 121 H808" class="arrow"/>
+
+  <rect x="36" y="198" width="170" height="70" class="box" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="121" y="228" text-anchor="middle" class="label">Nightly run</text>
+  <text x="121" y="250" text-anchor="middle" class="detail">Scheduled regression</text>
+
+  <rect x="250" y="198" width="524" height="70" class="box" fill="#f1f5f9" stroke="#475569"/>
+  <text x="512" y="228" text-anchor="middle" class="label">Playwright browser matrix</text>
+  <text x="512" y="250" text-anchor="middle" class="detail">API + end-to-end + accessibility · Chromium · Firefox · WebKit</text>
+
+  <rect x="818" y="198" width="226" height="70" class="box" fill="#e2e8f0" stroke="#475569"/>
+  <text x="931" y="228" text-anchor="middle" class="label">Evidence artifacts</text>
+  <text x="931" y="250" text-anchor="middle" class="detail">Review run results and versions</text>
+
+  <path d="M206 233 H240" class="arrow"/>
+  <path d="M774 233 H808" class="arrow"/>
+</svg>

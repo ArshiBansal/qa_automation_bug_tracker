@@ -1,13 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="100" viewBox="0 0 680 100" role="img" aria-labelledby="title description">
-  <title id="title">Build. Test. Track.</title>
-  <desc id="description">A typing-style animated title for the bug tracker QA portfolio.</desc>
-  <rect width="680" height="100" rx="18" fill="#f8fafc"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-labelledby="title description">
+  <title id="title">Quality is a workflow</title>
+  <desc id="description">An animated typing-style message: Specify behavior. Verify boundaries. Report evidence.</desc>
+  <rect x="1" y="1" width="898" height="178" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="28" y="30" width="8" height="120" rx="4" fill="#0f766e"/>
+  <text x="58" y="58" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#475569">QUALITY ENGINEERING, IN PRACTICE</text>
   <defs>
     <clipPath id="typing">
-      <rect x="28" y="16" width="420" height="66">
-        <animate attributeName="width" values="0;420;420;0;0" keyTimes="0;0.5;0.78;0.8;1" dur="6s" repeatCount="indefinite"/>
+      <rect x="58" y="74" width="770" height="56">
+        <animate attributeName="width" values="0;770;770;0" keyTimes="0;0.48;0.82;1" dur="8s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
   </defs>
-  <text x="28" y="67" clip-path="url(#typing)" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#0f172a">Build. Test. Track.</text>
+  <text x="58" y="116" clip-path="url(#typing)" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Specify behavior. Verify boundaries. Report evidence.</text>
+  <rect x="60" y="137" width="10" height="3" rx="1.5" fill="#0f766e">
+    <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+  </rect>
 </svg>
