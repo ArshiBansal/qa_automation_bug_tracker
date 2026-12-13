@@ -1,6 +1,17 @@
 # Test plan
 
+[← Back to project README](../../README.md)
+
 This plan describes the quality scope for the bug tracker and how evidence is evaluated.
+
+## Contents
+
+- [Scope](#scope)
+- [Test levels](#test-levels)
+- [Priority](#priority)
+- [Browser and CI coverage](#browser-and-ci-coverage)
+- [Entry criteria](#entry-criteria)
+- [Exit criteria](#exit-criteria)
 
 ## Scope
 

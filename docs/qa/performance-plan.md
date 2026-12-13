@@ -1,6 +1,15 @@
 # Local performance plan
 
+[← Back to project README](../../README.md)
+
 This protocol describes a **local demonstration workload**, not a production service-level agreement (SLA).
+
+## Contents
+
+- [Measurement protocol](#measurement-protocol)
+- [Endpoints and thresholds](#endpoints-and-thresholds)
+- [Run metadata](#run-metadata)
+- [Results](#results)
 
 ## Measurement protocol
 

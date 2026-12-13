@@ -1,41 +1,91 @@
+<div align="center">
+
+<img src="docs/assets/overview.svg" alt="Architecture overview: React web app, Express API, PostgreSQL, Playwright, and GitHub Actions" width="100%">
+
 # Bug Tracker QA Portfolio
 
-![Build. Test. Track.](docs/assets/typing.svg)
+### Full-stack issue tracking · Practical quality engineering · Playwright automation
 
-![A diagram showing the React web app, Express API, PostgreSQL, and automated QA checks](docs/assets/overview.svg)
+<img src="docs/assets/typing.svg" alt="Build. Test. Track." width="680">
 
-**A full-stack bug tracker built to demonstrate practical quality engineering.** The project combines a React and TypeScript interface, a Node.js and Express API, PostgreSQL persistence, Playwright coverage, and GitHub Actions.
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Playwright](https://img.shields.io/badge/Tests-Playwright-2E8B57?style=flat-square&logo=playwright&logoColor=white)](https://playwright.dev/)
+[![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-6D28D9?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
 
-> [!NOTE]
-> This is a local-development and QA portfolio project. Seed accounts and sample data are fictional; do not use the example credentials outside a local environment.
+*Fictional development data · Server-enforced permissions · Evidence-led testing*
 
-## At a glance
+</div>
 
-| Area | What is included |
+---
+
+> **Project principle:** verify expected behavior with reproducible tests, and be clear about what the evidence does—and does not—show.
+>
+> This is a local-development and QA portfolio project, not a production service.
+
+## Contents
+
+- [Project focus](#project-focus)
+- [Quality workflow](#quality-workflow)
+- [Quick start](#quick-start)
+- [Development accounts](#development-accounts)
+- [Validation](#validation)
+- [Continuous integration](#continuous-integration)
+- [Project structure](#project-structure)
+- [Documentation](#documentation)
+- [Contributing and security](#contributing-and-security)
+- [License](#license)
+
+## Project focus
+
+The Bug Tracker demonstrates a complete issue-management workflow backed by a testable API and relational data store.
+
+| Area | Capabilities |
 |---|---|
-| Web | React single-page app written in TypeScript |
-| API | Express REST API with request validation and authorization |
-| Data | PostgreSQL schema, migrations, and seed script |
-| Quality | Unit tests and Playwright API, end-to-end, and accessibility coverage |
-| Automation | GitHub Actions checks and scheduled browser coverage |
+| **Projects and access** | Sign-in, project membership, and server-side authorization for admin, member, and viewer roles |
+| **Issue workflow** | Create and update issues, validate status transitions, assign members, and retain change history |
+| **Collaboration** | Project-scoped issue comments and access-controlled details |
+| **Discovery** | Search, filtering, sorting, and deterministic pagination |
+| **Quality engineering** | Unit/API integration, browser end-to-end, accessibility, and exploratory test coverage |
+| **Delivery** | Pull-request checks and scheduled cross-browser regression in GitHub Actions |
 
-## Project map
+The application uses a React and TypeScript web client, a Node.js/Express API, PostgreSQL, and Playwright. The API contract is documented in [OpenAPI 3.1](apps/api/openapi.yaml).
 
-```text
-apps/
-  api/          Express REST API, OpenAPI contract, and database setup
-  web/          React single-page application
-tests/          Playwright API, end-to-end, accessibility, and helpers
-docs/           Architecture, setup, requirements, and QA plans
-evidence/       Secret-safe screenshots, traces, and test reports
-.github/        CI workflow definitions
+## Quality workflow
+
+```mermaid
+flowchart LR
+    Change["Code or documentation change"] --> PR["Pull-request workflow"]
+    PR --> Checks["Secret scan · dependency audit<br/>typecheck · lint · unit tests · build"]
+    Checks --> Chromium["Playwright Chromium suite"]
+    Schedule["Nightly schedule"] --> Browsers["Playwright: Chromium · Firefox · WebKit"]
+    Chromium --> Artifacts["Test reports and evidence artifacts"]
+    Browsers --> Artifacts
 ```
 
-## Get started
+Quality is planned and reported across requirements, test cases, execution, and evidence:
+
+1. Define expected behavior in the [acceptance criteria](docs/requirements/acceptance-criteria.md).
+2. Link it to scenarios in the [test case inventory](docs/qa/test-cases.csv) and [traceability matrix](docs/qa/traceability-matrix.md).
+3. Run automated and manual checks described in the [test plan](docs/qa/test-plan.md).
+4. Record observed outcomes in the [test summary](docs/qa/test-summary-template.md); use the [defect log](docs/qa/defect-log.md) for reproducible failures.
+
+## Quick start
 
 **Prerequisites:** Node.js 20+, npm 10+, and PostgreSQL 16+ or Docker Compose.
 
 From the repository root:
+
+Copy `.env.example` to `.env` first:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+On macOS/Linux, use `cp .env.example .env` instead. Then install dependencies and start the application:
 
 ```bash
 npm ci
@@ -45,9 +95,11 @@ npm run db:seed
 npm run dev
 ```
 
-The web app is at <http://localhost:5173>; the API is at <http://localhost:3001>. For Windows-specific setup, environment variables, and database reset instructions, see [Local setup](docs/setup.md).
+The web app is at <http://localhost:5173> and the API at <http://localhost:3001>. See [Local setup](docs/setup.md) for environment details, Playwright browser installation, and database reset guidance.
 
-### Development-only seed accounts
+## Development accounts
+
+The seed script creates fictional local accounts:
 
 | Role | Email | Password |
 |---|---|---|
@@ -55,9 +107,12 @@ The web app is at <http://localhost:5173>; the API is at <http://localhost:3001>
 | Member | `member@example.test` | `ChangeMe123!` |
 | Viewer | `viewer@example.test` | `ChangeMe123!` |
 
-These accounts are created by the local seed script and use fictional credentials. **Never reuse them for a real service.**
+> [!CAUTION]
+> These credentials are for local development only. Never reuse them for a real service or commit real credentials, tokens, or user data.
 
-## Run checks
+## Validation
+
+Run the project checks from the repository root:
 
 ```bash
 npm run typecheck
@@ -70,23 +125,58 @@ npm run test:playwright -- --project=chromium
 npm run build
 ```
 
-Pull-request CI runs secret scanning, dependency auditing, type checks, lint, unit/API integration tests, builds, and Chromium UI/accessibility smoke coverage. Nightly workflows run the Playwright suites across Chromium, Firefox, and WebKit and retain reports as workflow artifacts. Check workflow results for actual browser versions and outcomes.
+For browser-based tests, install the browser binaries first: `npx playwright install chromium` for Chromium coverage or `npx playwright install` for all configured browsers. Playwright starts the API and web servers for test runs; PostgreSQL must be running, migrated, and seeded.
+
+Automated accessibility checks cover the login, projects, issue-list, and issue-detail pages. The current axe helper disables its color-contrast rule, so a passing run does **not** establish contrast conformance; see the [test plan](docs/qa/test-plan.md) for coverage limits.
+
+## Continuous integration
+
+| Workflow | Coverage |
+|---|---|
+| Pull request | Gitleaks secret scan, `npm audit`, typecheck, lint, API unit/integration tests, build, and Playwright Chromium suite |
+| Nightly | API, end-to-end, and accessibility suites on Chromium, Firefox, and WebKit |
+
+Workflows report the browser versions they execute and upload Playwright reports/results as artifacts. Review the actual workflow run for pass/fail status; this README describes configured checks, not a claim that a particular run passed.
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `apps/api/` | Express API, database setup, and OpenAPI contract |
+| `apps/web/` | React single-page application |
+| `tests/api/` | API authorization, validation, and integration tests |
+| `tests/e2e/` | Browser workflows and issue-list coverage |
+| `tests/accessibility/` | Axe-based page and form-error checks |
+| `tests/helpers/` | Shared test setup and seeded-data helpers |
+| `docs/` | Architecture, requirements, test planning, and QA records |
+| `evidence/` | Guidance for secret-safe test artifacts |
+| `.github/workflows/` | Pull-request and nightly CI workflows |
 
 ## Documentation
 
-| Guide | What it covers |
+| Guide | Purpose |
 |---|---|
-| [Architecture](docs/architecture.md) | Runtime components, data rules, and error responses |
-| [API contract](apps/api/openapi.yaml) | OpenAPI 3.1 request, response, and authentication schemas |
-| [Local setup](docs/setup.md) | Windows setup, environment, database, and checks |
-| [Acceptance criteria](docs/requirements/acceptance-criteria.md) | Functional requirements and product decisions |
-| [Permissions](docs/requirements/permission-matrix.md) | Global roles and project-level access |
+| [Architecture](docs/architecture.md) | Components, access rules, data handling, and API errors |
+| [Local setup](docs/setup.md) | Windows setup, environment, database, test commands, and browsers |
+| [Acceptance criteria](docs/requirements/acceptance-criteria.md) | Functional and accessibility requirements |
+| [Permission matrix](docs/requirements/permission-matrix.md) | Global roles and project-level permissions |
 | [Test plan](docs/qa/test-plan.md) | Scope, levels, priorities, and entry/exit criteria |
 | [Test cases](docs/qa/test-cases.csv) | Machine-readable scenario inventory |
-| [Traceability](docs/qa/traceability-matrix.md) | Requirement-to-test coverage |
-| [Exploratory charters](docs/qa/exploratory-charters.md) | Time-boxed exploratory sessions |
-| [Risk register](docs/qa/risk-register.md) | QA risks and mitigations |
+| [Traceability matrix](docs/qa/traceability-matrix.md) | Requirements mapped to scenarios and coverage |
+| [Exploratory charters](docs/qa/exploratory-charters.md) | Time-boxed manual test sessions |
+| [Risk register](docs/qa/risk-register.md) | QA risks, mitigations, and evidence to review |
 | [Performance plan](docs/qa/performance-plan.md) | Local workload protocol and result template |
-| [Defect log](docs/qa/defect-log.md) | Reproducible defect reporting template |
-| [Test summary](docs/qa/test-summary-template.md) | Run reporting and quality recommendation |
+| [Defect log](docs/qa/defect-log.md) | Reproducible defect-report template |
+| [Test summary](docs/qa/test-summary-template.md) | Run results, coverage, limitations, and recommendation |
 | [Evidence guidance](evidence/README.md) | Safe handling of screenshots, traces, and reports |
+| [API contract](apps/api/openapi.yaml) | OpenAPI 3.1 endpoints, schemas, and authentication |
+
+## Contributing and security
+
+Contributions should preserve server-side authorization, add focused tests for behavior changes, and avoid committing generated reports, secrets, or real user data. Run the relevant checks above before proposing a change.
+
+This repository does not include a separate contribution or vulnerability-reporting policy. Do not post credentials, tokens, personal data, or sensitive reproduction details in a public issue.
+
+## License
+
+Distributed under the [MIT License](LICENSE).

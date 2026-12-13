@@ -1,6 +1,15 @@
 # Test summary
 
+[← Back to project README](../../README.md)
+
 Copy this template for a completed run. Report observed results only; identify manual coverage, skips, and limitations.
+
+## Contents
+
+- [Run information](#run-information)
+- [Results](#results)
+- [Coverage and open items](#coverage-and-open-items)
+- [Quality recommendation](#quality-recommendation)
 
 ## Run information
 

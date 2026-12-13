@@ -1,5 +1,7 @@
 # Requirements traceability matrix
 
+[← Back to project README](../../README.md)
+
 Use this matrix to follow each functional and non-functional requirement to its test scenarios and planned automation.
 
 ```mermaid

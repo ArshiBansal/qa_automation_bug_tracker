@@ -1,6 +1,17 @@
 # Exploratory charters
 
+[← Back to project README](../../README.md)
+
 Run each charter as a focused session. Record the build, environment, paths explored, observations, and any reproducible defects.
+
+## Contents
+
+- [`AUTH-EX1` — Authentication recovery](#auth-ex1--authentication-recovery)
+- [`EDIT-EX1` — Rapid issue updates](#edit-ex1--rapid-issue-updates)
+- [`LIST-EX1` — Search and pagination](#list-ex1--search-and-pagination)
+- [`AUTHZ-EX1` — Permission boundaries](#authz-ex1--permission-boundaries)
+- [`ERROR-EX1` — Failure recovery](#error-ex1--failure-recovery)
+- [Session record](#session-record)
 
 | Charter | Focus | Timebox | Priority |
 |---|---|---:|---|
@@ -32,3 +43,17 @@ Stop or delay the API during create, update, comment, and sign-in operations. Ch
 
 > [!IMPORTANT]
 > Use fictional accounts and redact secrets from all captured evidence.
+
+## Session record
+
+Capture a short record for each session so findings can be reproduced and triaged:
+
+```text
+Charter and tester:
+Build/commit:
+Date, time, and timebox:
+Environment and browser/version:
+Areas and sequences explored:
+Observations and evidence links:
+Defect IDs or follow-up actions:
+```

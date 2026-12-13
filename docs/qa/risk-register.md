@@ -1,5 +1,7 @@
 # Risk register
 
+[← Back to project README](../../README.md)
+
 Priorities indicate relative test focus: **P0** is critical, **P1** is high, and **P2** is important but lower urgency.
 
 | ID | Risk | Priority | Mitigation | Evidence to review |

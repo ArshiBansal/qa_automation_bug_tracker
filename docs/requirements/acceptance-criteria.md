@@ -1,6 +1,16 @@
 # Acceptance criteria
 
+[← Back to project README](../../README.md)
+
 These functional requirements define expected product behavior and are the basis for the [test plan](../qa/test-plan.md) and [traceability matrix](../qa/traceability-matrix.md).
+
+## Contents
+
+- [Functional requirements](#functional-requirements)
+- [Accessibility requirement](#non-functional-requirement)
+- [Business decisions](#business-decisions)
+
+## Functional requirements
 
 | ID | Acceptance criterion |
 |---|---|

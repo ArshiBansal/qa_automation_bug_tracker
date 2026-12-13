@@ -1,6 +1,14 @@
 # Architecture
 
+[← Back to project README](../README.md)
+
 The application separates the browser interface, REST API, and relational data store. The diagram shows the main runtime and test boundaries.
+
+## Contents
+
+- [Runtime responsibilities](#runtime-responsibilities)
+- [Data and access rules](#data-and-access-rules)
+- [Error response](#error-response)
 
 ```mermaid
 flowchart LR

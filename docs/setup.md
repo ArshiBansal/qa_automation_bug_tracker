@@ -1,6 +1,17 @@
 # Local setup
 
+[← Back to project README](../README.md)
+
 Use this guide to run the application and its QA checks on a development machine.
+
+## Contents
+
+- [Requirements](#requirements)
+- [Windows setup](#windows)
+- [Environment variables](#environment-variables)
+- [Reset the local database](#reset-the-local-database)
+- [Run checks](#run-checks)
+- [Playwright browser setup](#playwright-browser-setup)
 
 ## Requirements
 

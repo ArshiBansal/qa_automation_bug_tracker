@@ -1,5 +1,7 @@
 # Role and permission matrix
 
+[← Back to project README](../../README.md)
+
 The application has **global user roles** and **project membership roles**. Project-scoped actions require access to that project; API routes enforce authorization independently of the visible UI.
 
 | Action | Global admin | Project member | Project viewer |
