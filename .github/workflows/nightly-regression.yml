@@ -1,0 +1,47 @@
+name: Nightly regression
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: bugtracker
+          POSTGRES_USER: bugtracker
+          POSTGRES_PASSWORD: bugtracker
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bugtracker -d bugtracker"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://bugtracker:bugtracker@localhost:5432/bugtracker
+      JWT_SECRET: github-actions-nightly-test-only-secret
+      CORS_ORIGIN: http://127.0.0.1:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npx playwright install --with-deps
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-playwright-results
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
