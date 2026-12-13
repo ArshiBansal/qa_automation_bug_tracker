@@ -1,26 +1,33 @@
 # Defect log
 
-No defects have been claimed until a build is reproduced and evidence is retained.
+Use this template to record reproducible defects. **No defect is confirmed until the behavior is reproduced and its evidence is retained.**
 
-## Defect template
+> [!NOTE]
+> Redact tokens, passwords, personal information, and sensitive request data from screenshots, traces, and logs before attaching them.
+
+## Defect report template
+
+Copy this section for each report and replace the placeholders:
 
 ```markdown
-## DEF-001: Concise title
+## DEF-001: Concise, observable title
 
 - Build/commit:
 - Environment:
 - Browser/version:
 - Severity:
 - Priority:
-- Precondition:
-- Reproduction:
+- Preconditions:
+- Steps to reproduce:
   1.
   2.
-- Expected:
-- Actual:
+- Expected result:
+- Actual result:
 - Reproducibility:
-- Evidence:
-- Requirement:
+- Evidence (redacted path or link):
+- Requirement/test case:
 - Workaround:
-- Retest result:
+- Retest build and result:
 ```
+
+Keep the title factual and concise. Separate what was observed from what is suspected to cause it.

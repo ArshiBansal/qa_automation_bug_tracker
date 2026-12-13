@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">Bug Tracker QA project overview</title>
+  <desc id="description">The React web app and Playwright checks connect to the Express API, which persists data in PostgreSQL. GitHub Actions runs the automated quality checks.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 25px system-ui, sans-serif; fill: #0f172a; }
+      .label { font: 700 19px system-ui, sans-serif; fill: #0f172a; }
+      .detail { font: 15px system-ui, sans-serif; fill: #334155; }
+      .edge { stroke: #64748b; stroke-width: 3; marker-end: url(#arrow); }
+      .box { stroke-width: 2; rx: 18; }
+    </style>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="#f8fafc"/>
+  <text x="52" y="58" class="title">A full-stack application with quality checks at every layer</text>
+
+  <rect x="52" y="103" width="245" height="112" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="174" y="145" text-anchor="middle" class="label">React web app</text>
+  <text x="174" y="176" text-anchor="middle" class="detail">TypeScript interface</text>
+
+  <rect x="390" y="103" width="245" height="112" class="box" fill="#ccfbf1" stroke="#0f766e"/>
+  <text x="512" y="145" text-anchor="middle" class="label">Express API</text>
+  <text x="512" y="176" text-anchor="middle" class="detail">Validation and access checks</text>
+
+  <rect x="728" y="103" width="245" height="112" class="box" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="850" y="145" text-anchor="middle" class="label">PostgreSQL</text>
+  <text x="850" y="176" text-anchor="middle" class="detail">Persistent application data</text>
+
+  <path d="M297 159 H380" class="edge"/>
+  <path d="M635 159 H718" class="edge"/>
+
+  <rect x="205" y="265" width="330" height="62" class="box" fill="#dcfce7" stroke="#15803d"/>
+  <text x="370" y="291" text-anchor="middle" class="label">Playwright</text>
+  <text x="370" y="314" text-anchor="middle" class="detail">API, browser, and accessibility checks</text>
+
+  <rect x="665" y="265" width="330" height="62" class="box" fill="#e2e8f0" stroke="#475569"/>
+  <text x="830" y="291" text-anchor="middle" class="label">GitHub Actions</text>
+  <text x="830" y="314" text-anchor="middle" class="detail">Pull-request and scheduled workflows</text>
+
+  <path d="M535 296 H655" class="edge"/>
+</svg>

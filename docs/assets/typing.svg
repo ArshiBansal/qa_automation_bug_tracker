@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="100" viewBox="0 0 680 100" role="img" aria-labelledby="title description">
+  <title id="title">Build. Test. Track.</title>
+  <desc id="description">A typing-style animated title for the bug tracker QA portfolio.</desc>
+  <rect width="680" height="100" rx="18" fill="#f8fafc"/>
+  <defs>
+    <clipPath id="typing">
+      <rect x="28" y="16" width="420" height="66">
+        <animate attributeName="width" values="0;420;420;0;0" keyTimes="0;0.5;0.78;0.8;1" dur="6s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <text x="28" y="67" clip-path="url(#typing)" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#0f172a">Build. Test. Track.</text>
+</svg>

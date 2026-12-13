@@ -2,14 +2,21 @@ openapi: 3.1.0
 info:
   title: Bug Tracker API
   version: 1.0.0
-  description: REST API for the Bug Tracker application.
+  description: >-
+    Development REST API for the Bug Tracker application. Protected endpoints
+    use bearer JWT authentication. This contract documents request validation,
+    project-scoped access, pagination, and JSON error responses.
 servers:
   - url: http://localhost:3001
 tags:
   - name: Health
+    description: Service health checks.
   - name: Authentication
+    description: Sign-in and global user-account operations.
   - name: Projects
+    description: Project access, creation, and membership operations.
   - name: Issues
+    description: Project issues, comments, and change history.
 components:
   securitySchemes:
     bearerAuth:

@@ -1,36 +1,34 @@
 # Exploratory charters
 
-## AUTH-EX1: Authentication recovery
+Run each charter as a focused session. Record the build, environment, paths explored, observations, and any reproducible defects.
 
-- Explore sign-in, sign-out, refresh, protected URLs, expired sessions, and invalid credentials.
-- Timebox: 30 minutes.
-- Priority: P0.
-- Evidence: screenshots, network responses with secrets removed, and exact reproduction steps.
+| Charter | Focus | Timebox | Priority |
+|---|---|---:|---|
+| `AUTH-EX1` | Authentication recovery | 30 min | P0 |
+| `EDIT-EX1` | Rapid issue updates | 45 min | P0/P1 |
+| `LIST-EX1` | Search and pagination | 30 min | P2 |
+| `AUTHZ-EX1` | Permission boundaries | 45 min | P0 |
+| `ERROR-EX1` | Failure recovery | 30 min | P1 |
 
-## EDIT-EX1: Rapid issue updates
+## `AUTH-EX1` — Authentication recovery
 
-- Explore repeated title, priority, severity, assignee, due-date, and status changes.
-- Include refresh, back-navigation, concurrent edits, and invalid transitions.
-- Timebox: 45 minutes.
-- Priority: P0/P1.
+Explore sign-in and sign-out, page refresh, protected URLs, expired sessions, and invalid credentials. Capture exact reproduction steps and, when useful, screenshots or network responses with secrets removed.
 
-## LIST-EX1: Search and pagination
+## `EDIT-EX1` — Rapid issue updates
 
-- Explore mixed-case search, combined filters, sort tie cases, first/middle/last pages, empty pages,
-  and out-of-range page values.
-- Timebox: 30 minutes.
-- Priority: P2.
+Try repeated title, priority, severity, assignee, due-date, and status changes. Include refresh, back-navigation, concurrent edits, and invalid status transitions. Check that the displayed state agrees with persisted state.
 
-## AUTHZ-EX1: Permission boundary checks
+## `LIST-EX1` — Search and pagination
 
-- Use admin, member, and viewer accounts directly in UI and API.
-- Change URL IDs and bypass controls.
-- Timebox: 45 minutes.
-- Priority: P0.
+Explore mixed-case search, combined filters, sort tie cases, first/middle/last pages, empty pages, and out-of-range page values. Check stable ordering and clear empty states.
 
-## ERROR-EX1: Failure recovery
+## `AUTHZ-EX1` — Permission boundaries
 
-- Stop or delay the API during create, update, comment, and sign-in operations.
-- Check loading, error, duplicate prevention, partial writes, and retry behavior.
-- Timebox: 30 minutes.
-- Priority: P1.
+Use admin, member, and viewer accounts in both the UI and API. Change URL IDs and attempt operations without using the UI controls. Verify that server-side authorization still applies.
+
+## `ERROR-EX1` — Failure recovery
+
+Stop or delay the API during create, update, comment, and sign-in operations. Check loading and error feedback, duplicate prevention, partial writes, and retry behavior.
+
+> [!IMPORTANT]
+> Use fictional accounts and redact secrets from all captured evidence.

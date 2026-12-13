@@ -1,21 +1,40 @@
 # Architecture
 
-## Runtime
+The application separates the browser interface, REST API, and relational data store. The diagram shows the main runtime and test boundaries.
 
-- React SPA communicates with an Express REST API through `/api`.
-- Express validates requests, enforces authentication and project membership, and executes PostgreSQL transactions.
-- PostgreSQL stores users, projects, memberships, issues, comments, and issue history.
-- JWT bearer tokens authenticate API requests. Tokens are local demo credentials, not production sessions.
+```mermaid
+flowchart LR
+    Browser["Browser<br/>React + TypeScript"] -->|"JSON over /api"| API["Express REST API<br/>validation + authorization"]
+    API -->|"SQL transactions"| DB[("PostgreSQL")]
+    Playwright["Playwright<br/>API, E2E, accessibility"] -. "checks" .-> Browser
+    Playwright -. "checks" .-> API
+    Actions["GitHub Actions"] --> Playwright
+```
 
-## Data rules
+## Runtime responsibilities
 
-- Foreign keys protect core relationships.
-- Unique project names and user/project memberships prevent duplicate records.
-- Passwords are stored as bcrypt hashes.
-- Issue updates are written and recorded in history within a transaction.
-- The API field allowlist prevents unsupported update fields.
+| Component | Responsibility |
+|---|---|
+| React SPA | Renders the user interface and calls the API under `/api`. |
+| Express API | Validates input, authenticates requests, checks permissions, and coordinates database work. |
+| PostgreSQL | Stores users, projects, memberships, issues, comments, and issue history. |
+| Playwright | Exercises API behavior, browser workflows, and accessibility checks. |
+| GitHub Actions | Runs the configured pull-request and scheduled quality workflows. |
 
-## Error convention
+## Data and access rules
+
+- Foreign keys protect core relationships; project names and project memberships have unique constraints.
+- Passwords are stored as bcrypt hashes. Login issues a JWT bearer token for this local demo.
+- Project access is checked by the API. A project membership is required to read project-scoped data; viewers cannot create or change issues or add comments.
+- Issue updates and their history entries are written in one database transaction.
+- Request schemas accept supported fields and validate their values before writes.
+
+> [!IMPORTANT]
+> UI controls are not an authorization boundary. The API independently enforces access for protected operations.
+
+## Error response
+
+Errors use a JSON envelope with a stable code and a safe message. Details may be present for validation errors.
 
 ```json
 {
@@ -27,5 +46,4 @@
 }
 ```
 
-Expected statuses include 400 validation, 401 unauthenticated, 403 forbidden, 404 not found,
-409 conflict, and 500 internal error.
+Common statuses are `400` validation, `401` unauthenticated, `403` forbidden, `404` not found, `409` conflict, and `500` unexpected server error.

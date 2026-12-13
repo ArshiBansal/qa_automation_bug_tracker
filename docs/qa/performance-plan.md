@@ -1,26 +1,38 @@
 # Local performance plan
 
-Run only a local demonstration workload; do not describe it as a production SLA.
+This protocol describes a **local demonstration workload**, not a production service-level agreement (SLA).
 
 ## Measurement protocol
 
-- Run against a migrated, seeded PostgreSQL database and record the actual fixture row counts.
-- Use 10 concurrent virtual users after a 60-second warm-up, then measure for 5 minutes.
-- Distribute requests evenly across the listed endpoints; record any deviations and the exact command.
-- Run the workload three times against the same machine and dataset. Do not report unmeasured or
-  estimated results.
+```mermaid
+flowchart LR
+    Seed["Migrate and seed database"] --> Record["Record build, machine, and fixture counts"]
+    Record --> Warmup["Warm up<br/>60 seconds"]
+    Warmup --> Measure["Measure<br/>10 virtual users for 5 minutes"]
+    Measure --> Repeat["Repeat three times<br/>same machine and dataset"]
+    Repeat --> Report["Report measured percentiles,<br/>throughput, and errors"]
+```
 
-## Endpoints and acceptance thresholds
+- Use a migrated, seeded PostgreSQL database and record the **actual** fixture row counts.
+- Use 10 concurrent virtual users: warm up for 60 seconds, then measure for 5 minutes.
+- Distribute requests evenly across the endpoints below. Record the exact command and every deviation.
+- Run three times against the same machine and dataset. Do not estimate or fill in unmeasured results.
 
-Measure `GET /api/projects`, `GET /api/projects/:projectId`, and
-`GET /api/projects/:projectId/issues` using the same authenticated test account and fixture set.
-Each endpoint must have p95 latency below 500 ms in all three runs, with an error rate at or below
-1%. Report p50, p99, throughput, and error rate even when the thresholds are met; do not infer a
-production SLA from this local demonstration.
+## Endpoints and thresholds
 
-## Record
+Use the same authenticated test account and fixture set for:
 
-| Run metadata | Result |
+| Endpoint | Required p95 | Required error rate |
+|---|---:|---:|
+| `GET /api/projects` | < 500 ms in each run | ≤ 1% |
+| `GET /api/projects/:projectId` | < 500 ms in each run | ≤ 1% |
+| `GET /api/projects/:projectId/issues` | < 500 ms in each run | ≤ 1% |
+
+Report p50, p95, p99, throughput, and error rate for every endpoint in every run, even when a threshold is met. These local measurements do not establish production performance.
+
+## Run metadata
+
+| Field | Result |
 |---|---|
 | Date and time | |
 | Build/commit | |
@@ -34,7 +46,9 @@ production SLA from this local demonstration.
 | Exact command | |
 | Warm-up / measured duration | 60 seconds / 5 minutes |
 | Virtual users | 10 |
-| Request distribution / endpoint list | Equal requests across the three endpoints above |
+| Request distribution | Equal across the three listed endpoints |
+
+## Results
 
 | Run | Endpoint | p50 (ms) | p95 (ms) | p99 (ms) | Throughput (req/s) | Errors (%) |
 |---|---|---:|---:|---:|---:|---:|
@@ -48,4 +62,5 @@ production SLA from this local demonstration.
 | 3 | | | | | | |
 | 3 | | | | | | |
 
-No performance number should be reported until it is measured.
+> [!NOTE]
+> Report only values produced by the recorded load run. Leave fields blank until measured.

@@ -2,7 +2,7 @@ ID,Requirement,Scenario,Priority,Automation,Preconditions,Expected Result
 AUTH-01,FR-01,Member signs in with valid credentials,P0,Automated,Seed member account,Authenticated project view is shown
 AUTH-02,FR-01,Invalid credentials are submitted,P0,Automated,None,Safe generic message and no session
 AUTH-03,FR-01,Sign out and revisit protected view,P0,Automated,Authenticated session,Session is cleared and protected data is hidden
-PROJ-01,FR-02,Admin creates valid project,P1,Manual/API,Admin account,Project is created and persists
+PROJ-01,FR-02,Admin creates project with owner membership and rejects duplicate name,P1,Manual/API,Admin account,Project persists with creator membership and duplicate name returns 409
 PROJ-02,FR-09,Member requests inaccessible project,P0,Manual/API,Member outside project,403 and no project data
 ISS-01,FR-03,Create issue with valid fields,P0,Automated,Member project access,Issue persists with reporter and timestamps
 ISS-02,FR-03,Submit missing or unsupported fields,P1,Automated,None,Validation error and no row
@@ -10,11 +10,14 @@ ISS-03,FR-03,Test title and description boundaries,P1,API,Member project access,
 ISS-04,FR-04,Assign valid or invalid member,P1,API,Project membership data,Valid assignment succeeds and invalid assignment is rejected
 ISS-05,FR-06,Test valid and invalid status transitions,P0,Unit/API,Issue exists,Valid transitions persist; invalid transitions leave state unchanged
 ISS-06,FR-05,Update refresh and re-login,P0,Automated,Authenticated issue,Values and timestamps remain consistent
+ISS-07,FR-04,Create issues concurrently and verify distinct issue keys,P1,Automated/API,Member project access,All issues persist with distinct keys and creation history
 COM-01,FR-07,Add valid invalid and over-limit comments,P1,Automated/API,Issue access,Only valid comments persist
 LIST-01,FR-08,Search exact partial mixed-case and no match,P2,API/UI,Seed issues,Documented search behavior and clear empty state
 LIST-02,FR-08,Combine filters sort and pagination,P2,API/UI,Seed issues,Only authorized matching records in stable order
 LIST-03,FR-11,Test first middle last and empty pages,P2,API,Enough and no matching issues,Pagination metadata is correct
 AUTHZ-01,FR-09,Try role action combinations in UI and API,P0,Automated/API,All seed roles,Server authorization is consistently enforced
+AUTHZ-02,FR-09,Verify cross-project issue comment and history access is denied,P0,Automated/API,Member outside target project,403 responses and no project or issue data
 DATA-01,FR-12,Inspect history after update,P1,API,Issue update,Actor field old/new value and timestamp are accurate
 ERR-01,FR-10,Simulate API unavailable or slow save,P1,Manual,Running UI,Useful error/loading state and no duplicate issue
-A11Y-01,FR-10,Navigate core workflow by keyboard,P2,Automated/Manual,Running app,Logical focus names and visible focus
+A11Y-01,NFR-01,Scan core pages for serious and critical accessibility violations,P2,Automated,Running app with seeded data,Configured axe checks report no serious or critical violations and login errors are announced
+A11Y-02,NFR-01,Navigate the core workflow by keyboard,P2,Manual,Running app,Core actions are keyboard operable with logical order and visible focus
