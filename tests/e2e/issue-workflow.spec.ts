@@ -27,7 +27,7 @@ test("member can create an issue and change its status", async ({ page, request 
   await page.getByRole("button", { name: "Create issue" }).click();
   await page.getByLabel("Title").fill(issueTitle);
   await page.getByLabel("Description").fill("Created by the Playwright critical workflow.");
-  await page.getByLabel("Priority").selectOption("High");
+  await page.locator("#issue-priority").selectOption("High");
   await page.getByRole("button", { name: "Create issue" }).click();
 
   await expect(page.getByText("Browser issue")).toBeVisible();
