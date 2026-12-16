@@ -310,8 +310,15 @@ app.post("/api/projects/:projectId/issues", authenticate, async (req, res) => {
       [projectId]
     );
     const prefix = String(project.rows[0].name).replace(/[^A-Za-z]/g, "").slice(0, 6).toUpperCase() || "ISSUE";
-    const number = nextKey.rows[0] ? Number(nextKey.rows[0].issue_key.split("-").pop()) + 1 : 1;
-    const issueKey = `${prefix}-${number}`;
+    await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [prefix]);
+    let number = nextKey.rows[0] ? Number(nextKey.rows[0].issue_key.split("-").pop()) + 1 : 1;
+    let issueKey = `${prefix}-${number}`;
+    while (
+      (await client.query("SELECT 1 FROM issues WHERE issue_key = $1", [issueKey])).rowCount
+    ) {
+      number += 1;
+      issueKey = `${prefix}-${number}`;
+    }
     const created = await client.query(
       `INSERT INTO issues
         (issue_key, project_id, title, description, status, priority, severity, reporter_id, assignee_id, due_date)

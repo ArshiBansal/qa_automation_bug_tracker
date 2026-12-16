@@ -134,17 +134,18 @@ export default function IssuesPage({ user, onSignOut }: Props) {
           <input
             id="search"
             type="search"
+            aria-label="Search"
             value={search}
             onChange={(event) => { setSearch(event.target.value); setPage(1); }}
             placeholder="Title or description"
           />
           <label htmlFor="status-filter">Status</label>
-          <select id="status-filter" value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>
+          <select id="status-filter" aria-label="Status" value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>
             <option value="">All</option>
             <option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option>
           </select>
           <label htmlFor="priority-filter">Priority</label>
-          <select id="priority-filter" value={priority} onChange={(event) => { setPriority(event.target.value); setPage(1); }}>
+          <select id="priority-filter" aria-label="Priority" value={priority} onChange={(event) => { setPriority(event.target.value); setPage(1); }}>
             <option value="">All</option>
             <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
           </select>
@@ -157,14 +158,14 @@ export default function IssuesPage({ user, onSignOut }: Props) {
             Clear filters
           </button>
           <label htmlFor="sort-field">Sort</label>
-          <select id="sort-field" value={sortBy} onChange={(event) => { setPage(1); setSortBy(event.target.value); }}>
+          <select id="sort-field" aria-label="Sort" value={sortBy} onChange={(event) => { setPage(1); setSortBy(event.target.value); }}>
             <option value="createdAt">Created</option>
             <option value="updatedAt">Updated</option>
             <option value="title">Title</option>
             <option value="priority">Priority</option>
           </select>
           <label htmlFor="sort-direction">Direction</label>
-          <select id="sort-direction" value={sortDirection} onChange={(event) => { setPage(1); setSortDirection(event.target.value); }}>
+          <select id="sort-direction" aria-label="Sort direction" value={sortDirection} onChange={(event) => { setPage(1); setSortDirection(event.target.value); }}>
             <option value="desc">Descending</option>
             <option value="asc">Ascending</option>
           </select>
@@ -174,10 +175,10 @@ export default function IssuesPage({ user, onSignOut }: Props) {
             <div className="issue-table" role="table" aria-label="Issue list">
               {issues.map((issue) => (
                 <Link className="issue-row" key={issue.id} to={`/issues/${issue.id}`} role="row">
-                  <span className="issue-key">{issue.issue_key}</span>
-                  <span className="issue-title">{issue.title}</span>
-                  <span className={`badge status-${issue.status.toLowerCase().replaceAll(" ", "-")}`}>{issue.status}</span>
-                  <span className={`badge priority-${issue.priority.toLowerCase()}`}>{issue.priority}</span>
+                  <span className="issue-key" role="cell">{issue.issue_key}</span>
+                  <span className="issue-title" role="cell">{issue.title}</span>
+                  <span className={`badge status-${issue.status.toLowerCase().replaceAll(" ", "-")}`} role="cell">{issue.status}</span>
+                  <span className={`badge priority-${issue.priority.toLowerCase()}`} role="cell">{issue.priority}</span>
                 </Link>
               ))}
               {!issues.length && (

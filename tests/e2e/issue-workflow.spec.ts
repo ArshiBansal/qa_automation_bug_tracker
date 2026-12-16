@@ -30,8 +30,8 @@ test("member can create an issue and change its status", async ({ page, request 
   await page.locator("#issue-priority").selectOption("High");
   await page.getByRole("button", { name: "Create issue" }).click();
 
-  await expect(page.getByText("Browser issue")).toBeVisible();
-  await page.getByText("Browser issue").first().click();
+  await expect(page.getByText(issueTitle, { exact: true })).toBeVisible();
+  await page.getByText(issueTitle, { exact: true }).first().click();
   await page.getByLabel("Status").selectOption("In Progress");
   await expect(page.getByLabel("Status")).toHaveValue("In Progress");
   await page.reload();
@@ -43,6 +43,5 @@ test("member can create an issue and change its status", async ({ page, request 
 
   await page.getByRole("link", { name: "← Issue list" }).click();
   await page.getByLabel("Search").fill(issueTitle);
-  await page.getByRole("button", { name: "Apply" }).click();
-  await expect(page.getByText(issueTitle)).toBeVisible();
+  await expect(page.getByText(issueTitle, { exact: true })).toBeVisible();
 });

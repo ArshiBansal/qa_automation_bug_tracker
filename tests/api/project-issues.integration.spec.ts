@@ -80,6 +80,26 @@ test("project creation persists owner membership and enforces unique names", asy
   expect((await duplicate.json()).error.code).toBe("CONFLICT");
 });
 
+test("issue keys remain unique across projects with the same name prefix", async ({ request }) => {
+  const admin = await login(request, "admin@example.test");
+  const member = await login(request, "member@example.test");
+  const first = await createProject(request, admin.token, uniqueTestName("QA collision"));
+  const second = await createProject(request, admin.token, uniqueTestName("QA collision"));
+  await addMember(request, admin.token, first.id, member.user.id, "member");
+  await addMember(request, admin.token, second.id, member.user.id, "member");
+
+  const firstIssue = await createIssue(request, member.token, first.id, {
+    title: "First colliding-prefix issue",
+    priority: "Medium"
+  });
+  const secondIssue = await createIssue(request, member.token, second.id, {
+    title: "Second colliding-prefix issue",
+    priority: "Medium"
+  });
+
+  expect(firstIssue.issue_key).not.toBe(secondIssue.issue_key);
+});
+
 test("issue updates and history persist while rejected transitions leave both unchanged", async ({ request }) => {
   const admin = await login(request, "admin@example.test");
   const member = await login(request, "member@example.test");
