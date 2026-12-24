@@ -83,6 +83,52 @@ components:
         creator_id: { type: integer }
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
+    ProjectDashboard:
+      type: object
+      required: [project, summary, byStatus, byPriority, recentActivity]
+      properties:
+        project:
+          type: object
+          required: [id, name]
+          properties:
+            id: { type: integer }
+            name: { type: string }
+        summary:
+          type: object
+          required: [total_issues, open_issues, overdue_issues]
+          properties:
+            total_issues: { type: integer }
+            open_issues: { type: integer }
+            overdue_issues: { type: integer }
+        byStatus:
+          type: object
+          required: [Open, In Progress, Resolved, Closed]
+          properties:
+            Open: { type: integer }
+            In Progress: { type: integer }
+            Resolved: { type: integer }
+            Closed: { type: integer }
+        byPriority:
+          type: object
+          required: [Low, Medium, High, Critical]
+          properties:
+            Low: { type: integer }
+            Medium: { type: integer }
+            High: { type: integer }
+            Critical: { type: integer }
+        recentActivity:
+          type: array
+          items:
+            type: object
+            required: [issue_key, title, field_name, old_value, new_value, created_at, actor_name]
+            properties:
+              issue_key: { type: string }
+              title: { type: string }
+              field_name: { type: string }
+              old_value: { type: [string, "null"] }
+              new_value: { type: [string, "null"] }
+              created_at: { type: string, format: date-time }
+              actor_name: { type: [string, "null"] }
     ProjectCreate:
       type: object
       required: [name]
@@ -133,6 +179,15 @@ components:
         - reporter_id
         - assignee_id
         - due_date
+        - reproduction_steps
+        - expected_behavior
+        - actual_behavior
+        - environment
+        - browser
+        - app_version
+        - resolution_reason
+        - fixed_version
+        - labels
         - created_at
         - updated_at
       properties:
@@ -153,6 +208,19 @@ components:
         due_date:
           type: [string, "null"]
           format: date
+        reproduction_steps: { type: [string, "null"], maxLength: 5000 }
+        expected_behavior: { type: [string, "null"], maxLength: 2000 }
+        actual_behavior: { type: [string, "null"], maxLength: 2000 }
+        environment: { type: [string, "null"], maxLength: 1000 }
+        browser: { type: [string, "null"], maxLength: 100 }
+        app_version: { type: [string, "null"], maxLength: 100 }
+        resolution_reason: { type: [string, "null"], maxLength: 500 }
+        fixed_version: { type: [string, "null"], maxLength: 100 }
+        labels:
+          type: array
+          description: Up to 10 distinct labels that already exist in this project; names are unique without case sensitivity.
+          maxItems: 10
+          items: { type: string, minLength: 1, maxLength: 50 }
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
     IssueWithNames:
@@ -178,6 +246,20 @@ components:
         dueDate:
           type: [string, "null"]
           format: date
+        reproductionSteps: { type: [string, "null"], maxLength: 5000 }
+        expectedBehavior: { type: [string, "null"], maxLength: 2000 }
+        actualBehavior: { type: [string, "null"], maxLength: 2000 }
+        environment: { type: [string, "null"], maxLength: 1000 }
+        browser: { type: [string, "null"], maxLength: 100 }
+        appVersion: { type: [string, "null"], maxLength: 100 }
+        resolutionReason: { type: [string, "null"], maxLength: 500 }
+        fixedVersion: { type: [string, "null"], maxLength: 100 }
+        labels:
+          type: array
+          description: Replaces the issue's labels; names must exist in the same project and be unique without case sensitivity.
+          maxItems: 10
+          uniqueItems: true
+          items: { type: string, minLength: 1, maxLength: 50 }
     IssueUpdate:
       type: object
       minProperties: 1
@@ -195,7 +277,59 @@ components:
         dueDate:
           type: [string, "null"]
           format: date
+        reproductionSteps: { type: [string, "null"], maxLength: 5000 }
+        expectedBehavior: { type: [string, "null"], maxLength: 2000 }
+        actualBehavior: { type: [string, "null"], maxLength: 2000 }
+        environment: { type: [string, "null"], maxLength: 1000 }
+        browser: { type: [string, "null"], maxLength: 100 }
+        appVersion: { type: [string, "null"], maxLength: 100 }
+        resolutionReason: { type: [string, "null"], maxLength: 500 }
+        fixedVersion: { type: [string, "null"], maxLength: 100 }
+        labels:
+          type: array
+          maxItems: 10
+          uniqueItems: true
+          items: { type: string, minLength: 1, maxLength: 50 }
         status: { $ref: "#/components/schemas/IssueStatus" }
+    SavedIssueFilters:
+      type: object
+      properties:
+        search: { type: string, maxLength: 200 }
+        status: { $ref: "#/components/schemas/IssueStatus" }
+        priority: { $ref: "#/components/schemas/IssuePriority" }
+        assigneeId: { type: integer, minimum: 1 }
+        label: { type: string, minLength: 1, maxLength: 50 }
+        sortBy: { type: string, enum: [createdAt, updatedAt, title, priority] }
+        sortDirection: { type: string, enum: [asc, desc] }
+    SavedIssueFilterCreate:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        filters: { $ref: "#/components/schemas/SavedIssueFilters", default: {} }
+    SavedIssueFilter:
+      type: object
+      required: [id, project_id, user_id, name, filters, created_at]
+      properties:
+        id: { type: integer }
+        project_id: { type: integer }
+        user_id: { type: integer }
+        name: { type: string, maxLength: 80 }
+        filters: { $ref: "#/components/schemas/SavedIssueFilters" }
+        created_at: { type: string, format: date-time }
+    ProjectLabel:
+      type: object
+      required: [id, project_id, name, created_at]
+      properties:
+        id: { type: integer }
+        project_id: { type: integer }
+        name: { type: string, minLength: 1, maxLength: 50 }
+        created_at: { type: string, format: date-time }
+    ProjectLabelCreate:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 50 }
     Pagination:
       type: object
       required: [page, pageSize, total]
@@ -343,6 +477,7 @@ paths:
                     type: array
                     items: { $ref: "#/components/schemas/Project" }
                   pagination: { $ref: "#/components/schemas/Pagination" }
+        "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         default: { $ref: "#/components/responses/InternalError" }
     post:
@@ -385,6 +520,7 @@ paths:
                     items: { $ref: "#/components/schemas/User" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
         default: { $ref: "#/components/responses/InternalError" }
   /api/projects/{projectId}:
     parameters:
@@ -402,6 +538,27 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Project" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/projects/{projectId}/dashboard:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    get:
+      tags: [Projects]
+      summary: Get aggregate project issue metrics and recent activity
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Dashboard totals, breakdowns, and up to eight recent history entries.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectDashboard" }
+        "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -471,6 +628,142 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         default: { $ref: "#/components/responses/InternalError" }
+  /api/projects/{projectId}/labels:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    get:
+      tags: [Projects]
+      summary: List labels in a project
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Project labels ordered by name.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ProjectLabel" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        default: { $ref: "#/components/responses/InternalError" }
+    post:
+      tags: [Projects]
+      summary: Create a project label
+      description: Project viewers cannot manage labels.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectLabelCreate" }
+      responses:
+        "201":
+          description: Project label created.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectLabel" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/projects/{projectId}/labels/{labelId}:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+      - name: labelId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    delete:
+      tags: [Projects]
+      summary: Delete a project label and its issue assignments
+      description: Project viewers cannot manage labels.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "204": { description: Label and assignments deleted. }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/projects/{projectId}/issue-filters:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    get:
+      tags: [Issues]
+      summary: List the authenticated user's saved issue filters
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Saved filters owned by the authenticated user for this project.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/SavedIssueFilter" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        default: { $ref: "#/components/responses/InternalError" }
+    post:
+      tags: [Issues]
+      summary: Save a named issue filter for the authenticated user
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SavedIssueFilterCreate" }
+      responses:
+        "201":
+          description: Saved filter created.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SavedIssueFilter" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        default: { $ref: "#/components/responses/InternalError" }
+  /api/projects/{projectId}/issue-filters/{filterId}:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+      - name: filterId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    delete:
+      tags: [Issues]
+      summary: Delete one of the authenticated user's saved issue filters
+      security: [{ bearerAuth: [] }]
+      responses:
+        "204": { description: Saved filter deleted. }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        default: { $ref: "#/components/responses/InternalError" }
   /api/projects/{projectId}/issues:
     parameters:
       - name: projectId
@@ -490,7 +783,7 @@ paths:
           schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
         - name: search
           in: query
-          schema: { type: string }
+          schema: { type: string, maxLength: 200 }
         - name: status
           in: query
           schema: { $ref: "#/components/schemas/IssueStatus" }
@@ -500,6 +793,9 @@ paths:
         - name: assigneeId
           in: query
           schema: { type: integer, minimum: 1 }
+        - name: label
+          in: query
+          schema: { type: string, minLength: 1, maxLength: 50 }
         - name: sortBy
           in: query
           schema:
@@ -515,6 +811,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/IssueList" }
+        "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         default: { $ref: "#/components/responses/InternalError" }

@@ -39,6 +39,31 @@ test("unsupported issue priority is rejected", async ({ request }) => {
   expect(response.status()).toBe(400);
 });
 
+test("oversized optional bug-report details are rejected on create and update", async ({ request }) => {
+  const token = await login(request, "member@example.test");
+  const projectId = await getDemoProjectId(request, token);
+  const headers = { Authorization: `Bearer ${token}` };
+  const tooLongCreate = await request.post(`/api/projects/${projectId}/issues`, {
+    headers,
+    data: {
+      title: "Valid issue title",
+      description: "A sufficiently long issue description.",
+      priority: "Medium",
+      browser: "x".repeat(101)
+    }
+  });
+  expect(tooLongCreate.status()).toBe(400);
+  expect((await tooLongCreate.json()).error.code).toBe("VALIDATION_ERROR");
+
+  const issueId = await getDemoIssueId(request, token);
+  const tooLongUpdate = await request.patch(`/api/issues/${issueId}`, {
+    headers,
+    data: { expectedBehavior: "x".repeat(2001) }
+  });
+  expect(tooLongUpdate.status()).toBe(400);
+  expect((await tooLongUpdate.json()).error.code).toBe("VALIDATION_ERROR");
+});
+
 test("whitespace-only comment is rejected", async ({ request }) => {
   const token = await login(request, "member@example.test");
   const projectId = await getDemoProjectId(request, token);
@@ -108,6 +133,24 @@ test("empty issue updates are rejected without changing the seeded issue", async
 
   const after = await request.get(`/api/issues/${issueId}`, { headers });
   expect(await after.json()).toEqual(originalIssue);
+});
+
+test("issue list rejects unsupported filters and pagination instead of silently coercing them", async ({ request }) => {
+  const token = await login(request, "member@example.test");
+  const projectId = await getDemoProjectId(request, token);
+  const headers = { Authorization: `Bearer ${token}` };
+
+  for (const query of [
+    "page=0",
+    "pageSize=101",
+    "page=9007199254740991&pageSize=100",
+    "status=Blocked",
+    "sortBy=unknown"
+  ]) {
+    const response = await request.get(`/api/projects/${projectId}/issues?${query}`, { headers });
+    expect(response.status(), query).toBe(400);
+    expect((await response.json()).error.code).toBe("VALIDATION_ERROR");
+  }
 });
 
 test("concurrent issue creation allocates distinct keys and records history", async ({ request }) => {
