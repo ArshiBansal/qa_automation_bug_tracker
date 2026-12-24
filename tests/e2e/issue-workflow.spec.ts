@@ -27,15 +27,34 @@ test("member can create an issue and change its status", async ({ page, request 
   await page.getByRole("button", { name: "Create issue" }).click();
   await page.getByLabel("Title").fill(issueTitle);
   await page.getByLabel("Description").fill("Created by the Playwright critical workflow.");
+  await page.getByLabel("Reproduction steps (optional)").fill("Open the cart and submit an invalid address.");
+  await page.getByLabel("Expected behavior (optional)").fill("The invalid address is rejected.");
+  await page.getByLabel("Actual behavior (optional)").fill("The submission fails silently.");
+  await page.getByLabel("Environment (optional)").fill("Staging on Windows 11.");
+  await page.getByLabel("Browser (optional)").fill("Firefox 135");
+  await page.getByLabel("App version (optional)").fill("2.4.0");
   await page.locator("#issue-priority").selectOption("High");
   await page.getByRole("button", { name: "Create issue" }).click();
 
   await expect(page.getByText(issueTitle, { exact: true })).toBeVisible();
   await page.getByText(issueTitle, { exact: true }).first().click();
+  await expect(page.getByText("Open the cart and submit an invalid address.")).toBeVisible();
+  await expect(page.getByText("The invalid address is rejected.")).toBeVisible();
+  await expect(page.getByText("The submission fails silently.")).toBeVisible();
+  await expect(page.getByText("Staging on Windows 11.")).toBeVisible();
+  await expect(page.getByText("Firefox 135")).toBeVisible();
+  await expect(page.getByText("2.4.0")).toBeVisible();
+  await page.getByLabel("Expected behavior (optional)").fill("The invalid address remains editable.");
+  await page.getByLabel("App version (optional)").fill("2.4.1");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("The invalid address remains editable.", { exact: true })).toBeVisible();
+  await expect(page.getByText("2.4.1", { exact: true })).toBeVisible();
   await page.getByLabel("Status").selectOption("In Progress");
   await expect(page.getByLabel("Status")).toHaveValue("In Progress");
   await page.reload();
   await expect(page.getByLabel("Status")).toHaveValue("In Progress");
+  await expect(page.getByText("The invalid address remains editable.", { exact: true })).toBeVisible();
+  await expect(page.getByText("2.4.1", { exact: true })).toBeVisible();
 
   await page.getByLabel("Add comment").fill("Verified after reloading the issue.");
   await page.getByRole("button", { name: "Add comment" }).click();
