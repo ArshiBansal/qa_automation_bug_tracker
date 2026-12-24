@@ -4,6 +4,7 @@ import LoginPage from "./pages/LoginPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import IssuesPage from "./pages/IssuesPage";
 import IssueDetailPage from "./pages/IssueDetailPage";
+import ProjectDashboardPage from "./pages/ProjectDashboardPage";
 import type { AuthUser } from "./types";
 
 export default function App() {
@@ -25,6 +26,9 @@ export default function App() {
       <Route path="/login" element={user ? <Navigate to="/projects" replace /> : <LoginPage onLogin={setUser} />} />
       <Route path="/projects" element={user ? (
         <ProjectsPage user={user} onSignOut={signOut} />
+      ) : <Navigate to="/login" replace />} />
+      <Route path="/projects/:projectId/dashboard" element={user ? (
+        <ProjectDashboardPage user={user} onSignOut={signOut} />
       ) : <Navigate to="/login" replace />} />
       <Route path="/projects/:projectId/issues" element={user ? (
         <IssuesPage user={user} onSignOut={signOut} />
