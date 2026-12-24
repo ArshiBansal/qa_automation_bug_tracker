@@ -72,6 +72,7 @@ dt { color:#64748b; font-weight:700; } dd { margin:0; }
 .history li { margin-bottom:12px; }
 .history small { display:block; color:#64748b; margin-top:3px; }
 .card-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.project-links { display:flex; gap:14px; align-items:center; }
 .admin-grid { display:grid; grid-template-columns:minmax(300px,1fr) minmax(300px,1fr); gap:16px; margin-top:24px; }
 .create-project { max-width:none; margin-top:0; }
 .membership-panel { min-height:240px; }
@@ -81,6 +82,16 @@ dt { color:#64748b; font-weight:700; } dd { margin:0; }
 .edit-issue h3 { margin-top:0; }
 .pagination { display:flex; justify-content:center; align-items:center; gap:16px; margin-top:16px; }
 .pagination span { color:#64748b; font-size:13px; }
+.dashboard-summary { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-bottom:16px; }
+.metric-card h2 { margin:0; color:#475569; font-size:14px; }
+.metric-card p { margin:12px 0 0; font-size:32px; font-weight:800; }
+.dashboard-columns { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
+.dashboard-breakdown { display:grid; gap:10px; margin-bottom:0; }
+.dashboard-breakdown div { display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid #e2e8f0; padding-bottom:8px; }
+.dashboard-breakdown dt { color:#334155; }
+.dashboard-breakdown dd { font-weight:750; }
+.dashboard-activity { margin-top:16px; }
+.dashboard-error { max-width:620px; }
 
 @media (max-width: 760px) {
   .topbar { padding:0 16px; }
@@ -92,5 +103,7 @@ dt { color:#64748b; font-weight:700; } dd { margin:0; }
   .issue-row .badge { margin-left:92px; }
   .detail-grid { grid-template-columns:1fr; }
   .admin-grid { grid-template-columns:1fr; }
+  .dashboard-summary { grid-template-columns:1fr; }
+  .dashboard-columns { grid-template-columns:1fr; }
   .page-heading, .issue-header { align-items:flex-start; }
 }

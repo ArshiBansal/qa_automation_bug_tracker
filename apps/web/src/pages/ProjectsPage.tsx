@@ -117,7 +117,10 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
                 <h2>{project.name}</h2>
                 <p>{project.description || "No description"}</p>
                 <div className="card-actions">
-                  <Link className="card-link" to={`/projects/${project.id}/issues`}>View issues →</Link>
+                  <span className="project-links">
+                    <Link className="card-link" to={`/projects/${project.id}/dashboard`}>Dashboard</Link>
+                    <Link className="card-link" to={`/projects/${project.id}/issues`}>View issues →</Link>
+                  </span>
                   {user.role === "admin" && (
                     <button type="button" className="secondary" onClick={() => void manageMembers(project.id)}>
                       Manage members
