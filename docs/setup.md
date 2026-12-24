@@ -10,6 +10,7 @@ Use this guide to run the application and its QA checks on a development machine
 - [Windows setup](#windows)
 - [Environment variables](#environment-variables)
 - [Reset the local database](#reset-the-local-database)
+- [Local operations](#local-operations)
 - [Run checks](#run-checks)
 - [Playwright browser setup](#playwright-browser-setup)
 
@@ -40,6 +41,8 @@ Open <http://localhost:5173>. The API listens at <http://localhost:3001>.
 
 If Docker is unavailable, create a PostgreSQL database and set `DATABASE_URL` in `.env` to its connection string.
 
+The setup recipe uses `npm ci` to install the exact versions recorded in the lockfile. If you are only checking out or reviewing the code, skip that command unless you intend to install dependencies.
+
 ## Environment variables
 
 | Variable | Purpose |
@@ -54,6 +57,8 @@ If Docker is unavailable, create a PostgreSQL database and set `DATABASE_URL` in
 > [!CAUTION]
 > Keep `.env` out of version control. Use a unique local `JWT_SECRET`; never put real credentials or tokens in source files or evidence.
 
+`JWT_SECRET` must be a non-default value when `NODE_ENV=production`; the example fallback is only for local development. `WEB_ORIGIN` is retained in the example file for reference but is not currently consumed; configure `CORS_ORIGIN` for the actual web origin.
+
 ## Reset the local database
 
 The following removes the Compose database volume and its local data before rebuilding and reseeding it. Run it only when you intend to discard that data.
@@ -65,6 +70,14 @@ npm run db:up
 npm run db:migrate
 npm run db:seed
 ```
+
+## Local operations
+
+The migration command applies numbered SQL files in numeric order and records each version in `schema_migrations`. Each migration and its history entry run in one transaction; already-recorded versions are skipped. A PostgreSQL advisory lock serializes concurrent migration command starts. The history table is created automatically. For a database that predates migration tracking, the existing idempotent migrations 001–003 are safely re-applied and recorded before later migrations run. The command reports applied and skipped versions. A failed migration is rolled back without a history entry; inspect the database error before retrying. Do not edit a migration after it has been recorded; add a new numbered migration instead. New check constraints are added without rewriting or validating legacy rows and are enforced on subsequent writes, including updates to existing rows. Review any existing records that may violate the new rules before changing them. Back up or snapshot a database before applying schema changes outside a disposable local environment.
+
+`GET http://localhost:3001/api/health` is a process liveness check only; it does not verify database connectivity or readiness. Confirm the application database by running migrations and accessing the project list after signing in.
+
+For production deployment status and explicit limitations, see [Operations and deployment](operations.md). This repository does not currently define a deployment target, production database backup policy, or release automation.
 
 ## Run checks
 
@@ -78,7 +91,7 @@ npm run test:accessibility
 npm run build
 ```
 
-`npm ci` installs the dependency versions recorded in `package-lock.json`; prefer it when reproducing CI from a clean checkout.
+`npm run test:api` includes focused request/response checks against the OpenAPI schemas using the YAML parser already present in the lockfile. It validates the contract subset used by this API, not every OpenAPI feature. `npm test` includes the migration runner's ordered, skip, rollback, and lock-release unit tests. `npm ci` installs the dependency versions recorded in `package-lock.json`; prefer it when reproducing CI from a clean checkout.
 
 ## Playwright browser setup
 

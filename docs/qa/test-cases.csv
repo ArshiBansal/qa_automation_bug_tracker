@@ -11,6 +11,10 @@ ISS-04,FR-04,Assign valid or invalid member,P1,API,Project membership data,Valid
 ISS-05,FR-06,Test valid and invalid status transitions,P0,Unit/API,Issue exists,Valid transitions persist; invalid transitions leave state unchanged
 ISS-06,FR-05,Update refresh and re-login,P0,Automated,Authenticated issue,Values and timestamps remain consistent
 ISS-07,FR-04,Create issues concurrently and verify distinct issue keys,P1,Automated/API,Member project access,All issues persist with distinct keys and creation history
+ISS-08,FR-14,Create edit and view optional structured bug-report details; reject over-limit values,P1,Automated/API/E2E,Member project access,Optional fields persist and render after reload; oversized values return validation errors
+TRIAGE-01,FR-15,Create and remove project labels; assign labels to issues and filter by label,P1,Automated/API/E2E,Project member access,"Labels are project-scoped, bounded, and persisted; only matching issues are returned"
+TRIAGE-02,FR-15,Save list apply and delete personal filters; edit optional resolution metadata,P1,Automated/API/E2E,Project member access,Filter preferences are private to the owner; optional resolution fields persist without blocking status transitions
+API-CONTRACT-01,FR-10,Validate representative API requests and responses against OpenAPI schemas,P1,Automated/API,API and seeded database available,Successful and rejected request/response bodies conform to their published schemas
 COM-01,FR-07,Add valid invalid and over-limit comments,P1,Automated/API,Issue access,Only valid comments persist
 LIST-01,FR-08,Search exact partial mixed-case and no match,P2,API/UI,Seed issues,Documented search behavior and clear empty state
 LIST-02,FR-08,Combine filters sort and pagination,P2,API/UI,Seed issues,Only authorized matching records in stable order
@@ -18,6 +22,8 @@ LIST-03,FR-11,Test first middle last and empty pages,P2,API,Enough and no matchi
 AUTHZ-01,FR-09,Try role action combinations in UI and API,P0,Automated/API,All seed roles,Server authorization is consistently enforced
 AUTHZ-02,FR-09,Verify cross-project issue comment and history access is denied,P0,Automated/API,Member outside target project,403 responses and no project or issue data
 DATA-01,FR-12,Inspect history after update,P1,API,Issue update,Actor field old/new value and timestamp are accurate
+DASH-01,FR-13,View aggregate issue metrics and recent activity for a project,P1,Automated/API,Member project access,Totals and breakdowns match persisted records; overdue and cross-project access rules are enforced
 ERR-01,FR-10,Simulate API unavailable or slow save,P1,Manual,Running UI,Useful error/loading state and no duplicate issue
 A11Y-01,NFR-01,Scan core pages for serious and critical accessibility violations,P2,Automated,Running app with seeded data,Configured axe checks report no serious or critical violations and login errors are announced
 A11Y-02,NFR-01,Navigate the core workflow by keyboard,P2,Manual,Running app,Core actions are keyboard operable with logical order and visible focus
+A11Y-03,NFR-01,Complete the keyboard and contrast checklist for core workflows,P2,Manual,Running app and contrast-measurement tool,Record keyboard results and measured text/UI contrast pairs; do not infer conformance from axe scans

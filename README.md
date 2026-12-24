@@ -60,8 +60,9 @@ The guiding idea is simple: **make expected behavior explicit, challenge its bou
 | Icon | Area | Implementation and QA focus |
 |---|---|---|
 | 🔐 | **Authentication and authorization** | JWT sign-in with global user roles and project memberships; protected access is checked by the API |
-| 🐞 | **Issue lifecycle** | Validated creation and updates, controlled status transitions, membership-aware assignment, comments, and transactional change history |
-| 🔎 | **Issue discovery** | Title/description search, status/priority/assignee filters, sorting, and deterministic pagination |
+| 🐞 | **Issue lifecycle** | Validated creation and updates, optional resolution details, controlled status transitions, project labels, comments, and transactional change history |
+| 🔎 | **Issue discovery** | Title/description search, status/priority/assignee/label filters, personal saved filters, sorting, and deterministic pagination |
+| 📊 | **Project dashboard** | Open/overdue totals, status and priority breakdowns, and recent issue activity |
 | 🧪 | **Automated quality** | Unit tests plus Playwright API, browser end-to-end, and axe accessibility checks |
 | ⚙️ | **Continuous integration** | Secret scanning, dependency audit, static checks, Chromium pull-request coverage, and scheduled cross-browser regression |
 
@@ -187,7 +188,7 @@ npm run test:playwright -- --project=chromium
 
 For browser-based tests, install the browser binaries first: `npx playwright install chromium` for Chromium coverage or `npx playwright install` for all configured browsers. Playwright starts the API and web servers for test runs; PostgreSQL must be running, migrated, and seeded.
 
-Automated accessibility checks cover the login, projects, issue-list, and issue-detail pages. The current axe helper disables its color-contrast rule, so a passing run does **not** establish contrast conformance; see the [test plan](docs/qa/test-plan.md) for coverage limits.
+Automated accessibility checks cover the login, projects, project dashboard, issue-list, and issue-detail pages. The current axe helper disables its color-contrast rule, so a passing run does **not** establish contrast conformance; complete the documented manual keyboard and contrast checklist for separate evidence. See the [test plan](docs/qa/test-plan.md) for coverage limits.
 
 ## Continuous integration
 
@@ -225,6 +226,7 @@ Workflows report the browser versions they execute and upload Playwright reports
 |---|---|
 | [Architecture](docs/architecture.md) | Components, access rules, data handling, and API errors |
 | [Local setup](docs/setup.md) | Windows setup, environment, database, test commands, and browsers |
+| [Operations and deployment](docs/operations.md) | Local health checks, migration/backup cautions, and current deployment limits |
 | [Acceptance criteria](docs/requirements/acceptance-criteria.md) | Functional and accessibility requirements |
 | [Permission matrix](docs/requirements/permission-matrix.md) | Global roles and project-level permissions |
 | [Test plan](docs/qa/test-plan.md) | Scope, levels, priorities, and entry/exit criteria |

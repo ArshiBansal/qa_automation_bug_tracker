@@ -15,7 +15,7 @@ This plan describes the quality scope for the bug tracker and how evidence is ev
 
 ## Scope
 
-**In scope:** authentication, project membership, issue CRUD, status transitions, comments, history, search, filters, pagination, authorization, persistence, accessibility, local performance, and CI evidence.
+**In scope:** authentication, project membership, issue CRUD and structured bug-report details, optional resolution metadata, project labels, saved personal filters, status transitions, comments, history, search, filters, pagination, authorization, persistence, accessibility, local performance, and CI evidence.
 
 **Out of scope:** real email, third-party integrations, billing, production SSO, and commercial deployment.
 
@@ -24,9 +24,9 @@ This plan describes the quality scope for the bug tracker and how evidence is ev
 | Level | Focus |
 |---|---|
 | Unit | Input validation and status-transition rules |
-| Integration | API and PostgreSQL persistence, membership, issue updates/history, uniqueness, roles, comments, filtered pagination |
-| API contract | Authentication, authorization, status codes, validation, and pagination |
-| UI end-to-end | Critical browser journeys |
+| Integration | API and PostgreSQL persistence, membership, issue updates/history, optional bug-report and resolution metadata, label/filter persistence, uniqueness, roles, comments, filtered pagination |
+| API contract | Representative requests and responses checked against the parsed OpenAPI schemas, including validation errors |
+| UI end-to-end | Critical browser journeys, including structured bug reports, label filtering, and saved filter apply/delete |
 | Exploratory | Unexpected sequences, refresh/re-login, responsive layout, and error recovery |
 
 ```mermaid
@@ -54,7 +54,7 @@ flowchart TD
 
 Pull requests run secret scanning, dependency auditing, type checks, lint, unit/API integration tests, builds, and Chromium Playwright coverage. Nightly workflows repeat the Playwright API, end-to-end, and accessibility suites across Chromium, Firefox, and WebKit and upload reports as workflow artifacts. **Every report must name the browser versions actually executed.**
 
-The current automated accessibility checks cover the login, projects, issue-list, and issue-detail pages; they check for serious/critical axe violations and verify that login errors are announced. The axe helper disables its color-contrast rule, so these checks do **not** establish color-contrast conformance. Track keyboard navigation and contrast review separately as manual evidence.
+The current automated accessibility checks cover the login, projects, project dashboard, issue-list, and issue-detail pages; they check for serious/critical axe violations and verify that login errors are announced. The axe helper disables its color-contrast rule, so these checks do **not** establish color-contrast conformance. Follow [the manual keyboard and contrast checklist](accessibility-manual-checklist.md) and record actual measurements and findings before making any contrast-conformance claim.
 
 ## Entry criteria
 

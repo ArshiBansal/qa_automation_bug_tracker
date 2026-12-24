@@ -33,9 +33,14 @@ flowchart LR
 
 - Foreign keys protect core relationships; project names and project memberships have unique constraints.
 - Passwords are stored as bcrypt hashes. Login issues a JWT bearer token for this local demo.
+- Route modules group authentication, project, and issue workflows. Verified JWT claims are checked for a positive numeric user id, valid email, and supported role.
 - Project access is checked by the API. A project membership is required to read project-scoped data; viewers cannot create or change issues or add comments.
 - Issue updates and their history entries are written in one database transaction.
 - Request schemas accept supported fields and validate their values before writes.
+- Project dashboards aggregate issue totals, open and overdue counts, status/priority breakdowns, and the eight most recent history entries.
+- Numbered SQL migrations are applied in sorted order, one transaction per migration; schema changes preserve issue records.
+
+The API validates pagination limits, supported filters, search length, and sort fields before constructing issue-list queries. Database checks and project-scoped indexes provide a second integrity layer and support dashboard/list lookups.
 
 > [!IMPORTANT]
 > UI controls are not an authorization boundary. The API independently enforces access for protected operations.

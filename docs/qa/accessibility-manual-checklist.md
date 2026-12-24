@@ -1,0 +1,34 @@
+# Manual keyboard and contrast checklist
+
+[← Back to test plan](test-plan.md)
+
+Use this checklist for `A11Y-02` and `A11Y-03` on a current local build. Automated axe checks exclude `color-contrast`; passing them is not evidence that text or controls meet contrast requirements. Record the date, browser/version, viewport, build revision, tester, and evidence location with the test run.
+
+## Keyboard and visible focus
+
+- [ ] Start signed out at `/login`. Use only Tab, Shift+Tab, Enter, and Space to reach and operate email, password, sign-in, and error recovery. Confirm focus order follows the visual task order and each focused control has a visible indicator.
+- [ ] Sign in and navigate the project list, dashboard, and issue list without a pointer. Confirm project links, issue links, pagination, search, status/priority/label filters, sorting, saved-filter selection, saving, deletion, and label creation are reachable and operable.
+- [ ] Open an issue detail page. Reach the status selector, editable fields, label checkboxes, comment form, and navigation links by keyboard. Confirm labels announce their purpose and checked state; verify there is no keyboard trap.
+- [ ] Trigger a validation or save error. Confirm focus remains usable, the error is announced, and keyboard navigation can continue or correct the form.
+- [ ] Repeat at 200% browser zoom and a narrow viewport. Confirm controls remain visible, focus is not clipped, and no workflow requires dragging or precise pointer movement.
+
+## Text and non-text contrast
+
+- [ ] Use a contrast-measurement tool on rendered foreground/background color pairs; do not judge contrast from color swatches or screenshots alone.
+- [ ] Record the actual foreground and background colors and measured ratio for normal body text, small labels, links, status/priority badges, error and success messages, and text over panels.
+- [ ] Check interactive boundaries and indicators (buttons, inputs, selected controls, focus indicators, and status meaning conveyed by graphics) in default, hover, focus, selected, and disabled states where present.
+- [ ] Compare results with WCAG 2.2 AA criteria: at least 4.5:1 for normal text, 3:1 for large text, and 3:1 for applicable non-text UI components and graphical objects. Record exceptions and the exact criterion rather than treating an unmeasured state as passing.
+- [ ] Attach the measurement report or screenshots and list any failures, untested states, and remediation follow-up. Do not report contrast conformance unless the relevant states were measured and reviewed.
+
+## Evidence record
+
+| Field | Result |
+|---|---|
+| Test case | `A11Y-03` |
+| Date / tester | |
+| Browser / version / viewport / zoom | |
+| Build revision | |
+| Keyboard workflow result and defects | |
+| Contrast tool / measured pairs / ratios | |
+| Untested states and limitations | |
+| Evidence location / follow-up | |

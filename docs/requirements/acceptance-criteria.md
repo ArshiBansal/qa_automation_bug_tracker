@@ -26,15 +26,18 @@ These functional requirements define expected product behavior and are the basis
 | `FR-10` | API errors use documented JSON and do not expose implementation details. |
 | `FR-11` | Issue lists support deterministic pagination and clear no-result states. |
 | `FR-12` | Create/update operations produce consistent history records and timestamps. |
+| `FR-13` | Project members can view issue totals, open and overdue counts, status/priority breakdowns, and recent activity for projects they can access. Empty activity and loading/error states are clear. |
+| `FR-14` | Issue reporters can optionally provide reproduction steps, expected and actual behavior, environment, browser, and app version. Values are validated, persisted, editable, and shown on the issue detail page. |
+| `FR-15` | Project members can manage project labels, assign up to 10 labels to issues, filter issues by label, and save, list, apply, and delete their own named project filters. Resolution reason and fixed version are optional validated issue fields and do not gate status transitions. |
 
 ## Non-functional requirement
 
 | ID | Acceptance criterion |
 |---|---|
-| `NFR-01` | Core workflows support keyboard navigation with logical order and visible focus. Automated accessibility scans of login, projects, issue-list, and issue-detail pages report no serious or critical violations under the configured rules; login errors are announced. |
+| `NFR-01` | Core workflows support keyboard navigation with logical order and visible focus. Automated accessibility scans of login, projects, project dashboard, issue-list, and issue-detail pages report no serious or critical violations under the configured rules; login errors are announced. Keyboard and contrast checks are recorded manually; automated scans do not establish contrast conformance. |
 
 > [!NOTE]
-> The current axe test helper disables its color-contrast rule. Automated results therefore do not establish contrast conformance; record a separate contrast review.
+> The current axe test helper disables its color-contrast rule. Automated results therefore do not establish contrast conformance; follow the [manual keyboard and contrast checklist](../qa/accessibility-manual-checklist.md) and record actual results.
 
 ## Business decisions
 
@@ -42,6 +45,17 @@ These functional requirements define expected product behavior and are the basis
 |---|---|
 | Title | 3–200 characters |
 | Description | 10–5,000 characters |
+| Reproduction steps | Optional; up to 5,000 characters |
+| Expected behavior | Optional; up to 2,000 characters |
+| Actual behavior | Optional; up to 2,000 characters |
+| Environment | Optional; up to 1,000 characters |
+| Browser | Optional; up to 100 characters |
+| App version | Optional; up to 100 characters |
+| Resolution reason | Optional; defaults to null; up to 500 characters; not required to resolve or close an issue |
+| Fixed version | Optional; defaults to null; up to 100 characters; not required to resolve or close an issue |
+| Project label | 1–50 characters; case-insensitive unique name per project |
+| Issue labels | Optional; defaults to an empty list; up to 10 distinct project labels |
+| Saved issue filter | Per user and project; name is 1–80 characters; omitted filters default to an empty object; stores only supported list filters and sort settings |
 | Comment | 1–2,000 characters |
 | Priorities | Low, Medium, High, Critical |
 | Search | Case-insensitive; matches title or description |

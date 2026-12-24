@@ -20,12 +20,16 @@ flowchart LR
 | `FR-05` | `ISS-06`, `DATA-01` | Persisted issue update and history API integration test; reload assertion in E2E |
 | `FR-06` | `ISS-05` | Unit and API tests |
 | `FR-07` | `COM-01` | Member/viewer comment authorization and persistence API test; issue-workflow E2E |
-| `FR-08` | `LIST-01`, `LIST-02` | Search, status, priority, assignee, sorting and paginated API integration test; filtered issue-list E2E |
+| `FR-08` | `LIST-01`, `LIST-02`, `TRIAGE-01`, `TRIAGE-02` | Search, status, priority, assignee, label, sorting and paginated API integration tests; label-filter and saved-filter E2E |
 | `FR-09` | `AUTHZ-01`, `AUTHZ-02`, `PROJ-02` | Project-role authorization tests; cross-project project, issue, comment, and history access checks |
 | `FR-10` | `ERR-01` | API contract tests |
 | `FR-11` | `LIST-03` | Deterministic API pagination test and issue-list navigation coverage |
 | `FR-12` | `ISS-06`, `DATA-01` | Transactional issue/history persistence and rejected-update state assertions |
-| `NFR-01` | `A11Y-01`, `A11Y-02` | Automated axe checks on core pages; manual keyboard navigation and focus review |
+| `FR-13` | `DASH-01` | Database-backed dashboard aggregate, overdue, activity, and membership-access checks |
+| `FR-14` | `ISS-08` | API validation/persistence checks and issue-workflow E2E for optional bug-report details |
+| `FR-15` | `TRIAGE-01`, `TRIAGE-02` | Project-scoped label API persistence/filter tests, personal saved-filter ownership checks, UI apply/delete regression, and optional resolution-field coverage |
+| `NFR-01` | `A11Y-01`, `A11Y-02`, `A11Y-03` | Automated axe checks on core pages including dashboard; manual keyboard/visible-focus review and recorded contrast measurements; axe excludes contrast |
+| `FR-10` | `API-CONTRACT-01` | OpenAPI-parsed request and response schema checks for representative successful and rejected API operations |
 
 > [!NOTE]
 > A mapping describes intended coverage, not a pass result. Confirm the latest run evidence in the test summary.
