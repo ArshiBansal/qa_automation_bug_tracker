@@ -1,7 +1,12 @@
 import express from "express";
 import { pool } from "../database/pool";
-import { projectIdSchema, projectLabelSchema, savedIssueFilterCreateSchema } from "./schemas";
-import { error, membership, parsePositiveId } from "./shared";
+import {
+  parsePositiveId,
+  projectIdSchema,
+  projectLabelSchema,
+  savedIssueFilterCreateSchema,
+} from "./schemas";
+import { error, membership } from "./shared";
 
 export const triageRoutes = express.Router();
 
