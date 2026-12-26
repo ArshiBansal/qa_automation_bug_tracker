@@ -43,10 +43,17 @@ export default function IssueDetailPage({ user, onSignOut }: Props) {
     setError("");
     setProjectMembership(null);
     try {
-      const [issueResult, commentResult, historyResult] = await Promise.all([
-        api.request<Issue>(`/api/issues/${issueId}`),
+      const issueResult = await api.request<Issue>(`/api/issues/${issueId}`);
+      const projectDetailsPromise = issueResult.project_id
+        ? Promise.all([
+          api.request<{ data: typeof members }>(`/api/projects/${issueResult.project_id}/members`),
+          api.request<{ data: Array<{ id: number; name: string }> }>(`/api/projects/${issueResult.project_id}/labels`)
+        ]).catch(() => null)
+        : Promise.resolve(null);
+      const [commentResult, historyResult, projectDetails] = await Promise.all([
         api.request<{ data: typeof comments }>(`/api/issues/${issueId}/comments`),
-        api.request<{ data: typeof history }>(`/api/issues/${issueId}/history`)
+        api.request<{ data: typeof history }>(`/api/issues/${issueId}/history`),
+        projectDetailsPromise
       ]);
       setIssue(issueResult);
       setTitle(issueResult.title);
@@ -67,18 +74,15 @@ export default function IssueDetailPage({ user, onSignOut }: Props) {
       setComments(commentResult.data);
       setHistory(historyResult.data);
       if (issueResult.project_id) {
-        try {
-          const [memberResult, labelResult] = await Promise.all([
-            api.request<{ data: typeof members }>(`/api/projects/${issueResult.project_id}/members`),
-            api.request<{ data: Array<{ id: number; name: string }> }>(`/api/projects/${issueResult.project_id}/labels`)
-          ]);
+        if (projectDetails) {
+          const [memberResult, labelResult] = projectDetails;
           setMembers(memberResult.data);
           setProjectLabels(labelResult.data);
           setProjectMembership({
             issueId,
             role: memberResult.data.find((member) => member.id === user.id)?.membership_role ?? null
           });
-        } catch {
+        } else {
           setMembers([]);
           setProjectLabels([]);
           setProjectMembership({ issueId, role: null });

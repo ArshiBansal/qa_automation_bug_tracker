@@ -75,11 +75,10 @@ test("issue write controls follow project membership rather than global role", a
 
   const detailMembershipLoaded = page.waitForResponse((response) =>
     response.url().includes(`/api/projects/${project.id}/members`) &&
-    response.request().method() === "GET" &&
-    response.ok()
+    response.request().method() === "GET"
   );
   await page.goto(`/issues/${issue.id}`);
-  await detailMembershipLoaded;
+  expect((await detailMembershipLoaded).ok()).toBeTruthy();
   await expect(page.getByRole("heading", { name: issue.title })).toBeVisible();
   await expect(page.getByLabel("Status")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Edit issue" })).toHaveCount(0);
