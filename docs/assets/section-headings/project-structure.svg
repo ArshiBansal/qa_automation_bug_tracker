@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="72" viewBox="0 0 760 72" role="img" aria-labelledby="title desc">
   <title id="title">Project structure</title>
-  <desc id="desc">Section 12: Apps ? tests ? docs</desc>
+  <desc id="desc">Section 12: Apps / tests / docs</desc>
   <defs>
     <mask id="reveal" maskUnits="userSpaceOnUse" x="94" y="10" width="650" height="34">
       <rect x="94" y="10" width="0" height="34" fill="#fff">
@@ -13,5 +13,5 @@
   <g fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 31h13l4 5h18v17H30z"/><path d="M39 40h17m-17 6h13"/></g>
   <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#a78bfa">12</text>
   <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">Project structure</text>
-  <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Apps ? tests ? docs</text>
+  <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Apps / tests / docs</text>
 </svg>

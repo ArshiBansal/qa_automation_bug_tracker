@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="72" viewBox="0 0 760 72" role="img" aria-labelledby="title desc">
   <title id="title">Scope and limitations</title>
-  <desc id="desc">Section 13: In scope ? out of scope</desc>
+  <desc id="desc">Section 13: In scope / out of scope</desc>
   <defs>
     <mask id="reveal" maskUnits="userSpaceOnUse" x="94" y="10" width="650" height="34">
       <rect x="94" y="10" width="0" height="34" fill="#fff">
@@ -13,5 +13,5 @@
   <g fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M46 25 61 31v9c0 9-6 15-15 20-9-5-15-11-15-20v-9z"/><path d="M46 33v10m0 6h.1"/></g>
   <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#94a3b8">13</text>
   <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">Scope and limitations</text>
-  <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">In scope ? out of scope</text>
+  <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">In scope / out of scope</text>
 </svg>
