@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="220" viewBox="0 0 1240 220" role="img" aria-labelledby="title description">
-  <title id="title">Quality is a workflow</title>
-  <desc id="description">Animated typing-style message: Define behavior. Test the boundaries. Report evidence.</desc>
+  <title id="title">QA Bug Tracker</title>
+  <desc id="description">Animated title for the QA Bug Tracker project.</desc>
   <defs>
     <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0f172a"/>
@@ -18,12 +18,12 @@
   <text x="58" y="58" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#99f6e4">QUALITY ENGINEERING, IN PRACTICE</text>
   <defs>
     <clipPath id="typing">
-      <rect x="58" y="76" width="1120" height="64">
-        <animate attributeName="width" values="0;1120;1120;0" keyTimes="0;0.43;0.82;1" dur="9s" repeatCount="indefinite"/>
+      <rect x="58" y="76" width="520" height="64">
+        <animate attributeName="width" values="0;520;520;0" keyTimes="0;0.43;0.82;1" dur="9s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
   </defs>
-  <text x="58" y="123" clip-path="url(#typing)" font-family="system-ui, sans-serif" font-size="38" font-weight="800" fill="#f8fafc">Define behavior. Test the boundaries. Report evidence.</text>
+  <text x="58" y="123" clip-path="url(#typing)" font-family="system-ui, sans-serif" font-size="48" font-weight="800" fill="#f8fafc">QA Bug Tracker</text>
   <rect x="60" y="145" width="14" height="4" rx="2" fill="#2dd4bf">
     <animate attributeName="opacity" values="1;0;1" dur="0.8s" repeatCount="indefinite"/>
   </rect>

@@ -1,17 +1,17 @@
 <div align="center">
 
-# QA Bug Tracker
+<h1><img src="docs/assets/typing.svg" alt="QA Bug Tracker" width="100%"></h1>
 
 ### A full-stack issue tracker where **quality is part of the product**
 
 *Fictional development data · Server-enforced permissions · Evidence-led testing*
 
 <p>
-  <a href="https://nodejs.org/">Node.js 20+</a> ·
-  <a href="https://www.typescriptlang.org/">TypeScript 5.x</a> ·
-  <a href="https://react.dev/">React 19</a> ·
-  <a href="https://www.postgresql.org/">PostgreSQL 16</a> ·
-  <a href="https://playwright.dev/">Playwright</a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 20 or later"></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.x"></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB" alt="React 19"></a>
+  <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 16"></a>
+  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-Test-2EAD33?logo=playwright&logoColor=white" alt="Playwright"></a>
 </p>
 <p><a href=".github/workflows/pull-request.yml">GitHub Actions checks</a> · <a href="LICENSE">MIT License</a></p>
 
@@ -57,6 +57,9 @@
 - Global roles and project memberships
 - Protected API operations
 - Server-side permission enforcement
+- Adding a member requires an existing project and an active target user; a missing project or missing/inactive user returns HTTP 404 `NOT_FOUND`.
+- Removing a member returns HTTP 404 `NOT_FOUND` when the project, user, or membership is missing.
+- Regression coverage: [membership API integration test](tests/api/project-issues.integration.spec.ts).
 
 </td>
 <td width="50%">
@@ -380,9 +383,3 @@ Before proposing a change:
 <h2 id="license"><img src="docs/assets/section-headings/license.svg" alt="License: MIT" width="100%"></h2>
 
 Distributed under the [MIT License](LICENSE).
-
-<div align="center">
-
-**Build with care. Test the boundaries. Report the evidence.**
-
-</div>
