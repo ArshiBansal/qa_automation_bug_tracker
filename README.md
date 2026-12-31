@@ -1,6 +1,6 @@
 <div align="center">
 
-# Bug Tracker QA Portfolio
+# QA Bug Tracker
 
 ### A full-stack issue tracker where **quality is part of the product**
 
@@ -15,27 +15,21 @@
 </p>
 <p><a href=".github/workflows/pull-request.yml">GitHub Actions checks</a> · <a href="LICENSE">MIT License</a></p>
 
-<img src="docs/assets/hero-banner.svg" alt="Bug Tracker QA Portfolio: a full-stack issue tracker, quality checks, and evidence-led reporting" width="100%">
-
-<img src="docs/assets/typing.svg" alt="Animated typing banner: Define behavior. Test the boundaries. Report evidence." width="100%">
-
 </div>
-
----
 
 > [!IMPORTANT]
 > **This repository is a local development and QA portfolio project — not a hosted demo or production service.** It demonstrates how a realistic issue-tracking application can be planned, protected, tested, and reported.
 
+> A friendly nod to [Flaky Test Detector](https://github.com/ArshiBansal/flaky_test_detector): it catches tests changing their minds; this tracker helps keep the bugs they uncover organized. These are independent projects—just fellow QA-minded tools.
+
 ## Contents
 
-| Start | Understand | Operate | Reference |
+| Start | Understand | Run | Reference |
 |---|---|---|---|
-| [Project at a glance](#project-at-a-glance) | [Features](#features) | [Quick start](#quick-start) | [Scope and limitations](#scope-and-limitations) |
-| [Prerequisites](#prerequisites) | [Architecture](#architecture) | [Try the app](#try-the-app) | [Troubleshooting](#troubleshooting) |
-| [Setup choices](#setup-choices) | [QA workflow](#qa-workflow) | [Commands](#commands) | [Evidence and reporting](#evidence-and-reporting) |
-| [Test strategy](#test-strategy) | [CI](#continuous-integration) | [Project structure](#project-structure) | [Documentation](#documentation) |
-
----
+| [Project at a glance](#project-at-a-glance) | [Architecture](#architecture) | [Prerequisites](#prerequisites) | [Scope and limitations](#scope-and-limitations) |
+| [Features](#features) | [QA workflow](#qa-workflow) | [Quick start](#quick-start) | [Documentation](#documentation) |
+| [Try the app](#try-the-app) | [Continuous integration](#continuous-integration) | [Commands](#commands) | [Contributing and security](#contributing-and-security) |
+| [Evidence and reporting](#evidence-and-reporting) | [Troubleshooting](#troubleshooting) | [Project structure](#project-structure) | [License](#license) |
 
 <h2 id="project-at-a-glance"><img src="docs/assets/section-headings/project-at-a-glance.svg" alt="Project at a glance: application, technology stack, and quality focus" width="100%"></h2>
 
@@ -176,8 +170,6 @@ flowchart TD
 
 > [!NOTE]
 > Automated accessibility checks are intentionally limited. The current axe helper disables its color-contrast rule, so a passing run does <ins>not</ins> establish color-contrast conformance. Use the [manual keyboard and contrast checklist](docs/qa/accessibility-manual-checklist.md) for separate evidence.
-
----
 
 <h2 id="prerequisites"><img src="docs/assets/section-headings/prerequisites.svg" alt="Prerequisites: required local tools and database options" width="100%"></h2>
 
