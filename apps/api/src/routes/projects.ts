@@ -137,6 +137,10 @@ projectRoutes.post("/projects/:projectId/members", async (req, res) => {
   if (!parsed.success) {
     return error(res, 400, "VALIDATION_ERROR", "Invalid membership details.", parsed.error.flatten());
   }
+  const project = await pool.query("SELECT id FROM projects WHERE id = $1", [projectId]);
+  if (!project.rows[0]) return error(res, 404, "NOT_FOUND", "Project not found.");
+  const user = await pool.query("SELECT id FROM users WHERE id = $1 AND active = TRUE", [parsed.data.userId]);
+  if (!user.rows[0]) return error(res, 404, "NOT_FOUND", "User not found.");
   await pool.query(
     `INSERT INTO project_memberships (user_id, project_id, membership_role)
      VALUES ($1, $2, $3)
@@ -155,10 +159,15 @@ projectRoutes.delete("/projects/:projectId/members/:userId", async (req, res) =>
   if (!projectId.success || !userId.success) {
     return error(res, 400, "VALIDATION_ERROR", "Invalid project or user id.");
   }
-  await pool.query("DELETE FROM project_memberships WHERE project_id = $1 AND user_id = $2", [
+  const project = await pool.query("SELECT id FROM projects WHERE id = $1", [projectId.data]);
+  if (!project.rows[0]) return error(res, 404, "NOT_FOUND", "Project not found.");
+  const user = await pool.query("SELECT id FROM users WHERE id = $1", [userId.data]);
+  if (!user.rows[0]) return error(res, 404, "NOT_FOUND", "User not found.");
+  const deleted = await pool.query("DELETE FROM project_memberships WHERE project_id = $1 AND user_id = $2", [
     projectId.data,
     userId.data
   ]);
+  if (!deleted.rowCount) return error(res, 404, "NOT_FOUND", "Project membership not found.");
   res.status(204).send();
 });
 

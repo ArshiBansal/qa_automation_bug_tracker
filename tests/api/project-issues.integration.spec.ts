@@ -93,6 +93,33 @@ test("project creation persists owner membership and enforces unique names", asy
   expect((await duplicate.json()).error.code).toBe("CONFLICT");
 });
 
+test("membership management returns not-found errors instead of database constraint failures", async ({ request }) => {
+  const admin = await login(request, "admin@example.test");
+  const member = await login(request, "member@example.test");
+  const project = await createProject(request, admin.token, uniqueTestName("QA membership errors"));
+
+  const missingProject = await request.post("/api/projects/2147483647/members", {
+    headers: { Authorization: `Bearer ${admin.token}` },
+    data: { userId: member.user.id, role: "member" }
+  });
+  expect(missingProject.status()).toBe(404);
+  expect((await missingProject.json()).error.code).toBe("NOT_FOUND");
+
+  const missingUser = await request.post(`/api/projects/${project.id}/members`, {
+    headers: { Authorization: `Bearer ${admin.token}` },
+    data: { userId: 2147483647, role: "member" }
+  });
+  expect(missingUser.status()).toBe(404);
+  expect((await missingUser.json()).error.code).toBe("NOT_FOUND");
+
+  const missingMembership = await request.delete(
+    `/api/projects/${project.id}/members/${member.user.id}`,
+    { headers: { Authorization: `Bearer ${admin.token}` } }
+  );
+  expect(missingMembership.status()).toBe(404);
+  expect((await missingMembership.json()).error.code).toBe("NOT_FOUND");
+});
+
 test("issue keys remain unique across projects with the same name prefix", async ({ request }) => {
   const admin = await login(request, "admin@example.test");
   const member = await login(request, "member@example.test");
