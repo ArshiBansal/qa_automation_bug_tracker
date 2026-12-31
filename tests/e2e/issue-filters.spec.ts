@@ -67,7 +67,7 @@ test("issue filters update automatically and reset pagination", async ({ page })
 
 test("issue labels filter correctly and saved filters can be applied and deleted", async ({ page }) => {
   const requests: URL[] = [];
-  const savedPayloads: Array<{ id: number; name: string; filters: Record<string, string> }> = [];
+  const savedPayloads: Array<{ id: number; name: string; filters: Record<string, string | number> }> = [];
   await page.addInitScript(() => {
     localStorage.setItem("bugtracker_token", "test-token");
     localStorage.setItem("bugtracker_user", JSON.stringify({
@@ -90,9 +90,18 @@ test("issue labels filter correctly and saved filters can be applied and deleted
   await page.route("**/api/projects/1/labels", async (route) => {
     await route.fulfill({ contentType: "application/json", body: JSON.stringify({ data: [{ id: 1, name: "bug" }] }) });
   });
+  await page.route("**/api/projects/1/members", async (route) => {
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({ data: [
+        { id: 2, display_name: "Local Member", membership_role: "member" },
+        { id: 3, display_name: "Local Viewer", membership_role: "viewer" }
+      ] })
+    });
+  });
   await page.route("**/api/projects/1/issue-filters", async (route) => {
     if (route.request().method() === "POST") {
-      const body = route.request().postDataJSON() as { name: string; filters: Record<string, string> };
+      const body = route.request().postDataJSON() as { name: string; filters: Record<string, string | number> };
       const saved = { id: 7, ...body };
       savedPayloads.push(saved);
       await route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify(saved) });
@@ -111,14 +120,74 @@ test("issue labels filter correctly and saved filters can be applied and deleted
   await page.goto("/projects/1/issues");
   await page.locator("#label-filter").selectOption("bug");
   await expect.poll(() => requests.at(-1)?.searchParams.get("label")).toBe("bug");
+  await expect(page.locator("#assignee-filter option[value='3']")).toBeAttached();
+  await page.locator("#assignee-filter").selectOption("3");
+  await expect.poll(() => requests.at(-1)?.searchParams.get("assigneeId")).toBe("3");
   await page.getByLabel("Save current filters as").fill("Triage queue");
   await page.getByRole("button", { name: "Save filter" }).click();
   await expect(page.getByRole("option", { name: "Triage queue" })).toBeAttached();
-  expect(savedPayloads[0].filters).toMatchObject({ label: "bug" });
+  expect(savedPayloads[0].filters).toMatchObject({ label: "bug", assigneeId: 3 });
 
   await page.getByRole("button", { name: "Clear filters" }).click();
   await page.locator("#saved-filter").selectOption("7");
   await expect.poll(() => requests.at(-1)?.searchParams.get("label")).toBe("bug");
+  await expect.poll(() => requests.at(-1)?.searchParams.get("assigneeId")).toBe("3");
   await page.getByRole("button", { name: "Delete saved filter" }).click();
   await expect(page.getByRole("option", { name: "Triage queue" })).toHaveCount(0);
+});
+
+test("create assignee is independent from the issue-list assignee filter", async ({ page }) => {
+  const listRequests: URL[] = [];
+  const createdIssues: Array<Record<string, unknown>> = [];
+  await page.addInitScript(() => {
+    localStorage.setItem("bugtracker_token", "test-token");
+    localStorage.setItem("bugtracker_user", JSON.stringify({
+      id: 2,
+      email: "member@example.test",
+      role: "member"
+    }));
+  });
+  await page.route("**/api/projects/1/issues**", async (route) => {
+    if (route.request().method() === "POST") {
+      createdIssues.push(route.request().postDataJSON() as Record<string, unknown>);
+      await route.fulfill({ status: 201, contentType: "application/json", body: "{}" });
+      return;
+    }
+    const url = new URL(route.request().url());
+    listRequests.push(url);
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({ data: [], pagination: { page: 1, pageSize: 20, total: 0 } })
+    });
+  });
+  await page.route("**/api/projects/1/labels", async (route) => {
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ data: [] }) });
+  });
+  await page.route("**/api/projects/1/issue-filters", async (route) => {
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ data: [] }) });
+  });
+  await page.route("**/api/projects/1/members", async (route) => {
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({ data: [
+        { id: 2, display_name: "Local Member", membership_role: "member" },
+        { id: 3, display_name: "Local Viewer", membership_role: "viewer" }
+      ] })
+    });
+  });
+
+  await page.goto("/projects/1/issues");
+  await page.getByRole("button", { name: "Create issue" }).first().click();
+  await page.locator("#issue-title").fill("Issue with an assignee");
+  await page.locator("#issue-description").fill("A valid issue description for this test.");
+  await page.locator("#issue-assignee").selectOption("3");
+  await expect(page.locator("#assignee-filter")).toHaveValue("");
+  await page.getByRole("button", { name: "Create issue" }).last().click();
+  await expect.poll(() => createdIssues.length).toBe(1);
+  expect(createdIssues[0]).toMatchObject({ assigneeId: 3 });
+  await expect.poll(() => listRequests.length).toBeGreaterThan(0);
+  expect(listRequests.at(-1)?.searchParams.has("assigneeId")).toBe(false);
+
+  await page.locator("#assignee-filter").selectOption("3");
+  await expect.poll(() => listRequests.at(-1)?.searchParams.get("assigneeId")).toBe("3");
 });

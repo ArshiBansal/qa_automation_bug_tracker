@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { uniqueTestName } from "../helpers/seeded-data";
 
+test.use({ timezoneId: "America/Los_Angeles" });
+
 test("member can create an issue and change its status", async ({ page, request }) => {
   const login = await request.post("/api/auth/login", {
     data: { email: "member@example.test", password: "ChangeMe123!" }
@@ -45,6 +47,10 @@ test("member can create an issue and change its status", async ({ page, request 
   await expect(bugReportDetails.getByText("Staging on Windows 11.", { exact: true })).toBeVisible();
   await expect(bugReportDetails.getByText("Firefox 135", { exact: true })).toBeVisible();
   await expect(bugReportDetails.getByText("2.4.0", { exact: true })).toBeVisible();
+  await page.getByLabel("Due date").fill("2025-01-02");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  const expectedDueDate = await page.evaluate(() => new Date(2025, 0, 2).toLocaleDateString());
+  await expect(page.getByText(expectedDueDate, { exact: true })).toBeVisible();
   await page.getByLabel("Expected behavior (optional)").fill("The invalid address remains editable.");
   await page.getByLabel("App version (optional)").fill("2.4.1");
   await page.getByRole("button", { name: "Save changes" }).click();
