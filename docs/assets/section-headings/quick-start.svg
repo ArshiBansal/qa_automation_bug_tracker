@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
   <title id="title">Quick start</title>
   <desc id="desc">Section banner for starting the local application.</desc>
-  <rect x="1" y="1" width="998" height="114" rx="20" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+  <rect x="1" y="1" width="998" height="114" rx="20" fill="#0b1220" stroke="#334155" stroke-width="2"/>
   <rect x="1" y="1" width="12" height="114" rx="6" fill="#6d28d9"/>
-  <circle cx="70" cy="58" r="31" fill="#ede9fe"/>
+  <circle cx="70" cy="58" r="31" fill="#111c31"/>
   <path d="M52 44h36a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H52a5 5 0 0 1-5-5V49a5 5 0 0 1 5-5z" fill="none" stroke="#6d28d9" stroke-width="3"/>
   <path d="m56 54 7 6-7 6M68 67h12" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#6d28d9">06 · GET IT RUNNING</text>
-  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#0f172a">Quick start</text>
-  <path d="M846 58h96" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#f8fafc">Quick start</text>
+  <path d="M846 58h96" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
   <circle cx="846" cy="58" r="5" fill="#2563eb"/>
   <circle cx="894" cy="58" r="5" fill="#0f766e"/>
   <circle cx="942" cy="58" r="5" fill="#15803d"/>

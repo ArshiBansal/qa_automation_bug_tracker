@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
   <title id="title">Troubleshooting</title>
   <desc id="desc">Section banner for practical troubleshooting guidance.</desc>
-  <rect x="1" y="1" width="998" height="114" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="1" y="1" width="998" height="114" rx="20" fill="#0b1220" stroke="#334155" stroke-width="2"/>
   <rect x="1" y="1" width="12" height="114" rx="6" fill="#334155"/>
-  <circle cx="70" cy="58" r="31" fill="#e2e8f0"/>
+  <circle cx="70" cy="58" r="31" fill="#111c31"/>
   <path d="M55 44h29a5 5 0 0 1 5 5v27H60a5 5 0 0 1-5-5zM60 76h29M63 53h17M63 61h17" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#334155">11 · FIND THE CAUSE</text>
-  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#0f172a">Troubleshooting</text>
-  <path d="M846 58h96" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#f8fafc">Troubleshooting</text>
+  <path d="M846 58h96" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
   <circle cx="846" cy="58" r="5" fill="#2563eb"/>
   <circle cx="894" cy="58" r="5" fill="#0f766e"/>
   <circle cx="942" cy="58" r="5" fill="#15803d"/>
