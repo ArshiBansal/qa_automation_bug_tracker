@@ -12,6 +12,6 @@
   <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
   <g fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="33" y="26" width="11" height="11" rx="2"/><rect x="49" y="26" width="11" height="11" rx="2"/><rect x="33" y="41" width="11" height="11" rx="2"/><rect x="49" y="41" width="11" height="11" rx="2"/></g>
   <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#2dd4bf">02</text>
-  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">Features</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#2dd4bf">Features</text>
   <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Capabilities at a glance</text>
 </svg>

@@ -12,6 +12,6 @@
   <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#4ade80" stroke-width="1.5"/>
   <g fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="39" r="4"/><circle cx="55" cy="29" r="4"/><circle cx="55" cy="49" r="4"/><path d="m39 37 12-6m-12 10 12 6"/></g>
   <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#4ade80">09</text>
-  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">Continuous integration</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#4ade80">Continuous integration</text>
   <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Pull request and nightly workflows</text>
 </svg>

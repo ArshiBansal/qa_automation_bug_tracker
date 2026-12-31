@@ -12,6 +12,6 @@
   <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#4ade80" stroke-width="1.5"/>
   <g fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="30" r="3.5"/><circle cx="56" cy="30" r="3.5"/><circle cx="46" cy="48" r="3.5"/><path d="M39 30h12m3 4-6 10m-5 0-6-10"/><path d="m48 42 1 4 4-1"/></g>
   <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#4ade80">04</text>
-  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">QA workflow</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#4ade80">QA workflow</text>
   <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Plan / test / report</text>
 </svg>

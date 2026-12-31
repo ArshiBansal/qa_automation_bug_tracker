@@ -12,6 +12,6 @@
   <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
   <g fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 28h13c4 0 7 3 7 7v19c-2-3-4-4-8-4H31zM61 28H48c-4 0-7 3-7 7v19c2-3 4-4 8-4h12z"/></g>
   <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#2dd4bf">14</text>
-  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">Documentation</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#2dd4bf">Documentation</text>
   <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">QA and engineering guides</text>
 </svg>

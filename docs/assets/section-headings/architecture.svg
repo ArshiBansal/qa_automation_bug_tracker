@@ -12,6 +12,6 @@
   <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
   <g fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="31" r="4"/><circle cx="56" cy="29" r="4"/><circle cx="46" cy="47" r="4"/><path d="m39 31 13-2M37 35l7 8m10-10-6 10"/></g>
   <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#a78bfa">03</text>
-  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">Architecture</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#a78bfa">Architecture</text>
   <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Web / API / database</text>
 </svg>
