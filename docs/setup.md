@@ -2,7 +2,7 @@
 
 [← Back to project README](../README.md)
 
-Use this guide to run the application and its QA checks on a development machine.
+Use this guide to run the personal project's application and QA checks on a development machine.
 
 ## Contents
 
@@ -14,7 +14,7 @@ Use this guide to run the application and its QA checks on a development machine
 - [Run checks](#run-checks)
 - [Playwright browser setup](#playwright-browser-setup)
 
-## Requirements
+<h2 id="requirements"><img src="assets/section-headings/prerequisites.svg" alt="Prerequisites: required local tools and database options" width="100%"></h2>
 
 | Tool | Version |
 |---|---|
@@ -24,7 +24,7 @@ Use this guide to run the application and its QA checks on a development machine
 
 This repository does not install missing tools automatically.
 
-## Windows
+<h2 id="windows"><img src="assets/section-headings/quick-start.svg" alt="Quick start: Windows PowerShell setup" width="100%"></h2>
 
 Open PowerShell at the repository root, then run:
 
@@ -36,6 +36,24 @@ npm run db:migrate
 npm run db:seed
 npm run dev
 ```
+
+```mermaid
+flowchart TD
+    Start["Start"] --> Review{"Source review only?"}
+    Review -- "Yes" --> Read["Skip dependency and database setup"]
+    Review -- "No" --> Tools["Provide Node.js 20+ and npm 10+"]
+    Tools --> Env["Copy .env.example to .env"]
+    Env --> Install["npm ci"]
+    Install --> Database{"Choose database"}
+    Database -- "Docker Compose" --> Compose["npm run db:up"]
+    Database -- "Existing PostgreSQL" --> Connection["Set DATABASE_URL"]
+    Compose --> Migrate["npm run db:migrate"]
+    Connection --> Migrate
+    Migrate --> Seed["npm run db:seed"]
+    Seed --> Launch["npm run dev"]
+```
+
+*Choose source review or a local run; a local run uses either the configured Compose database or an existing PostgreSQL connection.*
 
 Open <http://localhost:5173>. The API listens at <http://localhost:3001>.
 
@@ -79,7 +97,7 @@ The migration command applies numbered SQL files in numeric order and records ea
 
 For production deployment status and explicit limitations, see [Operations and deployment](operations.md). This repository does not currently define a deployment target, production database backup policy, or release automation.
 
-## Run checks
+<h2 id="run-checks"><img src="assets/section-headings/commands.svg" alt="Commands: development, database, and test scripts" width="100%"></h2>
 
 ```powershell
 npm run typecheck

@@ -2,7 +2,24 @@
 
 [← Back to local setup](setup.md)
 
-This repository is configured as a local-development and QA portfolio application. It does not currently provide a production deployment workflow or claim production readiness.
+This personal project is configured for local development and QA. It does not provide a production deployment workflow or claim production readiness.
+
+```mermaid
+flowchart TD
+    Migrate["npm run db:migrate"] --> Lock["Acquire advisory lock"]
+    Lock --> History["Read schema_migrations"]
+    History --> Pending{"Unapplied migration?"}
+    Pending -- "No" --> Done["Report applied and skipped versions"]
+    Pending -- "Yes" --> Transaction["Apply one migration and record its version in one transaction"]
+    Transaction --> Commit{"Transaction commits?"}
+    Commit -- "Yes" --> History
+    Commit -- "No" --> Rollback["Rollback; do not record the version"]
+    Health["GET /api/health"] --> Live["API process responds"]
+    Readiness["Check database readiness"] --> Migrations["Migrations succeed"]
+    Migrations --> ProjectList["Sign in and read the project list"]
+```
+
+*Migration success and process liveness are separate signals; readiness also requires a usable database and application query.*
 
 ## Local health and data
 
@@ -13,7 +30,10 @@ This repository is configured as a local-development and QA portfolio applicatio
 - No automated backup/restore policy or database recovery objective is configured. Keep important database data outside this demo environment.
 - `npm test` covers migration ordering, skip/rollback behavior, and lock release; `npm run test:api` exercises representative request and response schemas from `apps/api/openapi.yaml`. The contract test uses the YAML parser already resolved by the existing lockfile and is intentionally limited to the JSON Schema subset used by the current contract.
 
-## Deployment limitations
+> [!CAUTION]
+> Seed data is fictional and local-only. Do not run the seed or database-reset procedures against real or user-owned data; resetting the Compose database removes its persistent volume.
+
+<h2 id="deployment-limitations"><img src="assets/section-headings/scope-and-limitations.svg" alt="Scope and limitations: deployment scope and operational limits" width="100%"></h2>
 
 There is no hosted deployment target or release workflow in this repository. Before considering a production deployment, the application would need an operational review covering, at minimum:
 

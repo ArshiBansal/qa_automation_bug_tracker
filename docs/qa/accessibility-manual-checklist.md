@@ -2,7 +2,10 @@
 
 [← Back to test plan](test-plan.md)
 
-Use this checklist for `A11Y-02` and `A11Y-03` on a current local build. Automated axe checks exclude `color-contrast`; passing them is not evidence that text or controls meet contrast requirements. Record the date, browser/version, viewport, build revision, tester, and evidence location with the test run.
+Use this checklist for `A11Y-02` and `A11Y-03` on a current local build of the personal project. Automated axe checks exclude `color-contrast`; passing them is not evidence that text or controls meet contrast requirements. Record the date, browser/version, viewport, build revision, tester, and evidence location with the test run.
+
+> [!IMPORTANT]
+> Automated accessibility scans do not establish keyboard or contrast conformance. Record manual observations and measured contrast pairs separately.
 
 ## Keyboard and visible focus
 

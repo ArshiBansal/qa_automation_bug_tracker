@@ -2,7 +2,7 @@
 
 [← Back to project README](../../README.md)
 
-Use this template to record reproducible defects. **No defect is confirmed until the behavior is reproduced and its evidence is retained.**
+Use this template to record reproducible defects in the personal project. **No defect is confirmed until the behavior is reproduced and its evidence is retained.**
 
 > [!NOTE]
 > Redact tokens, passwords, personal information, and sensitive request data from screenshots, traces, and logs before attaching them.

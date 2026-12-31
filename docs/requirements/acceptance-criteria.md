@@ -14,18 +14,18 @@ These functional requirements define expected product behavior and are the basis
 
 | ID | Acceptance criterion |
 |---|---|
-| `FR-01` | Valid credentials authenticate a user and sign-out clears the local session. Invalid credentials return a safe generic message. |
-| `FR-02` | Admin users can create uniquely named projects and manage membership. |
-| `FR-03` | Project members can create issues with server-validated title, description, and priority. |
-| `FR-04` | An issue has a unique key, project, reporter, status, priority, timestamps, and nullable assignee. |
+| `FR-01` | Valid credentials authenticate a user and sign-out clears the local session. Invalid credentials return a safe generic message. Malformed or invalid stored user data signs out safely and clears the local session keys. |
+| `FR-02` | Admin users can create uniquely named projects and manage membership. Adding requires an existing project and active target user; a missing project or missing/inactive user returns HTTP `404 NOT_FOUND`. Removing returns HTTP `404 NOT_FOUND` if the project, user, or membership is missing. |
+| `FR-03` | Project members can create issues with server-validated title, description, priority, and optional project-member assignee. |
+| `FR-04` | An issue has a unique key, project, reporter, status, priority, timestamps, nullable assignee, and optional date-only due date. The due date displays as the same local calendar day without timezone shifts. |
 | `FR-05` | Permitted members can update fields; updates persist and change `updated_at`. |
 | `FR-06` | Only supported status transitions are accepted. Invalid transitions leave issue state unchanged. |
-| `FR-07` | Members can comment; empty, whitespace-only, and over-limit comments are rejected. |
+| `FR-07` | Members can comment; empty, whitespace-only, and over-limit comments are rejected. Comment creation records a generic history event transactionally without copying comment text into history. |
 | `FR-08` | Search and filters return only matching issues visible to the current user. |
 | `FR-09` | Protected API routes require authentication and server-side authorization. |
-| `FR-10` | API errors use documented JSON and do not expose implementation details. |
+| `FR-10` | API errors use documented JSON and do not expose implementation details. Malformed JSON returns a safe HTTP `400 VALIDATION_ERROR`; oversized JSON returns a safe HTTP `413 PAYLOAD_TOO_LARGE` response. |
 | `FR-11` | Issue lists support deterministic pagination and clear no-result states. |
-| `FR-12` | Create/update operations produce consistent history records and timestamps. |
+| `FR-12` | Create/update operations produce consistent history records and timestamps. Issue updates and comment/history creation are transactional so they cannot leave partial activity records. |
 | `FR-13` | Project members can view issue totals, open and overdue counts, status/priority breakdowns, and recent activity for projects they can access. Empty activity and loading/error states are clear. |
 | `FR-14` | Issue reporters can optionally provide reproduction steps, expected and actual behavior, environment, browser, and app version. Values are validated, persisted, editable, and shown on the issue detail page. |
 | `FR-15` | Project members can manage project labels, assign up to 10 labels to issues, filter issues by label, and save, list, apply, and delete their own named project filters. Resolution reason and fixed version are optional validated issue fields and do not gate status transitions. |

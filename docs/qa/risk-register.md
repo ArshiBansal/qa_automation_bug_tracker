@@ -15,6 +15,8 @@ Priorities indicate relative test focus: **P0** is critical, **P1** is high, and
 | `R-07` | Filters or pagination expose another project's issues | P0/P2 | Scope queries to the project and use deterministic ordering. | API list tests |
 | `R-08` | UI state differs from persisted state | P1 | Reload workflows and compare against server-returned issue details. | Playwright workflows |
 | `R-09` | Token or seed data appears in evidence | P1 | Use synthetic accounts and redact sensitive artifact content. | Manual evidence review |
+| `R-10` | A late membership response displays another project's members or targets a removal at the wrong project | P1 | Clear old data on project changes, ignore stale responses, and bind actions to the displayed project. | Delayed-response project-management E2E |
+| `R-11` | Comment activity is missing from history or private comment text is copied into history | P1 | Insert a generic comment event in the same transaction without storing comment text in history. | Comment/history integration test |
 
 > [!IMPORTANT]
 > Evidence listed here is a target for review, not a claim that a test has passed. Record observed results in the test summary.

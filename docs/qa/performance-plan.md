@@ -22,6 +22,8 @@ flowchart LR
     Repeat --> Report["Report measured percentiles,<br/>throughput, and errors"]
 ```
 
+*The protocol holds the dataset and machine steady across repeated runs, then reports measured latency, throughput, and errors.*
+
 - Use a migrated, seeded PostgreSQL database and record the **actual** fixture row counts.
 - Use 10 concurrent virtual users: warm up for 60 seconds, then measure for 5 minutes.
 - Distribute requests evenly across the endpoints below. Record the exact command and every deviation.

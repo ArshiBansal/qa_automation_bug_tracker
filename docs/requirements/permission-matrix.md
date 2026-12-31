@@ -4,6 +4,23 @@
 
 The application has **global user roles** and **project membership roles**. Project-scoped actions require access to that project; API routes enforce authorization independently of the visible UI.
 
+```mermaid
+flowchart TD
+    Request["Protected request"] --> Auth{"Authenticated?"}
+    Auth -- "No" --> DenyAuth["401 unauthenticated"]
+    Auth -- "Yes" --> Scope{"Action scope"}
+    Scope -- "Account-wide" --> Global{"Global admin?"}
+    Global -- "Yes" --> Allow["Allow"]
+    Global -- "No" --> Deny["Deny"]
+    Scope -- "Project" --> Member{"Project membership?"}
+    Member -- "No" --> Deny
+    Member -- "Yes" --> Role{"Membership role permits action?"}
+    Role -- "Yes" --> Allow
+    Role -- "No" --> Deny
+```
+
+*Account-wide administration and project-level permissions are evaluated separately; a global role does not replace the project membership check.*
+
 | Action | Global admin | Project member | Project viewer |
 |---|---:|---:|---:|
 | Sign in / sign out | Yes | Yes | Yes |
@@ -19,6 +36,8 @@ The application has **global user roles** and **project membership roles**. Proj
 | List, save, and delete personal issue filters | With project membership | Yes | Yes |
 | Add comment | With project membership | Yes | No |
 | View issue history | With project membership | Yes | Yes |
+
+Membership management is admin-only. Adding a member requires an existing project and active user; a missing project or missing/inactive target user returns HTTP `404 NOT_FOUND`. Removing a member returns HTTP `404 NOT_FOUND` when the project, user, or membership does not exist.
 
 > [!IMPORTANT]
 > Hiding or disabling a UI action does not grant or deny permission. The API must reject unauthorized requests even when called directly.

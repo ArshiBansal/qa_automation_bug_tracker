@@ -4,6 +4,12 @@
 
 This plan describes the quality scope for the bug tracker and how evidence is evaluated.
 
+<div align="center">
+<img src="../assets/test-strategy.svg" alt="Test strategy map: acceptance criteria lead to unit and API checks, browser and accessibility coverage, exploratory sessions, run evidence, and review" width="100%">
+</div>
+
+*This overview shows the coverage paths; the flow below shows how their results feed the release-risk recommendation.*
+
 ## Contents
 
 - [Scope](#scope)
@@ -24,9 +30,9 @@ This plan describes the quality scope for the bug tracker and how evidence is ev
 | Level | Focus |
 |---|---|
 | Unit | Input validation and status-transition rules |
-| Integration | API and PostgreSQL persistence, membership, issue updates/history, optional bug-report and resolution metadata, label/filter persistence, uniqueness, roles, comments, filtered pagination |
+| Integration | API and PostgreSQL persistence, malformed/oversized JSON, membership, issue updates/history, optional bug-report and resolution metadata, label/filter persistence, uniqueness, roles, comments, filtered pagination |
 | API contract | Representative requests and responses checked against the parsed OpenAPI schemas, including validation errors |
-| UI end-to-end | Critical browser journeys, including structured bug reports, label filtering, and saved filter apply/delete |
+| UI end-to-end | Critical browser journeys, including structured bug reports, assignee filtering/creation, saved-filter apply/delete, corrupt-session recovery, date-only display, and project switching |
 | Exploratory | Unexpected sequences, refresh/re-login, responsive layout, and error recovery |
 
 ```mermaid
@@ -40,6 +46,8 @@ flowchart TD
     Explore --> Evidence
     Evidence --> Summary["Test summary and risk decision"]
 ```
+
+*The flow traces acceptance criteria through selected test levels into evidence and a summary that supports a risk decision.*
 
 ## Priority
 

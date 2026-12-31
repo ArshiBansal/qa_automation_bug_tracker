@@ -23,7 +23,7 @@ Run each charter as a focused session. Record the build, environment, paths expl
 
 ## `AUTH-EX1` — Authentication recovery
 
-Explore sign-in and sign-out, page refresh, protected URLs, expired sessions, and invalid credentials. Capture exact reproduction steps and, when useful, screenshots or network responses with secrets removed.
+Explore sign-in and sign-out, page refresh, protected URLs, expired sessions, invalid credentials, and malformed or incorrectly shaped stored user data. Confirm invalid local sessions return to sign-in and clear the session keys. Capture exact reproduction steps and, when useful, screenshots or network responses with secrets removed.
 
 ## `EDIT-EX1` — Rapid issue updates
 
@@ -35,7 +35,7 @@ Explore mixed-case search, combined filters, sort tie cases, first/middle/last p
 
 ## `AUTHZ-EX1` — Permission boundaries
 
-Use admin, member, and viewer accounts in both the UI and API. Change URL IDs and attempt operations without using the UI controls. Verify that server-side authorization still applies.
+Use admin, member, and viewer accounts in both the UI and API. Change URL IDs and attempt operations without using the UI controls. Switch between projects while membership requests are pending and confirm that displayed members and removal actions stay bound to the selected project. Verify that server-side authorization still applies.
 
 ## `ERROR-EX1` — Failure recovery
 

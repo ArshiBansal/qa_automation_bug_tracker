@@ -1,14 +1,20 @@
-# Architecture
+<h1 id="architecture"><img src="assets/section-headings/architecture.svg" alt="Architecture: Web / API / database" width="100%"></h1>
 
 [← Back to project README](../README.md)
 
-The application separates the browser interface, REST API, and relational data store. The diagram shows the main runtime and test boundaries.
+The personal project separates the browser interface, REST API, and relational data store. The overview gives the component map; the flow below focuses on request validation and authorization.
 
 ## Contents
 
 - [Runtime responsibilities](#runtime-responsibilities)
 - [Data and access rules](#data-and-access-rules)
 - [Error response](#error-response)
+
+<div align="center">
+<img src="assets/overview.svg" alt="Architecture overview: React and Playwright connect to the Express API, which persists application data in PostgreSQL; GitHub Actions runs QA checks" width="100%">
+</div>
+
+*The component map highlights where the browser, API, database, browser tests, and CI fit in the local project.*
 
 ```mermaid
 flowchart LR
@@ -18,6 +24,8 @@ flowchart LR
     Playwright -. "checks" .-> API
     Actions["GitHub Actions"] --> Playwright
 ```
+
+*The browser, API, database, and automated checks are separate components; Playwright exercises both the browser and API paths before results are published by CI.*
 
 ## Runtime responsibilities
 
@@ -32,10 +40,11 @@ flowchart LR
 ## Data and access rules
 
 - Foreign keys protect core relationships; project names and project memberships have unique constraints.
-- Passwords are stored as bcrypt hashes. Login issues a JWT bearer token for this local demo.
+- Passwords are stored as bcrypt hashes. Login issues a JWT bearer token for local development.
 - Route modules group authentication, project, and issue workflows. Verified JWT claims are checked for a positive numeric user id, valid email, and supported role.
 - Project access is checked by the API. A project membership is required to read project-scoped data; viewers cannot create or change issues or add comments.
-- Issue updates and their history entries are written in one database transaction.
+- Issue updates and history entries are written in one database transaction. Comment creation and its generic history event are also transactional; comment text is not copied into history.
+- SQL `DATE` due dates are displayed using their local calendar day so timezone conversion cannot shift the date.
 - Request schemas accept supported fields and validate their values before writes.
 - Project dashboards aggregate issue totals, open and overdue counts, status/priority breakdowns, and the eight most recent history entries.
 - Numbered SQL migrations are applied in sorted order, one transaction per migration; schema changes preserve issue records.
@@ -59,4 +68,4 @@ Errors use a JSON envelope with a stable code and a safe message. Details may be
 }
 ```
 
-Common statuses are `400` validation, `401` unauthenticated, `403` forbidden, `404` not found, `409` conflict, and `500` unexpected server error.
+Common statuses are `400` validation (including malformed JSON), `401` unauthenticated, `403` forbidden, `404` not found, `409` conflict, `413 PAYLOAD_TOO_LARGE` for oversized request bodies, and `500` unexpected server error.

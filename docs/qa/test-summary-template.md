@@ -2,7 +2,7 @@
 
 [← Back to project README](../../README.md)
 
-Copy this template for a completed run. Report observed results only; identify manual coverage, skips, and limitations.
+Copy this template for a completed run of the personal project. Report observed results only; identify manual coverage, skips, and limitations.
 
 ## Contents
 

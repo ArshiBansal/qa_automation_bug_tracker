@@ -123,7 +123,7 @@ The browser-facing application communicates with the API. The API applies valida
 <summary><strong>Data and access boundaries</strong></summary>
 
 - **Project membership** determines access to project resources.
-- **Global roles** provide repository-wide capabilities.
+- **Global roles** control account-wide capabilities.
 - **API authorization** is not a UI-only concern; protected operations must be enforced by the server.
 - **Database state** is persisted through SQL migrations and local seed data.
 - **Change history** is recorded for issue lifecycle and comment activity.
@@ -189,7 +189,7 @@ Prepare these tools before setup:
 | PostgreSQL | 16+ | Provides local application persistence |
 | Docker with Compose | Optional | Starts the configured PostgreSQL service |
 
-This repository does ~~not install missing tools automatically~~. Install or provide them yourself; the setup steps below only document and run project commands.
+This repository does not install missing tools automatically. Install or provide them yourself; the setup steps below only document and run project commands.
 
 <h2 id="quick-start"><img src="docs/assets/section-headings/quick-start.svg" alt="Quick start: launch the local application" width="100%"></h2>
 
