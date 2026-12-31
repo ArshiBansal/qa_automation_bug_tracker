@@ -1,4 +1,4 @@
-# Operations and deployment status
+<h1 id="operations-and-deployment-status"><img src="assets/section-headings/operations-and-deployment-status.svg" alt="Operations and deployment status: local runtime, migrations, and release limits" width="100%"></h1>
 
 [← Back to local setup](setup.md)
 
@@ -21,7 +21,7 @@ flowchart TD
 
 *Migration success and process liveness are separate signals; readiness also requires a usable database and application query.*
 
-## Local health and data
+<h2 id="local-health-and-data"><img src="assets/section-headings/local-health-and-data.svg" alt="Local health and data: process liveness, database checks, and migrations" width="100%"></h2>
 
 - `GET /api/health` reports that the API process is responding. It is not a database readiness probe.
 - Run `npm run db:migrate` to apply numbered SQL migrations in numeric order. Applied versions are tracked in `schema_migrations`; the SQL and history row commit together, and later runs skip recorded versions. A PostgreSQL advisory lock serializes concurrent migration processes. The history table is created automatically. Existing databases without a history table are bootstrapped by safely reapplying and recording the idempotent migrations 001–003. The command reports applied and skipped versions. Add a new numbered file rather than editing a migration already recorded in a database.
@@ -33,7 +33,7 @@ flowchart TD
 > [!CAUTION]
 > Seed data is fictional and local-only. Do not run the seed or database-reset procedures against real or user-owned data; resetting the Compose database removes its persistent volume.
 
-<h2 id="deployment-limitations"><img src="assets/section-headings/scope-and-limitations.svg" alt="Scope and limitations: deployment scope and operational limits" width="100%"></h2>
+<h2 id="deployment-limitations"><img src="assets/section-headings/deployment-limitations.svg" alt="Deployment limitations: no hosted release or recovery policy" width="100%"></h2>
 
 There is no hosted deployment target or release workflow in this repository. Before considering a production deployment, the application would need an operational review covering, at minimum:
 

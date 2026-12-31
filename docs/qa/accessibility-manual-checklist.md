@@ -1,4 +1,4 @@
-# Manual keyboard and contrast checklist
+<h1 id="manual-keyboard-and-contrast-checklist"><img src="../assets/section-headings/manual-keyboard-and-contrast-checklist.svg" alt="Manual keyboard and contrast checklist: keyboard operation, visible focus, and measured contrast" width="100%"></h1>
 
 [← Back to test plan](test-plan.md)
 
@@ -7,7 +7,7 @@ Use this checklist for `A11Y-02` and `A11Y-03` on a current local build of the p
 > [!IMPORTANT]
 > Automated accessibility scans do not establish keyboard or contrast conformance. Record manual observations and measured contrast pairs separately.
 
-## Keyboard and visible focus
+<h2 id="keyboard-and-visible-focus"><img src="../assets/section-headings/keyboard-and-visible-focus.svg" alt="Keyboard and visible focus: navigation order and focus indicators" width="100%"></h2>
 
 - [ ] Start signed out at `/login`. Use only Tab, Shift+Tab, Enter, and Space to reach and operate email, password, sign-in, and error recovery. Confirm focus order follows the visual task order and each focused control has a visible indicator.
 - [ ] Sign in and navigate the project list, dashboard, and issue list without a pointer. Confirm project links, issue links, pagination, search, status/priority/label filters, sorting, saved-filter selection, saving, deletion, and label creation are reachable and operable.
@@ -15,7 +15,7 @@ Use this checklist for `A11Y-02` and `A11Y-03` on a current local build of the p
 - [ ] Trigger a validation or save error. Confirm focus remains usable, the error is announced, and keyboard navigation can continue or correct the form.
 - [ ] Repeat at 200% browser zoom and a narrow viewport. Confirm controls remain visible, focus is not clipped, and no workflow requires dragging or precise pointer movement.
 
-## Text and non-text contrast
+<h2 id="text-and-non-text-contrast"><img src="../assets/section-headings/text-and-non-text-contrast.svg" alt="Text and non-text contrast: measurements for text, controls, and colors" width="100%"></h2>
 
 - [ ] Use a contrast-measurement tool on rendered foreground/background color pairs; do not judge contrast from color swatches or screenshots alone.
 - [ ] Record the actual foreground and background colors and measured ratio for normal body text, small labels, links, status/priority badges, error and success messages, and text over panels.
@@ -23,7 +23,7 @@ Use this checklist for `A11Y-02` and `A11Y-03` on a current local build of the p
 - [ ] Compare results with WCAG 2.2 AA criteria: at least 4.5:1 for normal text, 3:1 for large text, and 3:1 for applicable non-text UI components and graphical objects. Record exceptions and the exact criterion rather than treating an unmeasured state as passing.
 - [ ] Attach the measurement report or screenshots and list any failures, untested states, and remediation follow-up. Do not report contrast conformance unless the relevant states were measured and reviewed.
 
-## Evidence record
+<h2 id="evidence-record"><img src="../assets/section-headings/evidence-record.svg" alt="Evidence record: build, browser, measurements, and follow-up" width="100%"></h2>
 
 | Field | Result |
 |---|---|

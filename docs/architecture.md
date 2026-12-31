@@ -4,7 +4,7 @@
 
 The personal project separates the browser interface, REST API, and relational data store. The overview gives the component map; the flow below focuses on request validation and authorization.
 
-## Contents
+<h2 id="contents"><img src="assets/section-headings/contents.svg" alt="Contents: architecture guide sections" width="100%"></h2>
 
 - [Runtime responsibilities](#runtime-responsibilities)
 - [Data and access rules](#data-and-access-rules)
@@ -27,7 +27,7 @@ flowchart LR
 
 *The browser, API, database, and automated checks are separate components; Playwright exercises both the browser and API paths before results are published by CI.*
 
-## Runtime responsibilities
+<h2 id="runtime-responsibilities"><img src="assets/section-headings/runtime-responsibilities.svg" alt="Runtime responsibilities: browser, API, database, tests, and CI" width="100%"></h2>
 
 | Component | Responsibility |
 |---|---|
@@ -37,7 +37,7 @@ flowchart LR
 | Playwright | Exercises API behavior, browser workflows, and accessibility checks. |
 | GitHub Actions | Runs the configured pull-request and scheduled quality workflows. |
 
-## Data and access rules
+<h2 id="data-and-access-rules"><img src="assets/section-headings/data-and-access-rules.svg" alt="Data and access rules: authorization, persistence, and history" width="100%"></h2>
 
 - Foreign keys protect core relationships; project names and project memberships have unique constraints.
 - Passwords are stored as bcrypt hashes. Login issues a JWT bearer token for local development.
@@ -54,7 +54,7 @@ The API validates pagination limits, supported filters, search length, and sort 
 > [!IMPORTANT]
 > UI controls are not an authorization boundary. The API independently enforces access for protected operations.
 
-## Error response
+<h2 id="error-response"><img src="assets/section-headings/error-response.svg" alt="Error response: safe JSON status and validation details" width="100%"></h2>
 
 Errors use a JSON envelope with a stable code and a safe message. Details may be present for validation errors.
 

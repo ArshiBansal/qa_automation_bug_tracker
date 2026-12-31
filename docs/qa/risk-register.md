@@ -1,4 +1,4 @@
-# Risk register
+<h1 id="risk-register"><img src="../assets/section-headings/risk-register.svg" alt="Risk register: priorities, mitigations, and evidence to review" width="100%"></h1>
 
 [← Back to project README](../../README.md)
 

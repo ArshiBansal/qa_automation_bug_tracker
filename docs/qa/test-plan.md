@@ -1,4 +1,4 @@
-# Test plan
+<h1 id="test-plan"><img src="../assets/section-headings/test-plan.svg" alt="Test plan: scope, coverage, priorities, and criteria" width="100%"></h1>
 
 [← Back to project README](../../README.md)
 
@@ -10,7 +10,7 @@ This plan describes the quality scope for the bug tracker and how evidence is ev
 
 *This overview shows the coverage paths; the flow below shows how their results feed the release-risk recommendation.*
 
-## Contents
+<h2 id="contents"><img src="../assets/section-headings/contents.svg" alt="Contents: test plan sections" width="100%"></h2>
 
 - [Scope](#scope)
 - [Test levels](#test-levels)
@@ -19,13 +19,13 @@ This plan describes the quality scope for the bug tracker and how evidence is ev
 - [Entry criteria](#entry-criteria)
 - [Exit criteria](#exit-criteria)
 
-## Scope
+<h2 id="scope"><img src="../assets/section-headings/scope-and-limitations.svg" alt="Scope and limitations: in-scope and out-of-scope quality work" width="100%"></h2>
 
 **In scope:** authentication, project membership, issue CRUD and structured bug-report details, optional resolution metadata, project labels, saved personal filters, status transitions, comments, history, search, filters, pagination, authorization, persistence, accessibility, local performance, and CI evidence.
 
 **Out of scope:** real email, third-party integrations, billing, production SSO, and commercial deployment.
 
-## Test levels
+<h2 id="test-levels"><img src="../assets/section-headings/test-levels.svg" alt="Test levels: unit, integration, contract, browser, and exploratory" width="100%"></h2>
 
 | Level | Focus |
 |---|---|
@@ -49,7 +49,7 @@ flowchart TD
 
 *The flow traces acceptance criteria through selected test levels into evidence and a summary that supports a risk decision.*
 
-## Priority
+<h2 id="priority"><img src="../assets/section-headings/priority.svg" alt="Priority: P0 critical through P3 cosmetic" width="100%"></h2>
 
 | Priority | Examples |
 |---|---|
@@ -58,19 +58,19 @@ flowchart TD
 | P2 | Filter/pagination combinations, loading/error/empty states, accessibility |
 | P3 | Cosmetic issues |
 
-## Browser and CI coverage
+<h2 id="browser-and-ci-coverage"><img src="../assets/section-headings/browser-and-ci-coverage.svg" alt="Browser and CI coverage: pull-request Chromium and nightly cross-browser" width="100%"></h2>
 
 Pull requests run secret scanning, dependency auditing, type checks, lint, unit/API integration tests, builds, and Chromium Playwright coverage. Nightly workflows repeat the Playwright API, end-to-end, and accessibility suites across Chromium, Firefox, and WebKit and upload reports as workflow artifacts. **Every report must name the browser versions actually executed.**
 
 The current automated accessibility checks cover the login, projects, project dashboard, issue-list, and issue-detail pages; they check for serious/critical axe violations and verify that login errors are announced. The axe helper disables its color-contrast rule, so these checks do **not** establish color-contrast conformance. Follow [the manual keyboard and contrast checklist](accessibility-manual-checklist.md) and record actual measurements and findings before making any contrast-conformance claim.
 
-## Entry criteria
+<h2 id="entry-criteria"><img src="../assets/section-headings/entry-criteria.svg" alt="Entry criteria: ready-to-test environment and data" width="100%"></h2>
 
 - PostgreSQL migrations and seed data succeed.
 - Required environment variables are documented and available.
 - The API health endpoint responds.
 
-## Exit criteria
+<h2 id="exit-criteria"><img src="../assets/section-headings/exit-criteria.svg" alt="Exit criteria: evidence, open risks, and coverage gaps" width="100%"></h2>
 
 - MVP acceptance criteria map to test cases.
 - P0/P1 critical scenarios pass or have disclosed manual coverage.

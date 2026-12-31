@@ -1,17 +1,17 @@
-# Local performance plan
+<h1 id="local-performance-plan"><img src="../assets/section-headings/local-performance-plan.svg" alt="Local performance plan: repeatable workload and local-only thresholds" width="100%"></h1>
 
 [← Back to project README](../../README.md)
 
 This protocol describes a **local demonstration workload**, not a production service-level agreement (SLA).
 
-## Contents
+<h2 id="contents"><img src="../assets/section-headings/contents.svg" alt="Contents: local performance plan sections" width="100%"></h2>
 
 - [Measurement protocol](#measurement-protocol)
 - [Endpoints and thresholds](#endpoints-and-thresholds)
 - [Run metadata](#run-metadata)
 - [Results](#results)
 
-## Measurement protocol
+<h2 id="measurement-protocol"><img src="../assets/section-headings/measurement-protocol.svg" alt="Measurement protocol: setup, warm-up, measurement, repeats, and report" width="100%"></h2>
 
 ```mermaid
 flowchart LR
@@ -29,7 +29,7 @@ flowchart LR
 - Distribute requests evenly across the endpoints below. Record the exact command and every deviation.
 - Run three times against the same machine and dataset. Do not estimate or fill in unmeasured results.
 
-## Endpoints and thresholds
+<h2 id="endpoints-and-thresholds"><img src="../assets/section-headings/endpoints-and-thresholds.svg" alt="Endpoints and thresholds: local target paths, p95, and error rate" width="100%"></h2>
 
 Use the same authenticated test account and fixture set for:
 
@@ -41,7 +41,7 @@ Use the same authenticated test account and fixture set for:
 
 Report p50, p95, p99, throughput, and error rate for every endpoint in every run, even when a threshold is met. These local measurements do not establish production performance.
 
-## Run metadata
+<h2 id="run-metadata"><img src="../assets/section-headings/run-metadata.svg" alt="Run metadata: machine, dataset, command, and runtime versions" width="100%"></h2>
 
 | Field | Result |
 |---|---|
@@ -59,7 +59,7 @@ Report p50, p95, p99, throughput, and error rate for every endpoint in every run
 | Virtual users | 10 |
 | Request distribution | Equal across the three listed endpoints |
 
-## Results
+<h2 id="results"><img src="../assets/section-headings/results.svg" alt="Results: latency percentiles, throughput, and errors" width="100%"></h2>
 
 | Run | Endpoint | p50 (ms) | p95 (ms) | p99 (ms) | Throughput (req/s) | Errors (%) |
 |---|---|---:|---:|---:|---:|---:|

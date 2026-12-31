@@ -1,4 +1,4 @@
-# Role and permission matrix
+<h1 id="role-and-permission-matrix"><img src="../assets/section-headings/role-and-permission-matrix.svg" alt="Role and permission matrix: global roles, project membership, and access" width="100%"></h1>
 
 [← Back to project README](../../README.md)
 

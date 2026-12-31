@@ -1,4 +1,4 @@
-# Requirements traceability matrix
+<h1 id="requirements-traceability-matrix"><img src="../assets/section-headings/requirements-traceability-matrix.svg" alt="Requirements traceability matrix: requirements, test cases, coverage, and evidence" width="100%"></h1>
 
 [← Back to project README](../../README.md)
 

@@ -1,4 +1,4 @@
-# Defect log
+<h1 id="defect-log"><img src="../assets/section-headings/defect-log.svg" alt="Defect log: reproducible findings and safe evidence" width="100%"></h1>
 
 [← Back to project README](../../README.md)
 
@@ -7,7 +7,7 @@ Use this template to record reproducible defects in the personal project. **No d
 > [!NOTE]
 > Redact tokens, passwords, personal information, and sensitive request data from screenshots, traces, and logs before attaching them.
 
-## Defect report template
+<h2 id="defect-report-template"><img src="../assets/section-headings/defect-report-template.svg" alt="Defect report template: steps, expected and actual results, and evidence" width="100%"></h2>
 
 Copy this section for each report and replace the placeholders:
 

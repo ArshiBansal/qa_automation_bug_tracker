@@ -1,16 +1,16 @@
-# Acceptance criteria
+<h1 id="acceptance-criteria"><img src="../assets/section-headings/acceptance-criteria.svg" alt="Acceptance criteria: expected behavior, boundaries, and decisions" width="100%"></h1>
 
 [← Back to project README](../../README.md)
 
 These functional requirements define expected product behavior and are the basis for the [test plan](../qa/test-plan.md) and [traceability matrix](../qa/traceability-matrix.md).
 
-## Contents
+<h2 id="contents"><img src="../assets/section-headings/contents.svg" alt="Contents: acceptance criteria sections" width="100%"></h2>
 
 - [Functional requirements](#functional-requirements)
 - [Accessibility requirement](#non-functional-requirement)
 - [Business decisions](#business-decisions)
 
-## Functional requirements
+<h2 id="functional-requirements"><img src="../assets/section-headings/functional-requirements.svg" alt="Functional requirements: authentication, projects, issues, and activity" width="100%"></h2>
 
 | ID | Acceptance criterion |
 |---|---|
@@ -30,7 +30,7 @@ These functional requirements define expected product behavior and are the basis
 | `FR-14` | Issue reporters can optionally provide reproduction steps, expected and actual behavior, environment, browser, and app version. Values are validated, persisted, editable, and shown on the issue detail page. |
 | `FR-15` | Project members can manage project labels, assign up to 10 labels to issues, filter issues by label, and save, list, apply, and delete their own named project filters. Resolution reason and fixed version are optional validated issue fields and do not gate status transitions. |
 
-## Non-functional requirement
+<h2 id="non-functional-requirement"><img src="../assets/section-headings/non-functional-requirement.svg" alt="Non-functional requirement: keyboard, focus, and accessibility evidence" width="100%"></h2>
 
 | ID | Acceptance criterion |
 |---|---|
@@ -39,7 +39,7 @@ These functional requirements define expected product behavior and are the basis
 > [!NOTE]
 > The current axe test helper disables its color-contrast rule. Automated results therefore do not establish contrast conformance; follow the [manual keyboard and contrast checklist](../qa/accessibility-manual-checklist.md) and record actual results.
 
-## Business decisions
+<h2 id="business-decisions"><img src="../assets/section-headings/business-decisions.svg" alt="Business decisions: limits, defaults, roles, ordering, and data rules" width="100%"></h2>
 
 | Topic | Decision |
 |---|---|
