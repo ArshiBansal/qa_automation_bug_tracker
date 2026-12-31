@@ -27,7 +27,10 @@ function clearStoredSession() {
 function loadStoredUser(): AuthUser | null {
   try {
     const saved = localStorage.getItem("bugtracker_user");
-    if (!saved) return null;
+    if (!saved) {
+      clearStoredSession();
+      return null;
+    }
     const parsed: unknown = JSON.parse(saved);
     if (isAuthUser(parsed)) return parsed;
     clearStoredSession();

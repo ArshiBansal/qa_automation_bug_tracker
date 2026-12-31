@@ -130,6 +130,8 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
     }
   }
 
+  const selectedProject = projects.find((project) => project.id === selectedProjectId);
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -184,9 +186,7 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
             </section>
             {selectedProjectId && (
               <section className="panel membership-panel">
-                <h2>Manage membership{projects.find((project) => project.id === selectedProjectId)?.name
-                  ? `: ${projects.find((project) => project.id === selectedProjectId)?.name}`
-                  : ""}</h2>
+                <h2>Manage membership{selectedProject ? `: ${selectedProject.name}` : ""}</h2>
                 <form onSubmit={addMember}>
                   <label htmlFor="member-user">User</label>
                   <select id="member-user" value={memberUserId} onChange={(event) => setMemberUserId(event.target.value)} disabled={membershipLoading} required>
@@ -209,7 +209,7 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
                   <div className="member-row" key={member.id}>
                     <span><strong>{member.display_name}</strong><small>{member.email} · {member.membership_role}</small></span>
                     {member.email !== user.email && (
-                      <button type="button" className="secondary" onClick={() => void removeMember(selectedProjectId, member.id)}>Remove</button>
+                      <button type="button" className="secondary" onClick={() => void removeMember(selectedProjectId, member.id)} disabled={membershipLoading}>Remove</button>
                     )}
                   </div>
                 ))}

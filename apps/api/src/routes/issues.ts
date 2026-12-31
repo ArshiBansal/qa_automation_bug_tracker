@@ -138,6 +138,7 @@ issueRoutes.post("/issues/:issueId/comments", async (req, res) => {
     return error(res, 400, "VALIDATION_ERROR", "Comment is invalid.", parsed.error.flatten());
   }
   const client = await pool.connect();
+  let createdComment: unknown;
   try {
     await client.query("BEGIN");
     const comment = await client.query(
@@ -149,13 +150,14 @@ issueRoutes.post("/issues/:issueId/comments", async (req, res) => {
       [issue.id, req.user!.id, "Comment added"]
     );
     await client.query("COMMIT");
-    res.status(201).json(comment.rows[0]);
+    createdComment = comment.rows[0];
   } catch (commentError) {
     await client.query("ROLLBACK");
     throw commentError;
   } finally {
     client.release();
   }
+  res.status(201).json(createdComment);
 });
 
 issueRoutes.get("/issues/:issueId/history", async (req, res) => {
