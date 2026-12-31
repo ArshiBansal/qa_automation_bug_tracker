@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
+  <title id="title">Documentation</title>
+  <desc id="desc">Section banner for project guides and QA references.</desc>
+  <rect x="1" y="1" width="998" height="114" rx="20" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+  <rect x="1" y="1" width="12" height="114" rx="6" fill="#6d28d9"/>
+  <circle cx="70" cy="58" r="31" fill="#ede9fe"/>
+  <path d="M48 45h18c5 0 9 4 9 9v26c-2-4-5-6-10-6H48zM92 45H74c-5 0-9 4-9 9v26c2-4 5-6 10-6h17z" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"/>
+  <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#6d28d9">14 · PROJECT KNOWLEDGE</text>
+  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#0f172a">Documentation</text>
+  <path d="M846 58h96" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="846" cy="58" r="5" fill="#2563eb"/><circle cx="894" cy="58" r="5" fill="#0f766e"/><circle cx="942" cy="58" r="5" fill="#15803d"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture</title>
+  <desc id="desc">Section banner showing the connected application service layers.</desc>
+  <rect x="1" y="1" width="998" height="114" rx="20" fill="#ecfeff" stroke="#a5f3fc" stroke-width="2"/>
+  <rect x="1" y="1" width="12" height="114" rx="6" fill="#0f766e"/>
+  <circle cx="70" cy="58" r="31" fill="#ccfbf1"/>
+  <rect x="49" y="45" width="15" height="25" rx="4" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <rect x="76" y="45" width="15" height="25" rx="4" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <path d="M64 57h12M72 53l4 4-4 4" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#0f766e">03 · HOW IT CONNECTS</text>
+  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#0f172a">Architecture</text>
+  <path d="M846 58h96" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="846" cy="58" r="5" fill="#2563eb"/>
+  <circle cx="894" cy="58" r="5" fill="#0f766e"/>
+  <circle cx="942" cy="58" r="5" fill="#15803d"/>
+</svg>

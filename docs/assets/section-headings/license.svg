@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
+  <title id="title">License</title>
+  <desc id="desc">Section banner for the MIT license reference.</desc>
+  <rect x="1" y="1" width="998" height="114" rx="20" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+  <rect x="1" y="1" width="12" height="114" rx="6" fill="#15803d"/>
+  <circle cx="70" cy="58" r="31" fill="#dcfce7"/>
+  <path d="M55 40h23l11 11v32H55zM78 40v12h11M63 63h18M63 72h13" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="87" cy="77" r="10" fill="#dcfce7" stroke="#0f766e" stroke-width="3"/>
+  <path d="m83 77 3 3 5-6" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#15803d">16 · OPEN SOURCE</text>
+  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#0f172a">License</text>
+  <path d="M846 58h96" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="846" cy="58" r="5" fill="#2563eb"/><circle cx="894" cy="58" r="5" fill="#0f766e"/><circle cx="942" cy="58" r="5" fill="#15803d"/>
+</svg>

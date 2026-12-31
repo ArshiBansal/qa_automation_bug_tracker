@@ -1,18 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="220" viewBox="0 0 1240 220" role="img" aria-labelledby="title description">
   <title id="title">Quality is a workflow</title>
-  <desc id="description">An animated typing-style message: Specify behavior. Verify boundaries. Report evidence.</desc>
-  <rect x="1" y="1" width="898" height="178" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-  <rect x="28" y="30" width="8" height="120" rx="4" fill="#0f766e"/>
-  <text x="58" y="58" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#475569">QUALITY ENGINEERING, IN PRACTICE</text>
+  <desc id="description">Animated typing-style message: Define behavior. Test the boundaries. Report evidence.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1238" height="218" rx="26" fill="url(#surface)" stroke="#334155" stroke-width="2"/>
+  <circle cx="1170" cy="38" r="78" fill="#0f766e" opacity=".16"/>
+  <rect x="32" y="32" width="9" height="156" rx="4.5" fill="url(#accent)"/>
+
+  <text x="58" y="58" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#99f6e4">QUALITY ENGINEERING, IN PRACTICE</text>
   <defs>
     <clipPath id="typing">
-      <rect x="58" y="74" width="770" height="56">
-        <animate attributeName="width" values="0;770;770;0" keyTimes="0;0.48;0.82;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="58" y="76" width="1120" height="64">
+        <animate attributeName="width" values="0;1120;1120;0" keyTimes="0;0.43;0.82;1" dur="9s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
   </defs>
-  <text x="58" y="116" clip-path="url(#typing)" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Specify behavior. Verify boundaries. Report evidence.</text>
-  <rect x="60" y="137" width="10" height="3" rx="1.5" fill="#0f766e">
-    <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+  <text x="58" y="123" clip-path="url(#typing)" font-family="system-ui, sans-serif" font-size="38" font-weight="800" fill="#f8fafc">Define behavior. Test the boundaries. Report evidence.</text>
+  <rect x="60" y="145" width="14" height="4" rx="2" fill="#2dd4bf">
+    <animate attributeName="opacity" values="1;0;1" dur="0.8s" repeatCount="indefinite"/>
   </rect>
+  <text x="58" y="184" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#94a3b8">EXPECTATIONS</text>
+  <path d="M168 179h50" stroke="#475569" stroke-width="2"/>
+  <text x="232" y="184" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#94a3b8">CHECKS</text>
+  <path d="M292 179h50" stroke="#475569" stroke-width="2"/>
+  <text x="356" y="184" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#94a3b8">EVIDENCE</text>
 </svg>

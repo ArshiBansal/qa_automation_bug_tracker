@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
+  <title id="title">Features</title>
+  <desc id="desc">Section banner for application features.</desc>
+  <rect x="1" y="1" width="998" height="114" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="1" y="1" width="12" height="114" rx="6" fill="#2563eb"/>
+  <circle cx="70" cy="58" r="31" fill="#dbeafe"/>
+  <rect x="51" y="39" width="15" height="15" rx="3" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="74" y="39" width="15" height="15" rx="3" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <rect x="51" y="62" width="15" height="15" rx="3" fill="none" stroke="#15803d" stroke-width="3"/>
+  <rect x="74" y="62" width="15" height="15" rx="3" fill="none" stroke="#6d28d9" stroke-width="3"/>
+  <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#1d4ed8">02 · WHAT YOU CAN DO</text>
+  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#0f172a">Features</text>
+  <path d="M846 58h96" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="846" cy="58" r="5" fill="#2563eb"/><circle cx="894" cy="58" r="5" fill="#0f766e"/><circle cx="942" cy="58" r="5" fill="#15803d"/>
+</svg>
