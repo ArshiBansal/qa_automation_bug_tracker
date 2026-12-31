@@ -1,14 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="72" viewBox="0 0 760 72" role="img" aria-labelledby="title desc">
   <title id="title">License</title>
-  <desc id="desc">Section banner for the MIT license reference.</desc>
-  <rect x="1" y="1" width="998" height="114" rx="20" fill="#0b1220" stroke="#334155" stroke-width="2"/>
-  <rect x="1" y="1" width="12" height="114" rx="6" fill="#15803d"/>
-  <circle cx="70" cy="58" r="31" fill="#111c31"/>
-  <path d="M55 40h23l11 11v32H55zM78 40v12h11M63 63h18M63 72h13" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="87" cy="77" r="10" fill="#111c31" stroke="#0f766e" stroke-width="3"/>
-  <path d="m83 77 3 3 5-6" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#15803d">16 · OPEN SOURCE</text>
-  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#f8fafc">License</text>
-  <path d="M846 58h96" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="846" cy="58" r="5" fill="#2563eb"/><circle cx="894" cy="58" r="5" fill="#0f766e"/><circle cx="942" cy="58" r="5" fill="#15803d"/>
+  <desc id="desc">Section 16: MIT terms</desc>
+  <defs>
+    <mask id="reveal" maskUnits="userSpaceOnUse" x="94" y="10" width="650" height="34">
+      <rect x="94" y="10" width="0" height="34" fill="#fff">
+        <animate attributeName="width" from="0" to="650" dur="0.9s" fill="freeze"/>
+      </rect>
+    </mask>
+  </defs>
+  <rect x="3" y="10" width="3" height="52" rx="1.5" fill="#60a5fa"/>
+  <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+  <g fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M35 26h18l9 9v19H35zM53 26v10h9M40 42h16m-16 6h10"/><circle cx="59" cy="49" r="6"/></g>
+  <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#60a5fa">16</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">License</text>
+  <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">MIT terms</text>
 </svg>

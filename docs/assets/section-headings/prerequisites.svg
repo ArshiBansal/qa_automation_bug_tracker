@@ -1,13 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="72" viewBox="0 0 760 72" role="img" aria-labelledby="title desc">
   <title id="title">Prerequisites</title>
-  <desc id="desc">Section banner for required local tools and database options.</desc>
-  <rect x="1" y="1" width="998" height="114" rx="20" fill="#0b1220" stroke="#334155" stroke-width="2"/>
-  <rect x="1" y="1" width="12" height="114" rx="6" fill="#6d28d9"/>
-  <circle cx="70" cy="58" r="31" fill="#111c31"/>
-  <rect x="47" y="44" width="46" height="29" rx="5" fill="none" stroke="#6d28d9" stroke-width="3"/>
-  <path d="M42 81h56M61 74l-3 7M79 74l3 7M57 54h25M57 62h16" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
-  <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#6d28d9">05 · BEFORE YOU START</text>
-  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#f8fafc">Prerequisites</text>
-  <path d="M846 58h96" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="846" cy="58" r="5" fill="#2563eb"/><circle cx="894" cy="58" r="5" fill="#0f766e"/><circle cx="942" cy="58" r="5" fill="#15803d"/>
+  <desc id="desc">Section 05: Runtime and database</desc>
+  <defs>
+    <mask id="reveal" maskUnits="userSpaceOnUse" x="94" y="10" width="650" height="34">
+      <rect x="94" y="10" width="0" height="34" fill="#fff">
+        <animate attributeName="width" from="0" to="650" dur="0.9s" fill="freeze"/>
+      </rect>
+    </mask>
+  </defs>
+  <rect x="3" y="10" width="3" height="52" rx="1.5" fill="#a78bfa"/>
+  <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+  <g fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="27" width="29" height="19" rx="3"/><path d="M28 51h37M42 46l-2 5m10-5 2 5M38 33h9m-9 5h15"/></g>
+  <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#a78bfa">05</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">Prerequisites</text>
+  <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Runtime and database</text>
 </svg>

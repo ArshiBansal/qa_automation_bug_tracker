@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="116" viewBox="0 0 1000 116" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="72" viewBox="0 0 760 72" role="img" aria-labelledby="title desc">
   <title id="title">QA workflow</title>
-  <desc id="desc">Section banner for planning, executing, and reporting QA evidence.</desc>
-  <rect x="1" y="1" width="998" height="114" rx="20" fill="#0b1220" stroke="#334155" stroke-width="2"/>
-  <rect x="1" y="1" width="12" height="114" rx="6" fill="#15803d"/>
-  <circle cx="70" cy="58" r="31" fill="#111c31"/>
-  <path d="M50 59l13 13 28-30" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="63" cy="72" r="4" fill="#0f766e"/>
-  <text x="124" y="49" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#15803d">04 · VERIFY THE BEHAVIOR</text>
-  <text x="124" y="79" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#f8fafc">QA workflow</text>
-  <path d="M846 58h96" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="846" cy="58" r="5" fill="#2563eb"/>
-  <circle cx="894" cy="58" r="5" fill="#0f766e"/>
-  <circle cx="942" cy="58" r="5" fill="#15803d"/>
+  <desc id="desc">Section 04: Plan ? test ? report</desc>
+  <defs>
+    <mask id="reveal" maskUnits="userSpaceOnUse" x="94" y="10" width="650" height="34">
+      <rect x="94" y="10" width="0" height="34" fill="#fff">
+        <animate attributeName="width" from="0" to="650" dur="0.9s" fill="freeze"/>
+      </rect>
+    </mask>
+  </defs>
+  <rect x="3" y="10" width="3" height="52" rx="1.5" fill="#4ade80"/>
+  <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+  <g fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="30" r="3.5"/><circle cx="56" cy="30" r="3.5"/><circle cx="46" cy="48" r="3.5"/><path d="M39 30h12m3 4-6 10m-5 0-6-10"/><path d="m48 42 1 4 4-1"/></g>
+  <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#4ade80">04</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">QA workflow</text>
+  <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Plan ? test ? report</text>
 </svg>
