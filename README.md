@@ -6,30 +6,27 @@
 
 *Fictional development data · Server-enforced permissions · Evidence-led testing*
 
-<p>
-  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 20 or later"></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.x"></a>
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB" alt="React 19"></a>
-  <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 16"></a>
-  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-Test-2EAD33?logo=playwright&logoColor=white" alt="Playwright"></a>
-</p>
-<p><a href=".github/workflows/pull-request.yml">GitHub Actions checks</a> · <a href="LICENSE">MIT License</a></p>
+<p><img src="docs/assets/tech-stack.svg" alt="Technology stack: Node.js 20+, TypeScript 5.x, React 19, PostgreSQL 16, and Playwright" width="100%"></p>
+<p><a href=".github/workflows/pull-request.yml">GitHub Actions checks</a></p>
 
 </div>
 
 > [!IMPORTANT]
-> **This repository is a local development and QA portfolio project — not a hosted demo or production service.** It demonstrates how a realistic issue-tracking application can be planned, protected, tested, and reported.
+> **This is a personal project for local development and QA — not a hosted demo or production service.** It demonstrates how a realistic issue tracker can be planned, protected, tested, and reported.
 
 > A friendly nod to [Flaky Test Detector](https://github.com/ArshiBansal/flaky_test_detector): it catches tests changing their minds; this tracker helps keep the bugs they uncover organized. These are independent projects—just fellow QA-minded tools.
 
 <h2 id="contents"><img src="docs/assets/section-headings/contents.svg" alt="Contents: navigation through this project guide" width="100%"></h2>
 
-| Start | Understand | Run | Reference |
-|---|---|---|---|
-| [Project at a glance](#project-at-a-glance) | [Architecture](#architecture) | [Prerequisites](#prerequisites) | [Scope and limitations](#scope-and-limitations) |
-| [Features](#features) | [QA workflow](#qa-workflow) | [Quick start](#quick-start) | [Documentation](#documentation) |
-| [Try the app](#try-the-app) | [Continuous integration](#continuous-integration) | [Commands](#commands) | [Contributing and security](#contributing-and-security) |
-| [Evidence and reporting](#evidence-and-reporting) | [Troubleshooting](#troubleshooting) | [Project structure](#project-structure) | [License](#license) |
+| Product and quality | Setup and reference |
+|---|---|
+| [Project at a glance](#project-at-a-glance) | [Prerequisites](#prerequisites) |
+| [Features](#features) | [Quick start](#quick-start) |
+| [Architecture](#architecture) | [Try the app](#try-the-app) |
+| [QA workflow](#qa-workflow) | [Commands](#commands) |
+| [Continuous integration](#continuous-integration) | [Troubleshooting](#troubleshooting) |
+| [Evidence and reporting](#evidence-and-reporting) | [Project structure](#project-structure) |
+| [Scope and limitations](#scope-and-limitations) | [Documentation](#documentation) |
 
 <h2 id="project-at-a-glance"><img src="docs/assets/section-headings/project-at-a-glance.svg" alt="Project at a glance: application, technology stack, and quality focus" width="100%"></h2>
 
@@ -41,7 +38,6 @@
 | **Core stack** | React 19 · TypeScript · Vite · Node.js · Express · Zod · PostgreSQL |
 | **Test stack** | Vitest · Playwright · axe-core · GitHub Actions |
 | **API contract** | [OpenAPI 3.1](apps/api/openapi.yaml) |
-| **License** | [MIT](LICENSE) |
 
 > **The guiding idea:** make expected behavior explicit, challenge boundaries, and report <u>only what the evidence supports</u>.
 
@@ -103,6 +99,8 @@
 <img src="docs/assets/overview.svg" alt="Architecture overview showing the React app, Express API, PostgreSQL, Playwright, and GitHub Actions" width="900">
 </div>
 
+*The overview connects the browser app and test suites to the API, with PostgreSQL persisting application data and Actions running QA checks.*
+
 ```mermaid
 flowchart LR
     A[React web app] -->|HTTP and JSON| B[Express API]
@@ -116,6 +114,8 @@ flowchart LR
     G -->|Request checks| B
     H[GitHub Actions] -->|Migrations and QA suites| G
 ```
+
+*Requests pass through server-side validation and authorization before database access; denied requests are rejected at the API boundary.*
 
 The browser-facing application communicates with the API. The API applies validation and permission checks before interacting with PostgreSQL. The OpenAPI document describes the API contract in [`apps/api/openapi.yaml`](apps/api/openapi.yaml).
 
@@ -148,6 +148,8 @@ flowchart TD
     E --> S[Test summary and defect log]
 ```
 
+*The QA cycle starts with acceptance criteria, traces them through test cases and checks, then consolidates results into reviewable evidence.*
+
 | Stage | Reference | Result |
 |---|---|---|
 | Define | [Acceptance criteria](docs/requirements/acceptance-criteria.md) | Expected behavior and limits |
@@ -159,6 +161,8 @@ flowchart TD
 <div align="center">
 <img src="docs/assets/test-strategy.svg" alt="Test strategy: requirements lead to API, browser, accessibility, and exploratory checks" width="820">
 </div>
+
+*This coverage map shows how automated and exploratory checks contribute evidence for a risk-informed review.*
 
 <h3 id="test-strategy">Test strategy</h3>
 
@@ -284,6 +288,8 @@ Playwright starts the API and web development servers through `playwright.config
 <img src="docs/assets/ci-workflow.svg" alt="CI workflow showing pull-request checks and nightly cross-browser regression with evidence artifacts" width="900">
 </div>
 
+*Pull requests get fast quality feedback; scheduled regression broadens browser coverage and uploads test reports and results.*
+
 | Workflow | Coverage |
 |---|---|
 | [Pull-request checks](.github/workflows/pull-request.yml) | Gitleaks, `npm audit`, migrations and seed, typecheck, lint, unit/API tests, build, and Chromium Playwright |
@@ -333,7 +339,7 @@ See [Evidence guidance](evidence/README.md) for artifact handling and [Test summ
 | `tests/accessibility/` | Axe-based page and form-error checks |
 | `tests/helpers/` | Shared setup and seeded-data helpers |
 | `docs/` | Architecture, requirements, test planning, and QA records |
-| `docs/assets/` | Section-heading, flowchart, and typing SVG assets |
+| `docs/assets/` | Section-heading, flowchart, tech-stack, and typing SVG assets |
 | `evidence/` | Guidance for handling test artifacts safely |
 | `.github/workflows/` | Pull-request and nightly CI workflows |
 
@@ -365,21 +371,3 @@ See [Evidence guidance](evidence/README.md) for artifact handling and [Test summ
 | [Test summary](docs/qa/test-summary-template.md) | Run results, coverage, limitations, and recommendation |
 | [Evidence guidance](evidence/README.md) | Safe handling of screenshots, traces, and reports |
 | [API contract](apps/api/openapi.yaml) | OpenAPI 3.1 endpoints, schemas, and authentication |
-
-<h2 id="contributing-and-security"><img src="docs/assets/section-headings/contributing-and-security.svg" alt="Contributing and security: contribution guidance and safe handling" width="100%"></h2>
-
-Contributions should **preserve server-side authorization**, add focused tests for behavior changes, and avoid committing generated reports, secrets, or real user data.
-
-Before proposing a change:
-
-1. Use `npm run typecheck`, `npm run lint`, `npm test`, or the smallest relevant test suite.
-2. Run migrations and seed data against a disposable local database when the change affects persistence.
-3. Record browser versions and limitations when adding or changing browser evidence.
-4. Update traceability or QA records when acceptance behavior changes.
-
-> [!NOTE]
-> This repository does not include a separate contribution or vulnerability-reporting policy. Do not post credentials, tokens, personal data, or sensitive reproduction details in an issue.
-
-<h2 id="license"><img src="docs/assets/section-headings/license.svg" alt="License: MIT" width="100%"></h2>
-
-Distributed under the [MIT License](LICENSE).
