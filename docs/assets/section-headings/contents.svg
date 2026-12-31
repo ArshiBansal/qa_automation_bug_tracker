@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="72" viewBox="0 0 760 72" role="img" aria-labelledby="title desc">
+  <title id="title">Contents</title>
+  <desc id="desc">Section 00: Navigate the project guide</desc>
+  <defs>
+    <mask id="reveal" maskUnits="userSpaceOnUse" x="94" y="10" width="650" height="34">
+      <rect x="94" y="10" width="0" height="34" fill="#fff">
+        <animate attributeName="width" from="0" to="650" dur="0.9s" fill="freeze"/>
+      </rect>
+    </mask>
+  </defs>
+  <rect x="3" y="10" width="3" height="52" rx="1.5" fill="#60a5fa"/>
+  <rect x="18" y="8" width="56" height="56" rx="12" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+  <g fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="24" width="8" height="8" rx="1.5"/><path d="M46 28h15M32 40h8v8h-8zM46 44h15"/></g>
+  <text x="68" y="20" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#60a5fa">00</text>
+  <text x="96" y="34" mask="url(#reveal)" font-family="system-ui,sans-serif" font-size="22" font-weight="750" fill="#60a5fa">Contents</text>
+  <text x="96" y="55" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Navigate the project guide</text>
+</svg>

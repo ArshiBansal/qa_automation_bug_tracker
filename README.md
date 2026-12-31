@@ -22,7 +22,7 @@
 
 > A friendly nod to [Flaky Test Detector](https://github.com/ArshiBansal/flaky_test_detector): it catches tests changing their minds; this tracker helps keep the bugs they uncover organized. These are independent projects—just fellow QA-minded tools.
 
-## Contents
+<h2 id="contents"><img src="docs/assets/section-headings/contents.svg" alt="Contents: navigation through this project guide" width="100%"></h2>
 
 | Start | Understand | Run | Reference |
 |---|---|---|---|
@@ -333,7 +333,7 @@ See [Evidence guidance](evidence/README.md) for artifact handling and [Test summ
 | `tests/accessibility/` | Axe-based page and form-error checks |
 | `tests/helpers/` | Shared setup and seeded-data helpers |
 | `docs/` | Architecture, requirements, test planning, and QA records |
-| `docs/assets/` | Local architecture, CI, test strategy, and typing SVG assets |
+| `docs/assets/` | Section-heading, flowchart, and typing SVG assets |
 | `evidence/` | Guidance for handling test artifacts safely |
 | `.github/workflows/` | Pull-request and nightly CI workflows |
 
