@@ -18,7 +18,19 @@ app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
 app.use("/api", authenticate, projectRoutes, issueRoutes, triageRoutes);
 
+function isBodyParserError(err: unknown): err is { type: string } {
+  return typeof err === "object" && err !== null && "type" in err && typeof err.type === "string";
+}
+
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  if (isBodyParserError(err)) {
+    if (err.type === "entity.parse.failed") {
+      return error(res, 400, "VALIDATION_ERROR", "Request body must contain valid JSON.");
+    }
+    if (err.type === "entity.too.large") {
+      return error(res, 413, "PAYLOAD_TOO_LARGE", "Request body is too large.");
+    }
+  }
   console.error(err);
   error(res, 500, "INTERNAL_ERROR", "An unexpected error occurred.");
 });

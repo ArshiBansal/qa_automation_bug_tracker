@@ -412,6 +412,20 @@ test("membership roles and cross-project boundaries are enforced for issue and c
   });
   expect(memberComment.status()).toBe(201);
 
+  const commentHistory = await request.get(`/api/issues/${issue.id}/history`, {
+    headers: { Authorization: `Bearer ${member.token}` }
+  });
+  expect(commentHistory.status()).toBe(200);
+  const history = (await commentHistory.json()).data;
+  expect(history).toContainEqual(expect.objectContaining({
+    field_name: "comment",
+    old_value: null,
+    new_value: "Comment added"
+  }));
+  expect(history).not.toEqual(expect.arrayContaining([
+    expect.objectContaining({ new_value: "Persisted member comment." })
+  ]));
+
   const readableComment = await request.get(`/api/issues/${issue.id}/comments`, {
     headers: { Authorization: `Bearer ${viewer.token}` }
   });

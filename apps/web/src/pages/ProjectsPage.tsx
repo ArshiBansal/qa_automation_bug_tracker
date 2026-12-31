@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import type { AuthUser, Project } from "../types";
@@ -16,9 +16,13 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
   const [description, setDescription] = useState("");
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
   const [members, setMembers] = useState<Array<{ id: number; display_name: string; email: string; membership_role: string }>>([]);
+  const [membersProjectId, setMembersProjectId] = useState<number | null>(null);
   const [users, setUsers] = useState<Array<{ id: number; display_name: string; email: string }>>([]);
   const [memberUserId, setMemberUserId] = useState("");
   const [memberRole, setMemberRole] = useState<"admin" | "member" | "viewer">("member");
+  const [membershipLoading, setMembershipLoading] = useState(false);
+  const membershipRequestId = useRef(0);
+  const selectedProjectRef = useRef<number | null>(null);
 
   async function load() {
     setLoading(true);
@@ -34,45 +38,79 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
 
   useEffect(() => { void load(); }, []);
 
-  async function manageMembers(projectId: number) {
-    setSelectedProjectId(projectId);
-    setError("");
+  function isCurrentMembershipRequest(projectId: number, requestId: number) {
+    return membershipRequestId.current === requestId && selectedProjectRef.current === projectId;
+  }
+
+  async function loadMembers(projectId: number, requestId: number) {
     try {
       const [memberResponse, userResponse] = await Promise.all([
         api.request<{ data: typeof members }>(`/api/projects/${projectId}/members`),
         api.request<{ data: typeof users }>("/api/users")
       ]);
+      if (!isCurrentMembershipRequest(projectId, requestId)) return;
       setMembers(memberResponse.data);
       setUsers(userResponse.data);
+      setMembersProjectId(projectId);
     } catch (manageError) {
-      setError(manageError instanceof Error ? manageError.message : "Unable to load membership.");
+      if (isCurrentMembershipRequest(projectId, requestId)) {
+        setError(manageError instanceof Error ? manageError.message : "Unable to load membership.");
+      }
+    } finally {
+      if (isCurrentMembershipRequest(projectId, requestId)) setMembershipLoading(false);
     }
+  }
+
+  async function manageMembers(projectId: number) {
+    const requestId = ++membershipRequestId.current;
+    selectedProjectRef.current = projectId;
+    setSelectedProjectId(projectId);
+    setMembers([]);
+    setMembersProjectId(null);
+    setUsers([]);
+    setMemberUserId("");
+    setMembershipLoading(true);
+    setError("");
+    await loadMembers(projectId, requestId);
   }
 
   async function addMember(event: FormEvent) {
     event.preventDefault();
-    if (!selectedProjectId || !memberUserId) return;
+    const projectId = selectedProjectId;
+    if (!projectId || !memberUserId || selectedProjectRef.current !== projectId) return;
+    const requestId = membershipRequestId.current;
     setError("");
     try {
-      await api.request(`/api/projects/${selectedProjectId}/members`, {
+      await api.request(`/api/projects/${projectId}/members`, {
         method: "POST",
         body: JSON.stringify({ userId: Number(memberUserId), role: memberRole })
       });
-      await manageMembers(selectedProjectId);
-      setMemberUserId("");
+      if (isCurrentMembershipRequest(projectId, requestId)) {
+        setMemberUserId("");
+        setMembershipLoading(true);
+        await loadMembers(projectId, requestId);
+      }
     } catch (memberError) {
-      setError(memberError instanceof Error ? memberError.message : "Unable to add member.");
+      if (isCurrentMembershipRequest(projectId, requestId)) {
+        setError(memberError instanceof Error ? memberError.message : "Unable to add member.");
+      }
     }
   }
 
-  async function removeMember(userId: number) {
-    if (!selectedProjectId) return;
+  async function removeMember(projectId: number, userId: number) {
+    if (!projectId || selectedProjectRef.current !== projectId || membersProjectId !== projectId) return;
+    const requestId = membershipRequestId.current;
     setError("");
     try {
-      await api.request(`/api/projects/${selectedProjectId}/members/${userId}`, { method: "DELETE" });
-      await manageMembers(selectedProjectId);
+      await api.request(`/api/projects/${projectId}/members/${userId}`, { method: "DELETE" });
+      if (isCurrentMembershipRequest(projectId, requestId)) {
+        setMembershipLoading(true);
+        await loadMembers(projectId, requestId);
+      }
     } catch (removeError) {
-      setError(removeError instanceof Error ? removeError.message : "Unable to remove member.");
+      if (isCurrentMembershipRequest(projectId, requestId)) {
+        setError(removeError instanceof Error ? removeError.message : "Unable to remove member.");
+      }
     }
   }
 
@@ -146,10 +184,12 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
             </section>
             {selectedProjectId && (
               <section className="panel membership-panel">
-                <h2>Manage membership</h2>
+                <h2>Manage membership{projects.find((project) => project.id === selectedProjectId)?.name
+                  ? `: ${projects.find((project) => project.id === selectedProjectId)?.name}`
+                  : ""}</h2>
                 <form onSubmit={addMember}>
                   <label htmlFor="member-user">User</label>
-                  <select id="member-user" value={memberUserId} onChange={(event) => setMemberUserId(event.target.value)} required>
+                  <select id="member-user" value={memberUserId} onChange={(event) => setMemberUserId(event.target.value)} disabled={membershipLoading} required>
                     <option value="">Select a user</option>
                     {users.map((account) => (
                       <option key={account.id} value={account.id}>{account.display_name} ({account.email})</option>
@@ -161,14 +201,15 @@ export default function ProjectsPage({ user, onSignOut }: Props) {
                     <option value="viewer">Viewer</option>
                     <option value="admin">Admin</option>
                   </select>
-                  <button type="submit">Add or update member</button>
+                  <button type="submit" disabled={membershipLoading}>Add or update member</button>
                 </form>
                 <h3>Current members</h3>
-                {members.map((member) => (
+                {membershipLoading && <p role="status">Loading members...</p>}
+                {membersProjectId === selectedProjectId && members.map((member) => (
                   <div className="member-row" key={member.id}>
                     <span><strong>{member.display_name}</strong><small>{member.email} · {member.membership_role}</small></span>
                     {member.email !== user.email && (
-                      <button type="button" className="secondary" onClick={() => void removeMember(member.id)}>Remove</button>
+                      <button type="button" className="secondary" onClick={() => void removeMember(selectedProjectId, member.id)}>Remove</button>
                     )}
                   </div>
                 ))}

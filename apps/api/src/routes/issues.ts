@@ -137,11 +137,25 @@ issueRoutes.post("/issues/:issueId/comments", async (req, res) => {
   if (!parsed.success) {
     return error(res, 400, "VALIDATION_ERROR", "Comment is invalid.", parsed.error.flatten());
   }
-  const comment = await pool.query(
-    "INSERT INTO comments (issue_id, author_id, body) VALUES ($1,$2,$3) RETURNING *",
-    [issue.id, req.user!.id, parsed.data.body]
-  );
-  res.status(201).json(comment.rows[0]);
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const comment = await client.query(
+      "INSERT INTO comments (issue_id, author_id, body) VALUES ($1,$2,$3) RETURNING *",
+      [issue.id, req.user!.id, parsed.data.body]
+    );
+    await client.query(
+      "INSERT INTO issue_history (issue_id, actor_id, field_name, old_value, new_value) VALUES ($1,$2,'comment',NULL,$3)",
+      [issue.id, req.user!.id, "Comment added"]
+    );
+    await client.query("COMMIT");
+    res.status(201).json(comment.rows[0]);
+  } catch (commentError) {
+    await client.query("ROLLBACK");
+    throw commentError;
+  } finally {
+    client.release();
+  }
 });
 
 issueRoutes.get("/issues/:issueId/history", async (req, res) => {

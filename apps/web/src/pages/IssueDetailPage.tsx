@@ -3,6 +3,21 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
 import type { AuthUser, Issue, Role } from "../types";
 
+function formatDueDate(value: string): string {
+  const datePart = value.slice(0, 10);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datePart);
+  if (!match) return new Date(value).toLocaleDateString();
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const localDate = new Date(year, month - 1, day);
+  if (localDate.getFullYear() !== year || localDate.getMonth() !== month - 1 || localDate.getDate() !== day) {
+    return new Date(value).toLocaleDateString();
+  }
+  return localDate.toLocaleDateString();
+}
+
 interface Props {
   user: AuthUser;
   onSignOut: () => void;
@@ -209,7 +224,7 @@ export default function IssueDetailPage({ user, onSignOut }: Props) {
                   <dt>Fixed version</dt><dd>{issue.fixed_version || "Not provided"}</dd>
                   <dt>Labels</dt><dd>{issue.labels?.length ? issue.labels.join(", ") : "None"}</dd>
                   <dt>Assignee</dt><dd>{issue.assignee_name || "Unassigned"}</dd>
-                  <dt>Due date</dt><dd>{issue.due_date ? new Date(issue.due_date).toLocaleDateString() : "Not set"}</dd>
+                  <dt>Due date</dt><dd>{issue.due_date ? formatDueDate(issue.due_date) : "Not set"}</dd>
                   <dt>Updated</dt><dd>{new Date(issue.updated_at).toLocaleString()}</dd>
                 </dl>
                 {canWrite && (

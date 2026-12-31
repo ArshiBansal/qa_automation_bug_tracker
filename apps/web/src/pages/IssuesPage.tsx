@@ -19,6 +19,7 @@ export default function IssuesPage({ user, onSignOut }: Props) {
   const [status, setStatus] = useState("");
   const [priority, setPriority] = useState("");
   const [assigneeId, setAssigneeId] = useState("");
+  const [newAssigneeId, setNewAssigneeId] = useState("");
   const [members, setMembers] = useState<Array<{ id: number; display_name: string; membership_role: Role }>>([]);
   const [label, setLabel] = useState("");
   const [projectLabels, setProjectLabels] = useState<Array<{ id: number; name: string }>>([]);
@@ -160,6 +161,7 @@ export default function IssuesPage({ user, onSignOut }: Props) {
           title,
           description,
           priority: newPriority,
+          assigneeId: newAssigneeId ? Number(newAssigneeId) : null,
           reproductionSteps,
           expectedBehavior,
           actualBehavior,
@@ -171,6 +173,7 @@ export default function IssuesPage({ user, onSignOut }: Props) {
       });
       setTitle("");
       setDescription("");
+      setNewAssigneeId("");
       setReproductionSteps("");
       setExpectedBehavior("");
       setActualBehavior("");
@@ -323,9 +326,9 @@ export default function IssuesPage({ user, onSignOut }: Props) {
               <select id="issue-priority" value={newPriority} onChange={(event) => setNewPriority(event.target.value)}>
                 <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
               </select>
-              <label htmlFor="assignee-filter">Assignee</label>
-              <select id="assignee-filter" aria-label="Assignee" value={assigneeId} onChange={(event) => { setAssigneeId(event.target.value); setPage(1); }}>
-                <option value="">All</option>
+              <label htmlFor="issue-assignee">Assignee (optional)</label>
+              <select id="issue-assignee" value={newAssigneeId} onChange={(event) => setNewAssigneeId(event.target.value)}>
+                <option value="">Unassigned</option>
                 {members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}
               </select>
               <button type="submit">Create issue</button>
@@ -351,6 +354,11 @@ export default function IssuesPage({ user, onSignOut }: Props) {
           <select id="priority-filter" aria-label="Priority" value={priority} onChange={(event) => { setPriority(event.target.value); setPage(1); }}>
             <option value="">All</option>
             <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
+          </select>
+          <label htmlFor="assignee-filter">Assignee</label>
+          <select id="assignee-filter" aria-label="Assignee" value={assigneeId} onChange={(event) => { setAssigneeId(event.target.value); setPage(1); }}>
+            <option value="">All</option>
+            {members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}
           </select>
           <label htmlFor="label-filter">Label</label>
           <select id="label-filter" aria-label="Label" value={label} onChange={(event) => { setLabel(event.target.value); setPage(1); }}>

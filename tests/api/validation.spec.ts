@@ -9,6 +9,28 @@ async function login(request: APIRequestContext, email: string) {
   return (await response.json()).token as string;
 }
 
+test("malformed and oversized JSON bodies return safe client errors", async ({ request }) => {
+  const headers = { "Content-Type": "application/json" };
+  const malformed = await request.post("/api/health", { headers, data: "{" });
+  expect(malformed.status()).toBe(400);
+  const malformedBody = await malformed.json();
+  expect(malformedBody.error).toEqual(expect.objectContaining({
+    code: "VALIDATION_ERROR",
+    message: "Request body must contain valid JSON."
+  }));
+  expect(malformedBody.error.message).not.toContain("Unexpected end");
+
+  const oversized = await request.post("/api/health", {
+    headers,
+    data: JSON.stringify({ payload: "x".repeat(100 * 1024) })
+  });
+  expect(oversized.status()).toBe(413);
+  expect((await oversized.json()).error).toEqual(expect.objectContaining({
+    code: "PAYLOAD_TOO_LARGE",
+    message: "Request body is too large."
+  }));
+});
+
 test("issue title boundary: too short is rejected", async ({ request }) => {
   const token = await login(request, "member@example.test");
   const projectId = await getDemoProjectId(request, token);
