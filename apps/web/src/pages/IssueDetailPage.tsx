@@ -33,7 +33,7 @@ export default function IssueDetailPage({ user, onSignOut }: Props) {
   const [loading, setLoading] = useState(true);
   const [members, setMembers] = useState<Array<{ id: number; display_name: string; membership_role: Role }>>([]);
   const [projectMembership, setProjectMembership] = useState<{
-    issueId: string | undefined;
+    issueId: string;
     role: Role | null;
   } | null>(null);
   const [title, setTitle] = useState("");
@@ -54,11 +54,17 @@ export default function IssueDetailPage({ user, onSignOut }: Props) {
   const [dueDate, setDueDate] = useState("");
 
   async function load() {
+    if (!issueId) {
+      setLoading(false);
+      setError("Issue not found.");
+      return;
+    }
+    const activeIssueId = issueId;
     setLoading(true);
     setError("");
     setProjectMembership(null);
     try {
-      const issueResult = await api.request<Issue>(`/api/issues/${issueId}`);
+      const issueResult = await api.request<Issue>(`/api/issues/${activeIssueId}`);
       const projectDetailsPromise = issueResult.project_id
         ? Promise.all([
           api.request<{ data: typeof members }>(`/api/projects/${issueResult.project_id}/members`),
@@ -66,8 +72,8 @@ export default function IssueDetailPage({ user, onSignOut }: Props) {
         ]).catch(() => null)
         : Promise.resolve(null);
       const [commentResult, historyResult, projectDetails] = await Promise.all([
-        api.request<{ data: typeof comments }>(`/api/issues/${issueId}/comments`),
-        api.request<{ data: typeof history }>(`/api/issues/${issueId}/history`),
+        api.request<{ data: typeof comments }>(`/api/issues/${activeIssueId}/comments`),
+        api.request<{ data: typeof history }>(`/api/issues/${activeIssueId}/history`),
         projectDetailsPromise
       ]);
       setIssue(issueResult);
@@ -94,13 +100,13 @@ export default function IssueDetailPage({ user, onSignOut }: Props) {
           setMembers(memberResult.data);
           setProjectLabels(labelResult.data);
           setProjectMembership({
-            issueId,
+            issueId: activeIssueId,
             role: memberResult.data.find((member) => member.id === user.id)?.membership_role ?? null
           });
         } else {
           setMembers([]);
           setProjectLabels([]);
-          setProjectMembership({ issueId, role: null });
+          setProjectMembership({ issueId: activeIssueId, role: null });
         }
       }
     } catch (loadError) {
@@ -111,7 +117,7 @@ export default function IssueDetailPage({ user, onSignOut }: Props) {
   }
 
   useEffect(() => { void load(); }, [issueId]);
-  const projectRole = projectMembership?.issueId === issueId ? projectMembership.role : null;
+  const projectRole = projectMembership && projectMembership.issueId === issueId ? projectMembership.role : null;
   const canWrite = projectRole === "admin" || projectRole === "member";
 
   async function updateStatus(status: Issue["status"]) {
