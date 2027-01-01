@@ -80,23 +80,24 @@ export default function IssuesPage({ user, onSignOut }: Props) {
   useEffect(() => {
     let active = true;
     if (!projectId) return () => { active = false; };
+    const activeProjectId = projectId;
 
     async function loadProjectRole() {
       try {
         const response = await api.request<{
           data: typeof members;
-        }>(`/api/projects/${projectId}/members`);
+        }>(`/api/projects/${activeProjectId}/members`);
         if (active) {
           setMembers(response.data);
           setProjectMembership({
-            projectId,
+            projectId: activeProjectId,
             role: response.data.find((member) => member.id === user.id)?.membership_role ?? null
           });
         }
       } catch {
         if (active) {
           setMembers([]);
-          setProjectMembership({ projectId, role: null });
+          setProjectMembership({ projectId: activeProjectId, role: null });
         }
       }
     }
@@ -270,7 +271,7 @@ export default function IssuesPage({ user, onSignOut }: Props) {
   }
 
   const hasActiveFilters = Boolean(search.trim() || status || priority || assigneeId || label);
-  const projectRole = projectMembership?.projectId === projectId ? projectMembership.role : null;
+  const projectRole = projectMembership && projectMembership.projectId === projectId ? projectMembership.role : null;
   const canWrite = projectRole === "admin" || projectRole === "member";
 
   return (
